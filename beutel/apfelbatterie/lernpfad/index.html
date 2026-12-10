@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Apfelbatterie · Jugend forscht</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #2a2a2a;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
+        }
+        
+        h1 {
+            color: #ff8c00;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .step {
+            background-color: #3a3a3a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #4a4a4a;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .step-header {
+            color: #ffa500;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-number {
+            background-color: #ff8c00;
+            color: #1a1a1a;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .hint-box {
+            background-color: #4a4a4a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffa500;
+            display: none;
+        }
+        
+        .hint-box.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        button {
+            background-color: #ff8c00;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #ffa500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 140, 0, 0.3);
+        }
+        
+        button:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        
+        .materials-list {
+            background-color: #4a4a4a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .materials-list ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        .materials-list li {
+            margin: 5px 0;
+            color: #ffd700;
+        }
+        
+        .success-message {
+            background-color: #228b22;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .intro-image {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .final-image {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p style="margin:0 0 10px"><a href="../../index.html" style="color:#ffa500;text-decoration:none">← Alle Experimentierbeutel</a> · <a href="../journal.pdf" style="color:#ffa500;text-decoration:none">Laborjournal (PDF)</a></p>
+        <h1>🔦 Das Höhlenabenteuer – Rettet euch mit einer Apfelbatterie! 🍎</h1>
+        
+        <!-- Audio Controls -->
+        <div style="text-align: center; margin-bottom: 20px;">
+            <audio id="backgroundMusic" loop>
+                <source src="hoehlen-ambiente.mp3" type="audio/mpeg">
+                            </audio>
+            <button onclick="toggleMusic()" id="musicBtn" style="background-color: #666;">
+                🔊 Musik: Aus
+            </button>
+        </div>
+        
+        <!-- Schritt 1 -->
+        <div class="step active" id="step1">
+            <div class="step-header">
+                <span class="step-number">1</span>
+                <span>Die Ausgangslage</span>
+            </div>
+            <div class="intro-image">
+                <img src="hoehle.jpg" alt="Drei Kinder in einer dunklen Vulkanhöhle">
+            </div>
+            <p>Ihr seid eine Gruppe junger Abenteurer, die eine geheimnisvolle Vulkanhöhle erforscht. Plötzlich stürzt der Eingang ein! Es ist stockdunkel, und eure Taschenlampe ist ausgefallen...</p>
+            <p><strong>Was ist eure Situation? Beschreibt, was ihr seht und fühlt.</strong></p>
+            <button onclick="showHint(1)">💡 Tipp anzeigen</button>
+            <div class="hint-box" id="hint1">
+                <p><strong>Denkhilfe:</strong> Stellt euch vor: Wie riecht es in einer Vulkanhöhle? Welche Geräusche hört ihr? Was spürt ihr? Die Dunkelheit, die Wärme des vulkanischen Gesteins...</p>
+            </div>
+        </div>
+        
+        <!-- Schritt 2 -->
+        <div class="step" id="step2">
+            <div class="step-header">
+                <span class="step-number">2</span>
+                <span>Bestandsaufnahme</span>
+            </div>
+            <p>Ihr durchsucht eure Rucksäcke. Die gute Nachricht: Ihr habt noch ein kleines LED-Lämpchen gefunden! Die schlechte: Keine Batterien...</p>
+            <div class="materials-list">
+                <strong>Folgende Gegenstände findet ihr noch:</strong>
+                <ul>
+                    <li>4 Äpfel (eure Proviant-Äpfel!)</li>
+                    <li>4 verzinkte Nägel (Zink)</li>
+                    <li>4 Kupferstreifen oder blanke Kupfermünzen</li>
+                    <li>5 Kabel mit Krokodilklemmen</li>
+                    <li>1 rote LED</li>
+                </ul>
+            </div>
+            <p><strong>Überlegt: Wie könntet ihr aus diesen Materialien Strom erzeugen?</strong></p>
+            <button onclick="showHint(2)">💡 Tipp anzeigen</button>
+            <div class="hint-box" id="hint2">
+                <p><strong>Denkhilfe:</strong> Was haben alle diese Gegenstände gemeinsam? Denkt an die zwei verschiedenen Metalle (Zink und Kupfer) und an den sauren Saft im Apfel. Gibt es etwas, das diese Materialien zu einer Stromquelle machen könnte?</p>
+            </div>
+        </div>
+        
+        <!-- Schritt 3 -->
+        <div class="step" id="step3">
+            <div class="step-header">
+                <span class="step-number">3</span>
+                <span>Die rettende Idee</span>
+            </div>
+            <p>Plötzlich erinnert sich einer von euch an den Naturwissenschaften-Unterricht!</p>
+            <p>"Batterien funktionieren mit unterschiedlich edlen Metallen! Wenn wir sie in einem Stromkreis verbinden, wandeln sie chemische in elektrische Energie um!"</p>
+            <p><strong>Erklärt in eigenen Worten: Wie funktioniert eine Batterie?</strong></p>
+            <button onclick="showHint(3)">💡 Tipp anzeigen</button>
+            <div class="hint-box" id="hint3">
+                <p><strong>Denkhilfe:</strong> Eine Batterie braucht zwei verschiedene Metalle und eine Flüssigkeit, die Ionen enthält: Hier ist das der saure Apfelsaft (Apfelsäure). Das unedle Zink gibt Elektronen ab. Sie fließen durch Kabel und LED zum Kupfer. Dort nehmen die Säureteilchen aus dem Apfelsaft die Elektronen auf. Fließende Elektronen = elektrischer Strom!</p>
+            </div>
+        </div>
+        
+        <!-- Schritt 4 -->
+        <div class="step" id="step4">
+            <div class="step-header">
+                <span class="step-number">4</span>
+                <span>Die Herausforderung</span>
+            </div>
+            <p>Ihr untersucht das LED-Lämpchen genauer. Auf der Verpackung steht: „Rote LED · Betriebsspannung etwa 2 Volt“.</p>
+            <p>Ein einzelner Apfel mit Zink und Kupfer liefert nur knapp 1 Volt … Habt ihr ein Multimeter? Dann messt nach!</p>
+            <p><strong>Was müsst ihr tun, um genügend Spannung zu erzeugen?</strong></p>
+            <button onclick="showHint(4)">💡 Tipp anzeigen</button>
+            <div class="hint-box" id="hint4">
+                <p><strong>Denkhilfe:</strong> Wenn ein Apfel knapp 1 Volt liefert und die LED etwa 2 Volt braucht: Wie viele Äpfel benötigt ihr? Und wie müssen sie verbunden werden? Denkt an eine Taschenlampe: Wie liegen dort die Batterien? (In Reihe = hintereinander, dann addieren sich die Spannungen.) Äpfel liefern nur sehr wenig Strom, deshalb nehmt ihr lieber einen Apfel mehr: 4 Äpfel in Reihe.</p>
+            </div>
+        </div>
+        
+        <!-- Schritt 5 -->
+        <div class="step" id="step5">
+            <div class="step-header">
+                <span class="step-number">5</span>
+                <span>Der Aufbau beginnt</span>
+            </div>
+            <p>Zeit, eure Apfelbatterien zu bauen! Ihr habt 4 Äpfel, 4 Zinknägel und 4 Kupferstreifen.</p>
+            <p><strong>Wie baut ihr die einzelnen Batterien auf? Beschreibt Schritt für Schritt!</strong></p>
+            <button onclick="showHint(5)">💡 Tipp anzeigen</button>
+            <div class="hint-box" id="hint5">
+                <p><strong>Denkhilfe:</strong> 
+                1. Rollt den Apfel fest auf dem Tisch hin und her: Dann wird er innen saftiger.<br>
+                2. Steckt einen Zinknagel tief hinein (Minuspol).<br>
+                3. Steckt etwa 2 cm daneben einen Kupferstreifen tief hinein (Pluspol).<br>
+                4. Wichtig: Die Metalle dürfen sich im Apfel nicht berühren!<br>
+                5. Wiederholt das für alle vier Äpfel.</p>
+            </div>
+        </div>
+        
+        <!-- Schritt 6 -->
+        <div class="step" id="step6">
+            <div class="step-header">
+                <span class="step-number">6</span>
+                <span>Die Verbindung</span>
+            </div>
+            <p>Jetzt habt ihr vier Apfelbatterien. Aber sie sind noch nicht verbunden!</p>
+            <p><strong>Wie verbindet ihr die Batterien mit den Krokodilklemmen zu einem Stromkreis?</strong></p>
+            <button onclick="showHint(6)">💡 Tipp anzeigen</button>
+            <div class="hint-box" id="hint6">
+                <p><strong>Denkhilfe:</strong> Für eine Reihenschaltung verbindet ihr:<br>
+                - Kupfer (Plus) des 1. Apfels → Zink (Minus) des 2. Apfels<br>
+                - Kupfer (Plus) des 2. Apfels → Zink (Minus) des 3. Apfels<br>
+                - Kupfer (Plus) des 3. Apfels → Zink (Minus) des 4. Apfels<br>
+                - Zink des 1. Apfels = Minuspol der ganzen Apfelbatterie<br>
+                - Kupfer des 4. Apfels = Pluspol der ganzen Apfelbatterie<br>
+                - An diese beiden Enden kommt das LED-Lämpchen!</p>
+            </div>
+        </div>
+        
+        <!-- Schritt 7 -->
+        <div class="step" id="step7">
+            <div class="step-header">
+                <span class="step-number">7</span>
+                <span>Es werde Licht!</span>
+            </div>
+            <p>Der Moment der Wahrheit! Ihr verbindet das LED-Lämpchen mit eurer selbstgebauten Batterie...</p>
+            <p><strong>Leuchtet eure LED? Fotografiert eure Schaltung für das Laborjournal. Wenn nichts leuchtet: Schaut euch den Tipp an.</strong></p>
+            <button onclick="showHint(7)">💡 Tipp anzeigen</button>
+            <div class="hint-box" id="hint7">
+                <div style="display: flex; align-items: flex-start; gap: 20px;">
+                    <div style="flex: 1;">
+                        <p><strong>Schaltbild-Check:</strong> Überprüft:<br>
+                        - Sind alle vier Äpfel in Reihe geschaltet?<br>
+                        - Ist jedes Kupfer mit dem Zink des nächsten Apfels verbunden?<br>
+                        - Ist die LED richtig gepolt? (Längeres Bein an Kupfer = Plus.) Sonst einfach umdrehen!<br>
+                        - Sind alle Klemmen fest verbunden?<br>
+                        - Die LED glimmt nur schwach: Raum abdunkeln oder die Hand drumherum halten.</p>
+                    </div>
+                    <div style="flex: 1;">
+                        <img src="schaltbild-beispiel.jpg" alt="Beispiel-Schaltung: Obstbatterie in Reihe mit leuchtender LED" style="margin: 0;"><p style="font-size:.85em;color:#bbb;margin:6px 0 0">Beispiel mit Heidelbeeren statt Äpfeln: Das Prinzip ist dasselbe.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="success-message" id="successMessage">
+                🎉 Geschafft! Die LED leuchtet und ihr findet den Weg aus der Höhle! 🎉<br><span style="font-weight:normal">Forscherfrage für Schnelle: Wie verändert sich die Helligkeit mit 3, 4 oder 5 Äpfeln? Und mit einer Zitrone statt eines Apfels? Notiert es im Laborjournal.</span>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button onclick="previousStep()" id="prevBtn" disabled>← Zurück</button>
+            <button onclick="nextStep()" id="nextBtn">Weiter →</button>
+            <button onclick="showSuccess()" id="finishBtn" style="display: none;">🔦 LED einschalten!</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentStep = 1;
+        const totalSteps = 7;
+        let musicPlaying = false;
+        
+        function toggleMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            const btn = document.getElementById('musicBtn');
+            
+            if (musicPlaying) {
+                audio.pause();
+                btn.textContent = '🔊 Musik: Aus';
+                btn.style.backgroundColor = '#666';
+                musicPlaying = false;
+            } else {
+                audio.volume = 0.3; // Leise Hintergrundmusik
+                audio.play();
+                btn.textContent = '🔇 Musik: An';
+                btn.style.backgroundColor = '#ff8c00';
+                musicPlaying = true;
+            }
+        }
+        
+        function showStep(step) {
+            // Alle Schritte ausblenden
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById(`step${i}`).classList.remove('active');
+            }
+            // Aktuellen Schritt anzeigen
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // Navigation aktualisieren
+            document.getElementById('prevBtn').disabled = step === 1;
+            document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-block';
+            document.getElementById('finishBtn').style.display = step === totalSteps ? 'inline-block' : 'none';
+        }
+        
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+        
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+        
+        function showHint(step) {
+            const hintBox = document.getElementById(`hint${step}`);
+            hintBox.classList.toggle('show');
+        }
+        
+        function showSuccess() {
+            document.getElementById('successMessage').style.display = 'block';
+            // Kleiner Lichteffekt
+            document.body.style.transition = 'background-color 1s ease';
+            document.body.style.backgroundColor = '#2a2a1a';
+            setTimeout(() => {
+                document.body.style.backgroundColor = '#1a1a1a';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
