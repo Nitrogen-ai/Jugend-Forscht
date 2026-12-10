@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Open Sans, Helvetica, sans-serif"><rect width="760" height="300" fill="#fff"/>
+<path d="M95 125 c-55 0 -70 45 -62 80 c10 45 45 62 62 55 c17 7 52 -10 62 -55 c8 -35 -7 -80 -62 -80z" fill="#e74c3c" stroke="#a93226" stroke-width="3"/>
+
+<rect x="65" y="95" width="7" height="105" fill="#9aa3ab" stroke="#5d6770" stroke-width="1.5"/>
+<rect x="117" y="95" width="10" height="105" fill="#d68a3c" stroke="#9c5b1c" stroke-width="1.5"/>
+<text x="68" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Zn −</text><text x="122" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Cu +</text>
+<text x="95" y="290" font-size="15" text-anchor="middle" fill="#1a2733">Apfel 1</text>
+<path d="M265 125 c-55 0 -70 45 -62 80 c10 45 45 62 62 55 c17 7 52 -10 62 -55 c8 -35 -7 -80 -62 -80z" fill="#e74c3c" stroke="#a93226" stroke-width="3"/>
+
+<rect x="235" y="95" width="7" height="105" fill="#9aa3ab" stroke="#5d6770" stroke-width="1.5"/>
+<rect x="287" y="95" width="10" height="105" fill="#d68a3c" stroke="#9c5b1c" stroke-width="1.5"/>
+<text x="238" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Zn −</text><text x="292" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Cu +</text>
+<text x="265" y="290" font-size="15" text-anchor="middle" fill="#1a2733">Apfel 2</text>
+<path d="M435 125 c-55 0 -70 45 -62 80 c10 45 45 62 62 55 c17 7 52 -10 62 -55 c8 -35 -7 -80 -62 -80z" fill="#e74c3c" stroke="#a93226" stroke-width="3"/>
+
+<rect x="405" y="95" width="7" height="105" fill="#9aa3ab" stroke="#5d6770" stroke-width="1.5"/>
+<rect x="457" y="95" width="10" height="105" fill="#d68a3c" stroke="#9c5b1c" stroke-width="1.5"/>
+<text x="408" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Zn −</text><text x="462" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Cu +</text>
+<text x="435" y="290" font-size="15" text-anchor="middle" fill="#1a2733">Apfel 3</text>
+<path d="M605 125 c-55 0 -70 45 -62 80 c10 45 45 62 62 55 c17 7 52 -10 62 -55 c8 -35 -7 -80 -62 -80z" fill="#e74c3c" stroke="#a93226" stroke-width="3"/>
+
+<rect x="575" y="95" width="7" height="105" fill="#9aa3ab" stroke="#5d6770" stroke-width="1.5"/>
+<rect x="627" y="95" width="10" height="105" fill="#d68a3c" stroke="#9c5b1c" stroke-width="1.5"/>
+<text x="578" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Zn −</text><text x="632" y="228" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">Cu +</text>
+<text x="605" y="290" font-size="15" text-anchor="middle" fill="#1a2733">Apfel 4</text>
+<path d="M122 95 C 122 45, 238 45, 238 95" stroke="#1a2733" stroke-width="3" fill="none"/>
+<path d="M292 95 C 292 45, 408 45, 408 95" stroke="#1a2733" stroke-width="3" fill="none"/>
+<path d="M462 95 C 462 45, 578 45, 578 95" stroke="#1a2733" stroke-width="3" fill="none"/>
+<path d="M68 95 L 68 22 L 350 22" stroke="#1a2733" stroke-width="3" fill="none"/>
+<path d="M632 95 L 632 22 L 410 22" stroke="#1a2733" stroke-width="3" fill="none"/>
+<polygon points="392,10 392,34 368,22" fill="#e74c3c" stroke="#1a2733" stroke-width="2"/><line x1="366" y1="9" x2="366" y2="35" stroke="#1a2733" stroke-width="3"/>
+<line x1="350" y1="22" x2="366" y2="22" stroke="#1a2733" stroke-width="3"/><line x1="392" y1="22" x2="410" y2="22" stroke="#1a2733" stroke-width="3"/>
+<path d="M372 4 l-8 -8 M380 4 l-8 -8" stroke="#e74c3c" stroke-width="2"/>
+<text x="425" y="15" font-size="14" text-anchor="start" fill="#1a2733">LED (langes Bein an Cu +)</text>
+</svg>

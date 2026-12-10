@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker der Straße – Knacke den Ampelcode · Jugend forscht</title>
+<!-- Motor der Jugend-forscht-Experimentierbeutel. Erzeugt von _Beutel-Motor/build_spiel.py aus beutel/inhalt.py. Nicht von Hand ändern. -->
+<style>
+:root {
+  --f: #c0392b; --f2: #8e5a00;
+  --bg: #f3f6f9; --karte: #ffffff; --karte2: #f7f9fb; --text: #18222d; --leise: #5b6b7b; --linie: #d8e1ea;
+  --ok: #1e8e4e; --ok-bg: #e6f6ec; --falsch: #b3262e; --falsch-bg: #fdecec; --gold: #b8860b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+}
+:root[data-theme="dark"] { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-size: 17px; }
+img { max-width: 100%; max-height: 460px; height: auto; border-radius: 10px; display: block; margin-inline: auto; }
+a { color: var(--f); }
+header.kopf { background: linear-gradient(135deg, var(--f), var(--f2)); color: #fff; padding: 18px 16px 14px; }
+header.kopf .innen { max-width: 860px; margin: 0 auto; }
+header.kopf .oben { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; opacity: .92; flex-wrap: wrap; }
+header.kopf .oben a { color: #fff; text-decoration: none; }
+header.kopf h1 { margin: 8px 0 2px; font-size: 1.5rem; line-height: 1.25; }
+header.kopf .unter { opacity: .9; font-size: .95rem; }
+.leiste { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.leiste button { flex: 1 1 0; min-width: 44px; border: 0; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.22); color: #fff; }
+.leiste button.fertig { background: #fff; color: var(--f); }
+.leiste button.aktiv { outline: 3px solid #fff; outline-offset: 1px; }
+.leiste button:disabled { opacity: .45; cursor: not-allowed; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 16px 60px; }
+.karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+.karte h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.karte h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.story { border-left: 5px solid var(--f); }
+.wer { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--f); font-weight: 700; margin-bottom: 4px; }
+.labor { border-left: 5px solid var(--gold); background: var(--karte2); }
+.labor ol { margin: 6px 0 0; padding-left: 1.3em; } .labor li { margin: 4px 0; }
+.foto { display: flex; gap: 10px; align-items: flex-start; background: var(--karte2); border: 1px dashed var(--leise); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+.sicher { background: #fff4d6; color: #5b4300; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sicher { background: #3a3015; color: #f5e3a8; } }
+.aufgabe { border-top: 3px solid var(--f); }
+.aufgabe .nr { display: inline-block; background: var(--f); color: #fff; border-radius: 99px; padding: 1px 10px; font-size: .78rem; font-weight: 700; margin-bottom: 6px; }
+.aufgabe.geloest { border-top-color: var(--ok); }
+.aufgabe.geloest .nr { background: var(--ok); }
+.opt { display: block; width: 100%; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px; margin: 7px 0; font: inherit; cursor: pointer; }
+.opt.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+.kachel { border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 12px; padding: 8px; font: inherit; font-size: .9rem; cursor: pointer; text-align: center; }
+.kachel img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; border-radius: 8px; margin-bottom: 4px; }
+.kachel.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.ordnen-liste { display: flex; flex-direction: column; gap: 7px; margin: 8px 0; }
+.ordnen-liste button { position: relative; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px 10px 46px; font: inherit; cursor: pointer; }
+.ordnen-liste button .pos { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linie); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.ordnen-liste button.an .pos { background: var(--f); border-color: var(--f); color: #fff; }
+.luecken select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 2px solid var(--linie); background: var(--karte); color: var(--text); margin: 2px; max-width: 100%; }
+.luecken { line-height: 2.3; }
+input[type=text], input[type=number], input[type=password], textarea { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--linie); border-radius: 10px; background: var(--karte); color: var(--text); }
+textarea { min-height: 86px; resize: vertical; }
+.zahl { display: flex; gap: 8px; align-items: center; } .zahl input { max-width: 200px; } .zahl span { color: var(--leise); }
+.knopf { display: inline-block; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 700; background: var(--f); color: #fff; cursor: pointer; margin: 8px 6px 0 0; text-decoration: none; }
+.knopf.leise { background: var(--karte2); color: var(--text); border: 1px solid var(--linie); }
+.knopf:disabled { opacity: .5; cursor: not-allowed; }
+.rueck { border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .95rem; }
+.rueck.ok { background: var(--ok-bg); color: var(--ok); } .rueck.falsch { background: var(--falsch-bg); color: var(--falsch); }
+.rueck .erkl { color: var(--text); margin-top: 6px; }
+.impulse { border-left: 5px solid #8e44ad; }
+.impuls { background: var(--karte2); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.impuls b { color: #8e44ad; }
+.code { text-align: center; border: 3px solid var(--f); }
+.code .wort { font-size: 2.1rem; font-weight: 800; letter-spacing: .14em; color: var(--f); margin: 6px 0; word-break: break-word; }
+.lorbeer { border-left: 5px solid #3f7a24; }
+.lorbeer .frage { margin: 10px 0 4px; font-weight: 600; }
+.lorbeer .musterl { display: none; background: var(--ok-bg); border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: .93rem; }
+.lorbeer .musterl.zeigen { display: block; }
+.klein { font-size: .85rem; color: var(--leise); }
+.urkunde { background: #fffdf5; color: #2a2414; border: 6px double var(--gold); border-radius: 16px; padding: 26px 22px; text-align: center; }
+.urkunde h2 { font-size: 1.7rem; margin: 4px 0; color: var(--gold); }
+.urkunde .namen { font-size: 1.3rem; font-weight: 700; margin: 10px 0; }
+.urkunde table { margin: 14px auto 0; border-collapse: collapse; font-size: .95rem; text-align: left; }
+.urkunde td { padding: 3px 10px; border-bottom: 1px solid #e8dfc0; }
+.sl table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.sl td, .sl th { border-bottom: 1px solid var(--linie); padding: 6px; text-align: left; vertical-align: top; }
+@media print { header.kopf, .nicht-drucken, .knopf { display: none !important; } body { background: #fff; } main { padding: 0; } }
+@media (prefers-reduced-motion: no-preference) { .karte { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(6px); } } }
+</style>
+</head>
+<body>
+<header class="kopf"><div class="innen">
+  <div class="oben"><a href="../../index.html">← Alle Experimentierbeutel</a><span><a href="../journal.pdf">📄 Laborjournal (PDF)</a> <span id="musik"></span></span></div>
+  <h1>🚦 Hacker der Straße – Knacke den Ampelcode</h1>
+  <div class="unter">Elektronik und Programmieren mit Arduino</div>
+  <div class="leiste nicht-drucken" id="leiste"></div>
+</div></header>
+<main id="app"></main>
+<script>const INHALT = {"slug": "ampel", "titel": "Hacker der Straße – Knacke den Ampelcode", "untertitel": "Elektronik und Programmieren mit Arduino", "icon": "🚦", "farbe": "#c0392b", "farbe2": "#8e5a00", "journal_name": "Laborjournal", "leitfrage": "Wie steuert ein Mikrocontroller eine Ampel so, dass Autos und Fußgänger:innen sicher über die Kreuzung kommen?", "material": ["Arduino UNO mit USB-Kabel", "Steckplatine (Breadboard)", "je 1 rote, gelbe und grüne LED", "3 Schutzwiderstände 220 Ω", "Steckkabel (Jumper Wires)", "1 Tastschalter (für Station 5)", "iPad + Laptop/PC mit Tinkercad"], "sicherheit": ["Nur mit der USB-Spannung (5 V) arbeiten, nie mit Netzspannung.", "Bauteile nur umstecken, wenn das USB-Kabel abgezogen ist."], "intro": {"wer": "Verkehrszentrale · Notruf", "bild": "img/titel.jpg", "bild_alt": "Hacker vor einer alten Ampelsteuerung", "text": ["Montag, 7:42 Uhr. Die Ampel an der Kreuzung vor der Schule spielt verrückt: Rot, Gelb und Grün leuchten gleichzeitig. Autos hupen, niemand traut sich über die Straße.", "Ada Signal, Ingenieurin der Verkehrszentrale, ruft euch an: „Die alte Steuerung ist hinüber. Wir brauchen eine Ersatzsteuerung, und zwar schnell. Ihr seid ab heute unser Ampel-Hacker-Team. Die Guten natürlich!“", "Eure Werkzeuge: ein Mikrocontroller, ein paar Leuchtdioden und euer Kopf. Knackt den Ampelcode in fünf Stationen."]}, "stationen": [{"id": "s1", "titel": "Chaos an der Kreuzung", "wer": "Ada Signal", "bild": "img/erste-ampel.jpg", "bild_alt": "Erste elektrische Ampel 1914", "story": ["„Bevor ihr irgendetwas programmiert, müsst ihr wissen, was eine Ampel eigentlich tut“, sagt Ada. „Eine Ampel ist ein Ablauf: Jede Farbe hat ihre Zeit und ihre Bedeutung.“", "Die erste elektrische Ampel stand übrigens 1914 in Cleveland (USA). Eine der ersten in Deutschland leuchtete ab 1924 am Potsdamer Platz in Berlin, auf einem Turm mitten auf der Kreuzung."], "journal": "Aufgabe 1: Malt die vier Phasen der Autoampel aus.", "aufgaben": [{"typ": "ordnen", "frage": "Bringt die Phasen der <b>Autoampel<\/b> in die richtige Reihenfolge, beginnend mit Rot.", "schritte": ["Rot", "Rot und Gelb", "Grün", "Gelb"], "erklaerung": "Nach Gelb beginnt alles wieder bei Rot. Dieser Kreislauf heißt Phasenfolge."}, {"typ": "mc", "frage": "Was bedeutet die Phase <b>Rot und Gelb<\/b>?", "optionen": ["Gleich wird es grün: Bereit machen zum Anfahren.", "Vorsichtig weiterfahren.", "Jetzt dürfen Fußgänger:innen gehen.", "Die Ampel ist gestört."], "richtig": [0]}, {"typ": "mc", "frage": "Welche Farben zeigt eine <b>Fußgängerampel<\/b> in Deutschland?", "optionen": ["Nur Rot und Grün", "Rot, Gelb und Grün", "Rot, Rot-Gelb, Grün und Gelb", "Nur gelbes Blinklicht"], "richtig": [0], "erklaerung": "Fußgänger:innen brauchen keine Ankündigung zum Anfahren: Bei ihnen gibt es nur Stehen (Rot) und Gehen (Grün)."}], "impulse": ["Denkt an euren Schulweg: Was passiert direkt bevor die Autos losfahren dürfen?", "Die Autoampel hat vier Phasen. Zwei davon bestehen aus einer Farbe, eine aus zwei Farben gleichzeitig.", "Rot → Rot und Gelb → Grün → Gelb → (wieder Rot)."], "code": {"art": "belohnung", "wort": "PHASE", "hash": "705db018"}, "loesungen": ["Rot → Rot-Gelb → Grün → Gelb", "Rot-Gelb kündigt Grün an", "Fußgängerampel: nur Rot/Grün"], "lorbeer": [{"frage": "In den USA gibt es keine Rot-Gelb-Phase. Welchen Vorteil hat sie bei uns?", "antwort": "Die Fahrer:innen werden vorgewarnt und können rechtzeitig anfahren. Der Verkehr fließt schneller ab."}, {"frage": "Ein Ampelumlauf dauert 60 s, davon 25 s Grün für Autos. Wie viel Prozent der Zeit ist Grün?", "antwort": "25 : 60 ≈ 0,42, also etwa 42 %."}]}, {"id": "s2", "titel": "Bauteile-Check", "wer": "Ada Signal", "story": ["Ada kippt eine Kiste mit Elektronik auf den Tisch. „Hier ist alles drin, was ich finden konnte. Aber nicht alles davon braucht ihr für eine einfache Autoampel.“"], "journal": "Aufgabe 2: Bauteilliste und LED beschriften.", "aufgaben": [{"typ": "kacheln", "frage": "Wählt alle Bauteile aus, die ihr für eine <b>einfache Autoampel<\/b> braucht.", "richtig": [{"text": "Rote LED", "bild": "img/led-rot.jpg"}, {"text": "Gelbe LED", "bild": "img/led-gelb.jpg"}, {"text": "Grüne LED", "bild": "img/led-gruen.jpg"}, {"text": "Schutzwiderstand 220 Ω", "bild": "img/widerstand.jpg"}, {"text": "Steckplatine", "bild": "img/steckplatine.jpg"}, {"text": "Arduino UNO", "bild": "img/arduino.jpg"}, {"text": "Steckkabel rot", "bild": "img/kabel-rot.jpg"}, {"text": "Steckkabel blau", "bild": "img/kabel-blau.jpg"}, {"text": "USB-Kabel", "bild": "img/usb.jpg"}], "falsch": [{"text": "Blaue LED", "bild": "img/led-blau.jpg"}, {"text": "Weiße LED", "bild": "img/led-weiss.jpg"}, {"text": "Tastschalter", "bild": "img/taster.jpg"}, {"text": "Potentiometer", "bild": "img/poti.jpg"}, {"text": "9-V-Batterieclip", "bild": "img/netzteil.jpg"}], "erklaerung": "Den Tastschalter braucht ihr erst in Station 5 für die Fußgängerampel. Strom bekommt der Arduino über das USB-Kabel."}, {"typ": "mc", "frage": "Welches Bein der LED wird mit dem Pluspol verbunden?", "bild": "img/led-aufbau.jpg", "optionen": ["Das längere Bein (Anode)", "Das kürzere Bein (Kathode)", "Egal, eine LED leuchtet in beide Richtungen"], "richtig": [0], "erklaerung": "Merkspruch: <b>Lang<\/b> ist <b>Plus<\/b>. Eine LED ist eine Diode und lässt Strom nur in eine Richtung durch."}, {"typ": "mc", "frage": "Wozu dient der Schutzwiderstand (220 Ω) vor jeder LED?", "optionen": ["Er begrenzt den Strom, damit die LED nicht durchbrennt.", "Er macht die LED heller.", "Er speichert Strom für später.", "Er ändert die Farbe der LED."], "richtig": [0]}], "impulse": ["Für jede Farbe der Autoampel braucht ihr ein Licht. Was braucht jedes Licht noch zum Schutz?", "Ihr braucht 3 LEDs, 3 Widerstände, etwas zum Verbinden, etwas zum Steuern und Strom. Blau und Weiß kommen an keiner Ampel vor.", "Richtig sind: rote, gelbe, grüne LED, Widerstand, Steckplatine, Arduino, beide Steckkabel, USB-Kabel."], "code": {"art": "belohnung", "wort": "DIODE", "hash": "e5850d30"}, "loesungen": ["9 Kacheln: 3 LEDs, Widerstand, Steckplatine, Arduino, 2 Kabel, USB", "Langes Bein = Anode = Plus", "Widerstand begrenzt den Strom"], "lorbeer": [{"frage": "Der Arduino-Pin liefert 5 V, die LED braucht 2 V und höchstens 15 mA. Wie groß muss der Widerstand sein? (R = U : I)", "antwort": "Am Widerstand liegen 5 V − 2 V = 3 V. R = 3 V : 0,015 A = 200 Ω. Der nächste übliche Wert ist 220 Ω."}, {"frage": "Was passiert, wenn ihr den Widerstand weglasst?", "antwort": "Der Strom wird zu groß: Die LED leuchtet kurz sehr hell und kann kaputtgehen, auch der Arduino-Pin wird überlastet."}]}, {"id": "s3", "titel": "Die Ampel in Tinkercad", "wer": "Ada Signal", "bild": "img/hacker.jpg", "bild_alt": "Team an einer Ampelsteuerung", "story": ["„Echte Bauteile gehen kaputt, virtuelle nicht“, grinst Ada. „Also baut ihr die Schaltung erst am Computer und testet sie in der Simulation.“"], "labor": {"titel": "Schaltung in Tinkercad bauen", "schritte": ["Öffnet <b>tinkercad.com/joinclass<\/b>, gebt den Klassencode der Lehrperson ein und meldet euch mit Spitznamen an.", "Erstellt einen neuen <b>Schaltkreis<\/b> und nennt ihn „Ampelschaltung“.", "Zieht einen <b>Arduino Uno<\/b> und eine <b>kleine Steckplatine<\/b> auf die Arbeitsfläche.", "Steckt die drei LEDs auf: <b>rot an Pin 12, gelb an Pin 11, grün an Pin 10<\/b> (jeweils das lange Bein, die Anode).", "Verbindet jedes kurze Bein (Kathode) über einen <b>220-Ω-Widerstand<\/b> mit der blauen Minus-Leiste.", "Verbindet die Minus-Leiste mit dem Anschluss <b>GND<\/b> am Arduino."], "foto": "ein Bildschirmfoto eurer fertigen Schaltung in Tinkercad."}, "journal": "Aufgabe 3: Pinbelegung und Bildschirmfoto.", "aufgaben": [{"typ": "mc", "frage": "Hinter dem Fragezeichen verbirgt sich der Anschluss, an dem alle Minuspole enden. Wie heißt er?", "bild": "img/gnd.jpg", "optionen": ["GND (Ground, Masse)", "5V", "Pin 13", "A0"], "richtig": [0], "erklaerung": "GND ist der gemeinsame Minuspol. Ohne Verbindung zu GND ist der Stromkreis nicht geschlossen."}, {"typ": "mc", "frage": "Warum bekommt jede LED einen <b>eigenen<\/b> Widerstand?", "optionen": ["Damit jede LED genau richtig begrenzt wird, egal wie viele gleichzeitig leuchten.", "Weil Widerstände sonst heiß werden und schmelzen.", "Das ist nur in Tinkercad nötig, in echt nicht."], "richtig": [0]}, {"typ": "check", "frage": "Checkliste: Eure Schaltung in Tinkercad", "punkte": ["Rot an Pin 12, Gelb an Pin 11, Grün an Pin 10", "Langes Bein (Anode) zum Pin, kurzes Bein (Kathode) zum Widerstand", "Alle Widerstände an der Minus-Leiste, Minus-Leiste an GND", "Bildschirmfoto ins Laborjournal eingefügt"]}], "impulse": ["Strom fließt nur im geschlossenen Kreis: vom Pin durch die LED zurück zum Arduino.", "Auf dem Arduino stehen die Anschlüsse aufgedruckt: 5V, 3.3V, GND, A0 … und die Zahlen 0 bis 13.", "Pin → langes Bein der LED → kurzes Bein → Widerstand → Minus-Leiste → GND."], "code": {"art": "belohnung", "wort": "GND", "hash": "e4f40534"}, "loesungen": ["Fragezeichen = GND", "eigener Widerstand je LED", "Pinbelegung rot 12 · gelb 11 · grün 10"], "lorbeer": [{"frage": "Startet in Tinkercad die Simulation, ohne Code zu schreiben. Warum leuchtet nichts?", "antwort": "Die Pins sind noch nicht als Ausgang eingeschaltet. Erst der Code (pinMode, digitalWrite) gibt Strom auf die Pins."}]}, {"id": "s4", "titel": "Der Ampelcode", "wer": "Ada Signal", "bild": "img/ide.jpg", "bild_alt": "Arduino-Programm mit digitalWrite und delay", "story": ["„Jetzt kommt der Code“, sagt Ada. „Ein Mikrocontroller macht nichts von allein. Ihr müsst ihm genau sagen, welcher Pin wann Strom bekommt und wie lange.“", "<code>digitalWrite(12, HIGH)<\/code> schaltet Pin 12 ein, <code>LOW<\/code> schaltet ihn aus. <code>delay(1000)<\/code> wartet 1000 Millisekunden."], "labor": {"titel": "Programmieren und auf die echte Ampel übertragen", "schritte": ["Klickt in Tinkercad auf <b>Code<\/b>. Baut mit Blöcken oder als Text die Phasenfolge aus Station 1.", "Testet mit <b>Simulation starten<\/b>. Läuft die Ampel richtig herum?", "Baut die Schaltung mit echten Bauteilen auf der Steckplatine nach, genau wie in Tinkercad.", "Kopiert den Text-Code (C++) und ladet ihn auf den echten Arduino: mit der Arduino IDE oder in Chrome mit dem Werkzeug <a href=\"https://nitrogen-ai.github.io/Informatik/SEK-I/Profilkurs/werkzeuge/arduino-hochladen.html\" target=\"_blank\" rel=\"noopener\">Arduino hochladen<\/a>.", "Zeigt der Lehrperson eure laufende Ampel."], "sicherheit": "Erst fertig stecken, dann das USB-Kabel einstecken.", "foto": "eure echte Ampel bei Rot und bei Grün (ein kurzes Video ist auch toll)."}, "journal": "Aufgabe 4: Code ergänzen und Fotos der echten Ampel.", "aufgaben": [{"typ": "ordnen", "frage": "Bringt die Befehle für <b>einen Ampelumlauf<\/b> in die richtige Reihenfolge.", "schritte": ["Rot an · 3 s warten", "Gelb dazuschalten · 1 s warten", "Rot und Gelb aus, Grün an · 3 s warten", "Grün aus, Gelb an · 1 s warten", "Gelb aus · zurück zum Anfang"]}, {"typ": "zahl", "frage": "Welche Zahl gehört in <code>delay( ? )<\/code>, damit Grün <b>3 Sekunden<\/b> leuchtet?", "einheit": "ms", "min": 3000, "max": 3000, "tipp": "delay rechnet in Millisekunden: 1 Sekunde = 1000 Millisekunden."}, {"typ": "mc", "frage": "Was bewirkt <code>digitalWrite(12, HIGH);<\/code>?", "optionen": ["Pin 12 bekommt 5 V: Die rote LED leuchtet.", "Pin 12 wird ausgeschaltet.", "Das Programm wartet 12 Sekunden.", "Die LED an Pin 12 wird heller gedimmt."], "richtig": [0]}], "impulse": ["Schaut euch eure Phasenfolge aus Station 1 an: Jede Phase ist ein Schritt, danach wird gewartet.", "Rot-Gelb heißt: Rot bleibt an, Gelb kommt dazu. Bei Grün müssen Rot und Gelb wieder aus.", "void loop() { digitalWrite(12,HIGH); delay(3000); digitalWrite(11,HIGH); delay(1000); digitalWrite(12,LOW); digitalWrite(11,LOW); digitalWrite(10,HIGH); delay(3000); digitalWrite(10,LOW); digitalWrite(11,HIGH); delay(1000); digitalWrite(11,LOW); }"], "code": {"art": "freigabe", "text": "Zeigt der Lehrperson eure <b>echte<\/b> Ampel auf der Steckplatine, wie sie die Phasen durchläuft. Sie nennt euch den Code.", "hash": "dbe07c6b"}, "loesungen": ["Reihenfolge wie Station 1, Grün = delay(3000)", "HIGH = 5 V an", "Freigabe nur bei echter, richtig laufender Ampel"], "lorbeer": [{"frage": "Baut ein Nachtprogramm: Gelb blinkt im Sekundentakt. Wie sieht die Schleife aus?", "antwort": "loop: digitalWrite(11, HIGH); delay(500); digitalWrite(11, LOW); delay(500);"}, {"frage": "Wie lang dauert ein ganzer Umlauf eurer Ampel?", "antwort": "3 s + 1 s + 3 s + 1 s = 8 s."}]}, {"id": "s5", "titel": "Die gefährliche Kreuzung", "wer": "Ada Signal", "bild": "img/ampelmaennchen.jpg", "bild_alt": "Berliner Ampelmännchen", "story": ["„Super, die Autos fahren wieder!“, ruft Ada. „Aber jetzt beschweren sich die Kinder: Sie kommen nicht über die Straße.“", "An vielen Kreuzungen gibt es deshalb einen Taster für Fußgänger:innen. Wird er gedrückt, muss die Autoampel sicher auf Rot schalten, bevor das grüne Ampelmännchen erscheint."], "journal": "Aufgabe 5: Ablauf an der Kreuzung.", "aufgaben": [{"typ": "ordnen", "frage": "Jemand drückt den Taster. Bringt den sicheren Ablauf in die richtige Reihenfolge.", "schritte": ["Taster wird gedrückt", "Autoampel: Grün → Gelb", "Autoampel: Rot", "Fußgängerampel: Grün", "Fußgängerampel: Rot", "Autoampel: Rot-Gelb → Grün"]}, {"typ": "kacheln", "frage": "Welche Kombinationen dürfen <b>niemals<\/b> gleichzeitig vorkommen?", "richtig": ["Auto Grün + Fußgänger Grün", "Auto Gelb + Fußgänger Grün", "Auto Rot-Gelb + Fußgänger Grün"], "falsch": ["Auto Rot + Fußgänger Grün", "Auto Grün + Fußgänger Rot", "Auto Rot + Fußgänger Rot"], "erklaerung": "Fußgänger:innen dürfen nur gehen, wenn die Autos sicher Rot haben. Beide Rot gleichzeitig ist erlaubt (Sicherheitszeit)."}, {"typ": "mc", "frage": "Programmierer:innen beschreiben die Fußgängerampel als <b>Objekt<\/b> mit Zustand und Methoden. Was ist ihr <b>Zustand<\/b>?", "optionen": ["Rot oder Grün", "umschalten()", "der Taster", "die Kreuzung"], "richtig": [0], "erklaerung": "Der Zustand sagt, wie das Objekt gerade ist (Rot/Grün). Methoden wie umschalten() verändern den Zustand."}, {"typ": "mc", "frage": "Woher stammt das Ampelmännchen mit Hut?", "optionen": ["Aus Ost-Berlin (DDR), entworfen 1961 von Karl Peglau", "Aus Paris, als Werbefigur", "Aus München, zu den Olympischen Spielen 1972"], "richtig": [0]}], "impulse": ["Sicherheit zuerst: Bevor Fußgänger:innen Grün bekommen, müssen alle Autos stehen.", "Die Autoampel geht den normalen Weg von Grün nach Rot (über Gelb). Erst dann ist die Straße frei.", "Taster → Auto Gelb → Auto Rot → Fußgänger Grün → Fußgänger Rot → Auto Rot-Gelb und Grün. Verboten ist jedes Fußgänger-Grün, solange Auto nicht Rot ist."], "code": {"art": "belohnung", "wort": "KREUZUNG", "hash": "7b02eca0"}, "loesungen": ["Ablauf: Taster → Gelb → Rot → F-Grün → F-Rot → Rot-Gelb/Grün", "Nie: Fußgänger Grün bei Auto Grün/Gelb/Rot-Gelb", "Zustand = Rot/Grün; Ampelmännchen 1961 Ost-Berlin"], "lorbeer": [{"frage": "Ergänzt eure echte Schaltung um eine Fußgängerampel (2 LEDs) und den Taster an Pin 2. Welcher Befehl fragt den Taster ab?", "antwort": "digitalRead(2) liefert HIGH, wenn gedrückt (mit Widerstand nach GND). Zum Beispiel: if (digitalRead(2) == HIGH) { … Ablauf starten … }"}, {"frage": "Vertiefung: Löst auf inf-schule.de (OOP mit Scratch) die Abschnitte bis 2.3 zur gefährlichen Kreuzung.", "antwort": "Ziel: Auto und Fußgänger:in als Objekte mit Zustand und Methoden darstellen, sodass ihre Wege sich nie gleichzeitig kreuzen."}]}], "finale": {"wer": "Ada Signal", "titel": "Ampelcode geknackt!", "loesungswort": "GRÜNE WELLE", "text": ["Ada strahlt: „Die Kreuzung läuft wieder, und das sicherer als vorher. Ihr habt eine Ampel geplant, gebaut, programmiert und gegen Unfälle abgesichert. Das ist echte Ingenieursarbeit!“", "Eine <b>grüne Welle<\/b> ist übrigens das Meisterstück der Ampelprogrammierung: Mehrere Ampeln hintereinander sind so getaktet, dass man bei passender Geschwindigkeit immer Grün hat."], "vertiefung": ["Wie entsteht Licht in einer LED? <a href=\"https://www.leifiphysik.de/elektronik/halbleiterdiode/grundwissen/leuchtdioden-led-einfuehrung\" target=\"_blank\" rel=\"noopener\">LEIFIphysik: Leuchtdioden<\/a>", "Objektorientiert programmieren: <a href=\"https://inf-schule.de/oop/scratch\" target=\"_blank\" rel=\"noopener\">inf-schule: OOP mit Scratch<\/a>"]}, "url": "https://nitrogen-ai.github.io/Jugend-Forscht/beutel/ampel/", "pin_hash": "ebcc8a53"};</script>
+<script>
+"use strict";
+const I = INHALT, SCHLUESSEL = "jf-beutel-" + I.slug;
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s).trim().toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS").replace(/[^A-Z0-9]/g, "");
+const fnv = (s) => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
+const mischen = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const zahl = (s) => { const t = String(s).replace(",", ".").replace(/[^0-9.\-]/g, ""); return t === "" ? NaN : parseFloat(t); };
+
+let S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} };
+try { const g = JSON.parse(localStorage.getItem(SCHLUESSEL) || "null"); if (g && typeof g === "object") S = Object.assign(S, g); } catch (e) {}
+const speichern = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(S)); } catch (e) {} };
+const N = I.stationen.length;
+const stationFertig = (i) => !!S.codes[I.stationen[i].id];
+const aufgabeId = (st, k) => st.id + "-" + k;
+
+// ---------- Kopfleiste ----------
+let ansicht = { art: "start", i: 0 };
+function leiste() {
+  const l = document.getElementById("leiste"); l.innerHTML = "";
+  if (!S.team) return;
+  I.stationen.forEach((st, i) => {
+    const b = $(`<button title="${esc(st.titel)}">${i + 1}</button>`);
+    if (stationFertig(i)) b.classList.add("fertig");
+    if (ansicht.art === "station" && ansicht.i === i) b.classList.add("aktiv");
+    b.disabled = i > S.offen;
+    b.onclick = () => zeige({ art: "station", i });
+    l.appendChild(b);
+  });
+  const z = $(`<button title="Ziel">🏆</button>`);
+  z.disabled = S.offen < N; if (ansicht.art === "finale") z.classList.add("aktiv"); if (S.offen >= N) z.classList.add("fertig");
+  z.onclick = () => zeige({ art: "finale" }); l.appendChild(z);
+}
+function zeige(a) { ansicht = a; leiste(); const app = document.getElementById("app"); app.innerHTML = "";
+  if (a.art === "start") start(app); else if (a.art === "station") station(app, a.i); else if (a.art === "finale") finale(app); else if (a.art === "sl") spielleitung(app);
+  window.scrollTo(0, 0); }
+
+// ---------- Musik (optional) ----------
+if (I.musik) {
+  const audio = new Audio(I.musik); audio.loop = true; audio.volume = 0.3; let an = false;
+  const k = $(`<button class="knopf leise" style="margin:0;padding:3px 10px;font-size:.8rem">🔈 Musik</button>`);
+  k.onclick = () => { an = !an; if (an) { audio.play().catch(() => {}); k.textContent = "🔊 Musik an"; } else { audio.pause(); k.textContent = "🔈 Musik"; } };
+  document.getElementById("musik").appendChild(k);
+}
+
+// ---------- Start ----------
+function start(app) {
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.intro.wer || "")}</div>${I.intro.bild ? `<img src="${esc(I.intro.bild)}" alt="${esc(I.intro.bild_alt || "")}" style="margin-bottom:12px">` : ""}${I.intro.text.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  app.appendChild($(`<section class="karte"><h2>🎯 Eure Mission</h2><p>${I.leitfrage}</p>
+    <p class="klein">${N} Stationen · jede Station endet mit einem Code für euer ${esc(I.journal_name)} · Impulse helfen, wenn ihr feststeckt · Lorbeer-Aufgaben für Schnelle</p></section>`));
+  const k = $(`<section class="karte"><h2>👥 Euer Forschungsteam</h2>
+    <label for="team">Vornamen aller Teammitglieder</label><input type="text" id="team" placeholder="z. B. Ada, Ben und Can" autocomplete="off">
+    <button class="knopf" id="los">${S.team ? "Weiter forschen" : "Los geht's"} →</button>
+    ${S.team ? `<button class="knopf leise" id="neu">Neues Team (alles zurücksetzen)</button>` : ""}
+    <p class="klein">Euer Fortschritt bleibt auf diesem iPad gespeichert.</p></section>`);
+  app.appendChild(k);
+  const inp = k.querySelector("#team"); inp.value = S.team;
+  k.querySelector("#los").onclick = () => { const t = inp.value.trim(); if (t.length < 2) { inp.focus(); inp.style.borderColor = "var(--falsch)"; return; }
+    S.team = t; if (!S.start) S.start = Date.now(); speichern(); zeige({ art: "station", i: Math.min(S.offen, N - 1) }); };
+  const n = k.querySelector("#neu"); if (n) n.onclick = () => { if (n.dataset.sicher) { S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; speichern(); zeige({ art: "start" }); } else { n.dataset.sicher = 1; n.textContent = "Wirklich? Nochmal tippen"; } };
+  if (I.material) app.appendChild($(`<section class="karte labor"><h3>🎒 Im Beutel</h3><ul>${I.material.map((m) => `<li>${m}</li>`).join("")}</ul>${I.sicherheit ? `<div class="sicher">🦺 ${I.sicherheit.join(" ")}</div>` : ""}</section>`));
+}
+
+// ---------- Station ----------
+function station(app, i) {
+  const st = I.stationen[i];
+  app.appendChild($(`<section class="karte story"><div class="wer">Station ${i + 1} von ${N}${st.wer ? " · " + esc(st.wer) : ""}</div><h2>${esc(st.titel)}</h2>
+    ${st.bild ? `<img src="${esc(st.bild)}" alt="${esc(st.bild_alt || "")}" style="margin:6px 0 10px">` : ""}${st.story.map((p) => `<p>${p}</p>`).join("")}
+    ${st.journal ? `<p class="klein">📄 Im ${esc(I.journal_name)}: ${esc(st.journal)}</p>` : ""}</section>`));
+  if (st.labor) {
+    const l = st.labor;
+    app.appendChild($(`<section class="karte labor"><h3>🔬 ${esc(l.titel || "Jetzt seid ihr im Labor")}</h3>${l.text ? `<p>${l.text}</p>` : ""}
+      ${l.schritte ? `<ol>${l.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
+      ${l.sicherheit ? `<div class="sicher">🦺 ${l.sicherheit}</div>` : ""}
+      ${l.foto ? `<div class="foto">📷 <div><b>Foto fürs ${esc(I.journal_name)}:</b> ${l.foto}</div></div>` : ""}</section>`));
+  }
+  st.aufgaben.forEach((a, k) => app.appendChild(aufgabe(st, a, k, () => zeige({ art: "station", i }))));
+  // Impulse
+  const nImp = S.impulse[st.id] || 0;
+  const imp = $(`<section class="karte impulse nicht-drucken"><h3>💡 Impulse</h3><p class="klein">Ihr steckt fest? Holt euch einen Impuls: erst einen Denkanstoß, dann ein Werkzeug, zuletzt den Lösungsweg. Kreuzt im ${esc(I.journal_name)} an, wie viele ihr gebraucht habt.</p><div class="liste"></div></section>`);
+  const namen = ["Impuls 1 · Denkanstoß", "Impuls 2 · Werkzeug", "Impuls 3 · Lösungsweg"];
+  st.impulse.slice(0, nImp).forEach((t, j) => imp.querySelector(".liste").appendChild($(`<div class="impuls"><b>${namen[j]}</b><br>${t}</div>`)));
+  if (nImp < st.impulse.length) { const b = $(`<button class="knopf leise">${namen[nImp]} anzeigen</button>`); b.onclick = () => { S.impulse[st.id] = nImp + 1; speichern(); zeige({ art: "station", i }); }; imp.appendChild(b); }
+  app.appendChild(imp);
+  // Code
+  const alle = st.aufgaben.every((a, k) => S.geloest[aufgabeId(st, k)]);
+  if (alle) app.appendChild(codeKarte(st, i));
+  else app.appendChild($(`<section class="karte code" style="opacity:.6"><h3>🔒 Code dieser Station</h3><p class="klein">Löst alle Aufgaben dieser Station, dann erscheint hier euer Code.</p></section>`));
+  if (st.lorbeer && st.lorbeer.length) app.appendChild(lorbeerKarte(st, i));
+}
+
+function codeKarte(st, i) {
+  const c = st.code;
+  if (c.art === "freigabe" && !S.codes[st.id]) {
+    const k = $(`<section class="karte code"><h3>🔐 Freigabe durch die Lehrperson</h3><p>${c.text || "Zeigt der Lehrperson euer Ergebnis. Sie verrät euch den Code."}</p>
+      <input type="text" placeholder="Code der Lehrperson" autocomplete="off" autocapitalize="characters" style="max-width:320px;margin:0 auto;text-align:center"><br><button class="knopf">Code prüfen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { const v = norm(k.querySelector("input").value); const r = k.querySelector(".rueck"); r.hidden = false;
+      if (fnv(v) === c.hash) { S.codes[st.id] = v; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); zeige({ art: "station", i }); }
+      else { r.className = "rueck falsch"; r.textContent = "Dieser Code stimmt nicht. Fragt die Lehrperson noch einmal."; } };
+    return k;
+  }
+  if (!S.codes[st.id]) { S.codes[st.id] = c.wort; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); leiste(); }
+  const k = $(`<section class="karte code"><h3>🔓 Code von Station ${i + 1}</h3><div class="wort">${esc(S.codes[st.id])}</div><p class="klein">Tragt den Code in die Siegelleiste eures ${esc(I.journal_name)}s ein.</p>
+    <button class="knopf">${i + 1 < N ? "Weiter zu Station " + (i + 2) : "Zum Ziel 🏆"} →</button></section>`);
+  k.querySelector("button").onclick = () => zeige(i + 1 < N ? { art: "station", i: i + 1 } : { art: "finale" });
+  return k;
+}
+
+function lorbeerKarte(st, i) {
+  const k = $(`<section class="karte lorbeer"><h3>🌿 Lorbeer-Aufgaben</h3><p class="klein">Freiwillig für Schnelle. Erst selbst im ${esc(I.journal_name)} lösen, dann vergleichen. Gelöst? Tippt auf „Gelöst“.</p></section>`);
+  st.lorbeer.forEach((l, j) => {
+    const key = st.id + "-L" + j, ok = !!S.lorbeer[key];
+    const d = $(`<div><div class="frage">${ok ? "🌿 " : ""}L${j + 1} · ${l.frage}</div><button class="knopf leise">Musterlösung zeigen</button><div class="musterl">${l.antwort}<br><button class="knopf" style="margin-top:6px">${ok ? "✓ Gelöst" : "Gelöst"}</button></div></div>`);
+    d.querySelector(".knopf.leise").onclick = () => d.querySelector(".musterl").classList.toggle("zeigen");
+    d.querySelector(".musterl .knopf").onclick = () => { S.lorbeer[key] = !S.lorbeer[key]; speichern(); zeige({ art: "station", i }); };
+    if (ok) d.querySelector(".musterl").classList.add("zeigen");
+    k.appendChild(d);
+  });
+  return k;
+}
+
+// ---------- Aufgaben ----------
+function aufgabe(st, a, k, neu) {
+  const id = aufgabeId(st, k), fertig = !!S.geloest[id];
+  const box = $(`<section class="karte aufgabe${fertig ? " geloest" : ""}"><span class="nr">Aufgabe ${k + 1}${fertig ? " ✓" : ""}</span><h3>${a.frage}</h3>${a.bild ? `<img src="${esc(a.bild)}" alt="" style="margin:6px 0">` : ""}<div class="feld"></div><div class="rueck" hidden></div></section>`);
+  const feld = box.querySelector(".feld"), r = box.querySelector(".rueck");
+  const melde = (ok, text) => { r.hidden = false; r.className = "rueck " + (ok ? "ok" : "falsch"); r.innerHTML = text + (ok && a.erklaerung ? `<div class="erkl">${a.erklaerung}</div>` : ""); };
+  const geschafft = () => { S.geloest[id] = true; speichern(); setTimeout(neu, a.erklaerung ? 1800 : 600); };
+  const pruef = (txt = "Prüfen") => { const b = $(`<button class="knopf">${txt}</button>`); feld.appendChild(b); return b; };
+  if (fertig) { feld.innerHTML = `<p class="klein">Gelöst ✓${a.typ === "text" && S.texte[id] ? " · Eure Antwort: " + esc(S.texte[id]) : ""}${a.typ === "zahl" && S.messung[id] !== undefined ? " · Euer Wert: " + esc(S.messung[id]) + " " + esc(a.einheit || "") : ""}</p>${a.erklaerung ? `<div class="klein">${a.erklaerung}</div>` : ""}`; return box; }
+
+  if (a.typ === "mc") {
+    const wahl = new Set(); const reihe = a.fest ? a.optionen.map((o, j) => j) : mischen(a.optionen.map((o, j) => j));
+    reihe.forEach((j) => { const b = $(`<button class="opt">${a.optionen[j]}</button>`); b.onclick = () => { if (!a.mehrfach) { wahl.clear(); feld.querySelectorAll(".opt").forEach((x) => x.classList.remove("an")); } if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; feld.appendChild(b); });
+    if (a.mehrfach) feld.insertBefore($(`<p class="klein">Mehrere Antworten können richtig sein.</p>`), feld.firstChild);
+    pruef().onclick = () => { const soll = new Set(a.richtig); const ok = wahl.size === soll.size && [...wahl].every((x) => soll.has(x));
+      if (ok) { melde(true, "Richtig!"); geschafft(); } else { const treffer = [...wahl].filter((x) => soll.has(x)).length; melde(false, a.mehrfach ? `Noch nicht ganz: ${treffer} von ${soll.size} richtigen Antworten gewählt${wahl.size > treffer ? ", dazu falsche" : ""}.` : (a.tipp || "Noch nicht richtig. Lest die Frage noch einmal genau.")); } };
+  } else if (a.typ === "zahl") {
+    const z = $(`<div class="zahl"><input type="text" inputmode="decimal" placeholder="Zahl"><span>${esc(a.einheit || "")}</span></div>`); feld.appendChild(z);
+    let warnung = null;
+    pruef().onclick = () => { const v = zahl(z.querySelector("input").value); if (isNaN(v)) { melde(false, "Bitte eine Zahl eingeben."); return; }
+      if (v >= a.min && v <= a.max) { S.messung[id] = String(v).replace(".", ","); melde(true, a.ok || "Stimmt!"); geschafft(); return; }
+      if (a.messwert) { // echte Messwerte: weiche Warnung, zweites Prüfen mit gleichem Wert lässt durch
+        if (warnung === v) { S.messung[id] = String(v).replace(".", ","); melde(true, "Ausreißer notiert. Überlegt im Journal, woran die Abweichung liegen könnte."); geschafft(); return; }
+        warnung = v; melde(false, a.warnung || "Dieser Wert ist ungewöhnlich. Messt noch einmal nach. Seid ihr sicher, prüft den gleichen Wert erneut."); return; }
+      melde(false, a.tipp || "Noch nicht richtig. Rechnet noch einmal nach."); };
+  } else if (a.typ === "ordnen") {
+    const folge = []; const reihe = mischen(a.schritte.map((s, j) => j)); const liste = $(`<div class="ordnen-liste"></div>`); feld.appendChild($(`<p class="klein">Tippt die Schritte in der richtigen Reihenfolge an. Nochmal tippen nimmt einen Schritt zurück.</p>`)); feld.appendChild(liste);
+    const zeichne = () => { liste.innerHTML = ""; reihe.forEach((j) => { const p = folge.indexOf(j); const b = $(`<button class="${p >= 0 ? "an" : ""}"><span class="pos">${p >= 0 ? p + 1 : ""}</span>${a.schritte[j]}</button>`); b.onclick = () => { const q = folge.indexOf(j); if (q >= 0) folge.splice(q, 1); else folge.push(j); zeichne(); }; liste.appendChild(b); }); };
+    zeichne();
+    pruef().onclick = () => { if (folge.length < a.schritte.length) { melde(false, "Bringt zuerst alle Schritte in eine Reihenfolge."); return; }
+      const richtig = folge.filter((j, p) => j === p).length; if (richtig === a.schritte.length) { melde(true, "Perfekte Reihenfolge!"); geschafft(); } else { melde(false, `${richtig} von ${a.schritte.length} Schritten standen an der richtigen Stelle. Versucht es noch einmal.`); folge.length = 0; zeichne(); } };
+  } else if (a.typ === "luecke") {
+    const wort = mischen(a.loesungen.concat(a.ablenker || [])); let n = 0;
+    const html = a.text.replace(/\{\}/g, () => `<select data-n="${n++}"><option value="">…</option>${wort.map((w) => `<option>${esc(w)}</option>`).join("")}</select>`);
+    feld.appendChild($(`<div class="luecken">${html}</div>`));
+    pruef().onclick = () => { const sel = [...feld.querySelectorAll("select")]; const richtig = sel.filter((s) => s.value === a.loesungen[+s.dataset.n]).length;
+      sel.forEach((s) => s.style.borderColor = s.value === a.loesungen[+s.dataset.n] ? "var(--ok)" : (s.value ? "var(--falsch)" : "var(--linie)"));
+      if (richtig === sel.length) { melde(true, "Alle Lücken richtig!"); geschafft(); } else melde(false, `${richtig} von ${sel.length} Lücken stimmen. Rot umrandete prüfen.`); };
+  } else if (a.typ === "kacheln") {
+    const alle = a.richtig.map((x) => ({ x, ok: true })).concat(a.falsch.map((x) => ({ x, ok: false }))); const wahl = new Set(); const g = $(`<div class="kacheln"></div>`); feld.appendChild(g);
+    mischen(alle.map((o, j) => j)).forEach((j) => { const o = alle[j]; const t = typeof o.x === "string" ? { text: o.x } : o.x;
+      const b = $(`<button class="kachel">${t.bild ? `<img src="${esc(t.bild)}" alt="">` : ""}${t.text}</button>`); b.onclick = () => { if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; g.appendChild(b); });
+    pruef().onclick = () => { const treffer = [...wahl].filter((j) => alle[j].ok).length, falsch = wahl.size - treffer;
+      if (treffer === a.richtig.length && !falsch) { melde(true, "Genau richtig!"); geschafft(); } else melde(false, `${treffer} von ${a.richtig.length} richtigen gewählt${falsch ? `, dazu ${falsch} unpassende` : ""}.`); };
+  } else if (a.typ === "text") {
+    const t = $(`<textarea placeholder="${esc(a.platzhalter || "Eure Antwort")}"></textarea>`); t.value = S.texte[id] || ""; feld.appendChild(t);
+    if (a.hinweis) feld.appendChild($(`<p class="klein">${a.hinweis}</p>`));
+    pruef("Speichern").onclick = () => { const v = t.value.trim(); S.texte[id] = v; speichern(); if (v.length < (a.mindestens || 15)) { melde(false, "Schreibt noch etwas ausführlicher (ein ganzer Satz)."); return; } melde(true, "Gespeichert. Übertragt eure Antwort ins " + esc(I.journal_name) + "."); geschafft(); };
+  } else if (a.typ === "check") {
+    a.punkte.forEach((p) => feld.appendChild($(`<label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" style="width:22px;height:22px;flex:none;margin-top:2px"><span>${p}</span></label>`)));
+    pruef("Alles erledigt").onclick = () => { const n = [...feld.querySelectorAll("input")].filter((c) => c.checked).length; if (n === a.punkte.length) { melde(true, "Super, alles erledigt!"); geschafft(); } else melde(false, `Erst ${n} von ${a.punkte.length} Punkten abgehakt.`); };
+  }
+  return box;
+}
+
+// ---------- Ziel ----------
+function finale(app) {
+  if (S.offen < N) { app.appendChild($(`<section class="karte"><p>Erst alle Stationen lösen.</p></section>`)); return; }
+  const imp = Object.values(S.impulse).reduce((a, b) => a + b, 0), lor = Object.values(S.lorbeer).filter(Boolean).length, lorAlle = I.stationen.reduce((a, s) => a + (s.lorbeer || []).length, 0);
+  const dauer = S.ende && S.start ? Math.round((S.ende - S.start) / 60000) : null;
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.finale.wer || "")}</div><h2>🏆 ${esc(I.finale.titel)}</h2>${I.finale.text.map((p) => `<p>${p}</p>`).join("")}
+    <p>Euer Lösungswort für das ${esc(I.journal_name)}:</p><div class="code" style="border:0"><div class="wort">${esc(I.finale.loesungswort)}</div></div></section>`));
+  app.appendChild($(`<section class="urkunde"><div class="klein" style="color:#6b5b2a">Jugend forscht · Experimentierbeutel</div><h2>Urkunde</h2><p>Das Forschungsteam</p><div class="namen">${esc(S.team)}</div>
+    <p>hat das Experiment <b>${esc(I.titel)}</b> erfolgreich gemeistert.</p>
+    <table><tr><td>Codes</td><td>${I.stationen.map((s) => esc(S.codes[s.id] || "–")).join(" · ")}</td></tr><tr><td>Lösungswort</td><td><b>${esc(I.finale.loesungswort)}</b></td></tr>
+    <tr><td>Impulse genutzt</td><td>${imp}</td></tr><tr><td>Lorbeeren</td><td>${"🌿".repeat(lor) || "–"} (${lor} von ${lorAlle})</td></tr>${dauer !== null ? `<tr><td>Forschungszeit</td><td>${dauer} min</td></tr>` : ""}
+    <tr><td>Datum</td><td>${new Date().toLocaleDateString("de-DE")}</td></tr></table>
+    <p class="klein" style="color:#6b5b2a;margin-top:14px">Macht ein Bildschirmfoto der Urkunde und klebt es ins ${esc(I.journal_name)}.</p></section>`));
+  if (I.finale.vertiefung) app.appendChild($(`<section class="karte"><h3>🔭 Weiterforschen</h3>${I.finale.vertiefung.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  const d = $(`<div class="nicht-drucken"><button class="knopf leise">🖨️ Urkunde drucken</button></div>`); d.querySelector("button").onclick = () => window.print(); app.appendChild(d);
+}
+
+// ---------- Spielleitung (?spielleitung, PIN) ----------
+function spielleitung(app) {
+  if (sessionStorage.getItem(SCHLUESSEL + "-sl") !== "1") {
+    const k = $(`<section class="karte"><h2>🔑 Spielleitung</h2><input type="password" placeholder="PIN" style="max-width:260px"><br><button class="knopf">Öffnen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { if (fnv(norm(k.querySelector("input").value)) === I.pin_hash) { try { sessionStorage.setItem(SCHLUESSEL + "-sl", "1"); } catch (e) {} zeige({ art: "sl" }); } else { const r = k.querySelector(".rueck"); r.hidden = false; r.className = "rueck falsch"; r.textContent = "Falsche PIN."; } };
+    app.appendChild(k); return;
+  }
+  const sl = $(`<section class="karte sl"><h2>🔑 Spielleitung</h2><p class="klein">Team auf diesem iPad: ${esc(S.team || "–")} · Station ${Math.min(S.offen + 1, N)} von ${N}</p>
+    <table><tr><th>Station</th><th>Code</th><th>Lösungen</th></tr>${I.stationen.map((s, i) => `<tr><td>${i + 1} · ${esc(s.titel)}</td><td><b>${s.code.art === "freigabe" ? "Freigabe: " : ""}${esc(s.code.anzeige || s.code.wort || "siehe Spielleitung-PDF")}</b></td><td>${(s.loesungen || []).map(esc).join("<br>")}</td></tr>`).join("")}
+    <tr><td>Ziel</td><td><b>${esc(I.finale.loesungswort)}</b></td><td></td></tr></table></section>`);
+  app.appendChild(sl);
+  const w = $(`<section class="karte nicht-drucken"><h3>Werkzeuge</h3><button class="knopf leise" data-a="frei">Nächste Station freischalten</button><button class="knopf leise" data-a="weg">Fortschritt dieses iPads löschen</button><button class="knopf" data-a="spiel">Zum Spiel</button></section>`);
+  w.querySelector('[data-a="frei"]').onclick = () => { if (S.offen < N) { const st = I.stationen[S.offen]; st.aufgaben.forEach((a, k) => S.geloest[aufgabeId(st, k)] = true); S.codes[st.id] = st.code.wort ? norm(st.code.wort) : "✓ FREIGABE"; S.offen++; if (!S.team) S.team = "Team"; speichern(); zeige({ art: "sl" }); } };
+  w.querySelector('[data-a="weg"]').onclick = (e) => { if (e.target.dataset.sicher) { try { localStorage.removeItem(SCHLUESSEL); } catch (x) {} S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; zeige({ art: "sl" }); } else { e.target.dataset.sicher = 1; e.target.textContent = "Wirklich löschen? Nochmal tippen"; } };
+  w.querySelector('[data-a="spiel"]').onclick = () => { history.replaceState(null, "", location.pathname); zeige(S.team ? { art: "station", i: Math.min(S.offen, N - 1) } : { art: "start" }); };
+  app.appendChild(w);
+}
+
+if (/[?&]spielleitung/.test(location.search)) zeige({ art: "sl" });
+else if (S.team) zeige(S.offen >= N ? { art: "finale" } : { art: "station", i: S.offen }); else zeige({ art: "start" });
+</script>
+</body>
+</html>

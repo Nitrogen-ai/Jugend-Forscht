@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versteinert im See des Schreckens · Jugend forscht</title>
+<!-- Motor der Jugend-forscht-Experimentierbeutel. Erzeugt von _Beutel-Motor/build_spiel.py aus beutel/inhalt.py. Nicht von Hand ändern. -->
+<style>
+:root {
+  --f: #0f7c86; --f2: #7a5a2b;
+  --bg: #f3f6f9; --karte: #ffffff; --karte2: #f7f9fb; --text: #18222d; --leise: #5b6b7b; --linie: #d8e1ea;
+  --ok: #1e8e4e; --ok-bg: #e6f6ec; --falsch: #b3262e; --falsch-bg: #fdecec; --gold: #b8860b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+}
+:root[data-theme="dark"] { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-size: 17px; }
+img { max-width: 100%; max-height: 460px; height: auto; border-radius: 10px; display: block; margin-inline: auto; }
+a { color: var(--f); }
+header.kopf { background: linear-gradient(135deg, var(--f), var(--f2)); color: #fff; padding: 18px 16px 14px; }
+header.kopf .innen { max-width: 860px; margin: 0 auto; }
+header.kopf .oben { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; opacity: .92; flex-wrap: wrap; }
+header.kopf .oben a { color: #fff; text-decoration: none; }
+header.kopf h1 { margin: 8px 0 2px; font-size: 1.5rem; line-height: 1.25; }
+header.kopf .unter { opacity: .9; font-size: .95rem; }
+.leiste { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.leiste button { flex: 1 1 0; min-width: 44px; border: 0; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.22); color: #fff; }
+.leiste button.fertig { background: #fff; color: var(--f); }
+.leiste button.aktiv { outline: 3px solid #fff; outline-offset: 1px; }
+.leiste button:disabled { opacity: .45; cursor: not-allowed; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 16px 60px; }
+.karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+.karte h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.karte h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.story { border-left: 5px solid var(--f); }
+.wer { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--f); font-weight: 700; margin-bottom: 4px; }
+.labor { border-left: 5px solid var(--gold); background: var(--karte2); }
+.labor ol { margin: 6px 0 0; padding-left: 1.3em; } .labor li { margin: 4px 0; }
+.foto { display: flex; gap: 10px; align-items: flex-start; background: var(--karte2); border: 1px dashed var(--leise); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+.sicher { background: #fff4d6; color: #5b4300; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sicher { background: #3a3015; color: #f5e3a8; } }
+.aufgabe { border-top: 3px solid var(--f); }
+.aufgabe .nr { display: inline-block; background: var(--f); color: #fff; border-radius: 99px; padding: 1px 10px; font-size: .78rem; font-weight: 700; margin-bottom: 6px; }
+.aufgabe.geloest { border-top-color: var(--ok); }
+.aufgabe.geloest .nr { background: var(--ok); }
+.opt { display: block; width: 100%; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px; margin: 7px 0; font: inherit; cursor: pointer; }
+.opt.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+.kachel { border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 12px; padding: 8px; font: inherit; font-size: .9rem; cursor: pointer; text-align: center; }
+.kachel img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; border-radius: 8px; margin-bottom: 4px; }
+.kachel.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.ordnen-liste { display: flex; flex-direction: column; gap: 7px; margin: 8px 0; }
+.ordnen-liste button { position: relative; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px 10px 46px; font: inherit; cursor: pointer; }
+.ordnen-liste button .pos { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linie); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.ordnen-liste button.an .pos { background: var(--f); border-color: var(--f); color: #fff; }
+.luecken select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 2px solid var(--linie); background: var(--karte); color: var(--text); margin: 2px; max-width: 100%; }
+.luecken { line-height: 2.3; }
+input[type=text], input[type=number], input[type=password], textarea { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--linie); border-radius: 10px; background: var(--karte); color: var(--text); }
+textarea { min-height: 86px; resize: vertical; }
+.zahl { display: flex; gap: 8px; align-items: center; } .zahl input { max-width: 200px; } .zahl span { color: var(--leise); }
+.knopf { display: inline-block; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 700; background: var(--f); color: #fff; cursor: pointer; margin: 8px 6px 0 0; text-decoration: none; }
+.knopf.leise { background: var(--karte2); color: var(--text); border: 1px solid var(--linie); }
+.knopf:disabled { opacity: .5; cursor: not-allowed; }
+.rueck { border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .95rem; }
+.rueck.ok { background: var(--ok-bg); color: var(--ok); } .rueck.falsch { background: var(--falsch-bg); color: var(--falsch); }
+.rueck .erkl { color: var(--text); margin-top: 6px; }
+.impulse { border-left: 5px solid #8e44ad; }
+.impuls { background: var(--karte2); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.impuls b { color: #8e44ad; }
+.code { text-align: center; border: 3px solid var(--f); }
+.code .wort { font-size: 2.1rem; font-weight: 800; letter-spacing: .14em; color: var(--f); margin: 6px 0; word-break: break-word; }
+.lorbeer { border-left: 5px solid #3f7a24; }
+.lorbeer .frage { margin: 10px 0 4px; font-weight: 600; }
+.lorbeer .musterl { display: none; background: var(--ok-bg); border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: .93rem; }
+.lorbeer .musterl.zeigen { display: block; }
+.klein { font-size: .85rem; color: var(--leise); }
+.urkunde { background: #fffdf5; color: #2a2414; border: 6px double var(--gold); border-radius: 16px; padding: 26px 22px; text-align: center; }
+.urkunde h2 { font-size: 1.7rem; margin: 4px 0; color: var(--gold); }
+.urkunde .namen { font-size: 1.3rem; font-weight: 700; margin: 10px 0; }
+.urkunde table { margin: 14px auto 0; border-collapse: collapse; font-size: .95rem; text-align: left; }
+.urkunde td { padding: 3px 10px; border-bottom: 1px solid #e8dfc0; }
+.sl table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.sl td, .sl th { border-bottom: 1px solid var(--linie); padding: 6px; text-align: left; vertical-align: top; }
+@media print { header.kopf, .nicht-drucken, .knopf { display: none !important; } body { background: #fff; } main { padding: 0; } }
+@media (prefers-reduced-motion: no-preference) { .karte { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(6px); } } }
+</style>
+</head>
+<body>
+<header class="kopf"><div class="innen">
+  <div class="oben"><a href="../../index.html">← Alle Experimentierbeutel</a><span><a href="../journal.pdf">📄 Laborjournal (PDF)</a> <span id="musik"></span></span></div>
+  <h1>🦩 Versteinert im See des Schreckens</h1>
+  <div class="unter">Naturwunder oder Fluch?</div>
+  <div class="leiste nicht-drucken" id="leiste"></div>
+</div></header>
+<main id="app"></main>
+<script>const INHALT = {"slug": "versteinert", "titel": "Versteinert im See des Schreckens", "untertitel": "Naturwunder oder Fluch?", "icon": "🦩", "farbe": "#0f7c86", "farbe2": "#7a5a2b", "journal_name": "Laborjournal", "leitfrage": "Warum sehen Tiere, die im Natronsee in Tansania sterben, aus wie aus Stein, und lässt sich das im Labor nachstellen?", "material": ["1 Petrischale (mit Deckel)", "Natriumcarbonat (Soda), 1 Spatelspitze", "Calciumchlorid, 1 Spatelspitze", "2 Spatel", "Pipette + etwas Essig (Station 4)", "schwarzes Papier als Unterlage", "Schutzbrille für alle", "iPad für Fotos"], "sicherheit": ["Schutzbrille tragen: Natriumcarbonat und Calciumchlorid reizen die Augen (GHS07).", "Salze nicht anfassen und nichts in den Mund nehmen.", "Am Ende: Reste mit viel Wasser in den Ausguss, Petrischale ausspülen, Hände waschen."], "intro": {"wer": "Expeditionsfunk · Tansania", "bild": "img/flamingo.jpg", "bild_alt": "Versteinerter Flamingo am Ufer eines Sees vor einem Vulkan", "text": ["Funkspruch von Dr. Lea Kalkbrenner, Leiterin einer Forschungsexpedition: „Hier am Natronsee in Tansania ist etwas Unheimliches. Am Ufer stehen Flamingos, Schwalben und Fledermäuse, starr und grau wie aus Stein.“", "„Die Einheimischen erzählen, der See verwandle jedes Tier in Stein, das ihn berührt. Ein Fluch? Ich glaube an Chemie. Aber ich brauche Beweise, und zwar aus eurem Labor.“", "Findet in fünf Stationen heraus, was im See wirklich passiert: Naturwunder oder Fluch?"]}, "stationen": [{"id": "s1", "titel": "Der See des Schreckens", "wer": "Dr. Lea Kalkbrenner", "story": ["„Erst die Fakten“, funkt Lea. „Der Natronsee liegt im Ostafrikanischen Grabenbruch, direkt neben dem Vulkan Ol Doinyo Lengai. Aus dem vulkanischen Gestein lösen sich große Mengen Natriumcarbonat, auch Soda genannt.“", "„Das Wasser ist flach, sehr salzig und wird in der Sonne heiß. Trotzdem ist der See der wichtigste Brutplatz der Zwergflamingos in Ostafrika.“"], "journal": "Aufgabe 1: Steckbrief des Sees und eure Hypothese.", "aufgaben": [{"typ": "zahl", "frage": "Schätzt: Welchen <b>pH-Wert<\/b> hat das Wasser im Natronsee etwa?", "min": 9, "max": 12, "einheit": "", "tipp": "Leitungswasser hat etwa pH 7. Der See ist stark alkalisch (basisch), also deutlich mehr als 7.", "erklaerung": "Gemessen werden meist pH 9 bis 10,5, an manchen Stellen noch mehr. Das ist so alkalisch wie Seifenlauge und brennt auf der Haut."}, {"typ": "zahl", "frage": "Schätzt: Wie heiß kann das Wasser am flachen Ufer werden?", "min": 40, "max": 65, "einheit": "°C", "tipp": "Denkt an Sonne, Vulkan und sehr flaches Wasser: deutlich wärmer als eine Badewanne (ca. 38 °C).", "erklaerung": "Am flachen Ufer werden 40 bis 60 °C gemessen."}, {"typ": "mc", "frage": "Welcher Stoff macht den Natronsee so alkalisch?", "optionen": ["Natriumcarbonat (Soda) aus dem Vulkangestein", "Kochsalz aus dem Meer", "Zucker aus Pflanzen", "Kalk aus Muschelschalen"], "richtig": [0]}, {"typ": "text", "frage": "Eure <b>Hypothese<\/b>: Was passiert chemisch, wenn Tiere im See „versteinern“? Schreibt einen Satz (auch ins Laborjournal).", "mindestens": 25, "erklaerung": "Ob eure Hypothese stimmt, prüft ihr in den nächsten Stationen. Eine falsche Hypothese ist kein Fehler, sondern Forschung!"}], "impulse": ["Der Name des Sees verrät viel: Natron und Soda sind Namen für Natriumsalze.", "pH 7 ist neutral, alles darüber ist alkalisch. Seifenlauge liegt um pH 10. Ein Whirlpool hat etwa 38 °C, der See ist heißer.", "pH etwa 9–11, Wasser bis ca. 60 °C, Ursache: Natriumcarbonat (Soda) aus dem Gestein des Vulkans."], "code": {"art": "belohnung", "wort": "SODA", "hash": "28a1fbb8"}, "loesungen": ["pH ≈ 9–10,5 (bis ca. 12), bis ca. 60 °C", "Natriumcarbonat aus Vulkangestein", "Hypothese frei"], "lorbeer": [{"frage": "Warum können Zwergflamingos im ätzenden See überleben, ihre Fressfeinde aber kaum?", "antwort": "Flamingos haben eine harte, schuppige Haut an den Beinen und fressen die Algen, die nur dort wachsen. Raubtiere meiden das ätzende Wasser, die Brutinseln sind so geschützt."}]}, {"id": "s2", "titel": "Salze zerfallen in Ionen", "wer": "Dr. Lea Kalkbrenner", "bild": "img/hydratation.jpg", "bild_alt": "Modell: Wassermoleküle lösen Natrium- und Chlorid-Ionen aus einem Salzkristall", "story": ["„Im See ist Soda gelöst. Aber was heißt eigentlich gelöst?“, fragt Lea. „Salze bestehen aus Ionen, also elektrisch geladenen Teilchen. Im Wasser werden sie aus dem Kristall herausgelöst und von Wassermolekülen umhüllt.“", "Das Bild zeigt es für Kochsalz. Bei jedem Salz passiert dasselbe: Es zerfällt in positiv und negativ geladene Ionen. Das nennt man <b>Dissoziation<\/b>."], "journal": "Aufgabe 2: Dissoziationsgleichungen.", "aufgaben": [{"typ": "luecke", "frage": "Vervollständigt die Dissoziationsgleichungen der beiden Salze aus dem Beutel.", "text": "Na₂CO₃ (s) → {} Na⁺ (aq) + {} (aq)<br>CaCl₂ (s) → {} (aq) + 2 {} (aq)", "loesungen": ["2", "CO₃²⁻", "Ca²⁺", "Cl⁻"], "ablenker": ["1", "3", "CO₃⁻", "Ca⁺", "Cl²⁻", "Na²⁺"], "erklaerung": "Die Ladungen müssen sich ausgleichen: 2 × (+1) + (−2) = 0 und (+2) + 2 × (−1) = 0."}, {"typ": "mc", "frage": "Was bedeutet <b>(aq)<\/b> hinter einem Ion?", "optionen": ["Das Ion ist in Wasser gelöst und von Wassermolekülen umhüllt.", "Das Ion ist ein Feststoff.", "Das Ion ist ein Gas.", "Das Ion ist besonders gefährlich."], "richtig": [0], "erklaerung": "aq steht für lateinisch aqua, Wasser. Die Hülle aus Wassermolekülen heißt Hydrathülle."}, {"typ": "mc", "frage": "Warum muss in Na₂CO₃ das Natrium zweimal vorkommen?", "optionen": ["Ein Carbonat-Ion ist zweifach negativ, ein Natrium-Ion nur einfach positiv.", "Weil Natrium leichter ist.", "Das ist reiner Zufall.", "Weil Natrium immer paarweise auftritt."], "richtig": [0]}], "impulse": ["Ein Salz ist insgesamt ungeladen. Plus- und Minusladungen müssen sich also genau aufheben.", "Das Carbonat-Ion heißt CO₃²⁻, das Calcium-Ion Ca²⁺. Natrium bildet Na⁺, Chlor bildet Cl⁻.", "Na₂CO₃ → 2 Na⁺ + CO₃²⁻ und CaCl₂ → Ca²⁺ + 2 Cl⁻."], "code": {"art": "belohnung", "wort": "IONEN", "hash": "26970582"}, "loesungen": ["Na₂CO₃ → 2 Na⁺ + CO₃²⁻", "CaCl₂ → Ca²⁺ + 2 Cl⁻", "(aq) = gelöst, Hydrathülle"], "lorbeer": [{"frage": "Wie viele Ionen entstehen insgesamt aus 3 Formeleinheiten CaCl₂?", "antwort": "Je Formeleinheit 3 Ionen (1 Ca²⁺ + 2 Cl⁻), also 9 Ionen."}]}, {"id": "s3", "titel": "Der See in der Petrischale", "wer": "Dr. Lea Kalkbrenner", "bild": "img/petrischale.svg", "bild_alt": "Skizze: Petrischale mit Soda links, Calciumchlorid rechts", "story": ["„Jetzt holt ihr den See ins Labor“, funkt Lea. „Ihr gebt zwei Salze an gegenüberliegende Ränder einer Wasserschale. Beobachtet ganz genau die Mitte. Und: Nicht schütteln, nicht rühren!“"], "labor": {"titel": "Petrischalen-Experiment", "schritte": ["Setzt die <b>Schutzbrille<\/b> auf. Legt das schwarze Papier unter die Petrischale.", "Füllt die Petrischale etwa zur Hälfte mit Leitungswasser und wartet, bis das Wasser ruhig ist.", "Gebt mit einem Spatel <b>eine Spatelspitze Natriumcarbonat<\/b> vorsichtig an einen Rand.", "Gebt mit dem zweiten Spatel <b>eine Spatelspitze Calciumchlorid<\/b> an den gegenüberliegenden Rand.", "Nicht bewegen! Beobachtet 3 bis 5 Minuten und fotografiert nach 1 Minute und nach 5 Minuten."], "sicherheit": "Schutzbrille! Beide Salze reizen die Augen. Spatel nicht verwechseln.", "foto": "die Petrischale nach 1 Minute und nach 5 Minuten (von oben, schwarzes Papier darunter)."}, "journal": "Aufgabe 3: Skizze, Fotos und Beobachtung.", "aufgaben": [{"typ": "mc", "frage": "Was beobachtet ihr nach einigen Minuten?", "optionen": ["In der Mitte bildet sich ein weißer Streifen, eine Trübung aus festem Stoff.", "Das Wasser färbt sich blau.", "Es steigen große Gasblasen auf.", "Es passiert gar nichts."], "richtig": [0]}, {"typ": "mc", "frage": "Warum entsteht der weiße Stoff gerade in der <b>Mitte<\/b>?", "optionen": ["Die gelösten Ionen wandern langsam durchs Wasser und treffen sich dort.", "Weil die Mitte am wärmsten ist.", "Weil dort das meiste Wasser ist.", "Weil das Licht von oben dort am stärksten ist."], "richtig": [0], "erklaerung": "Teilchen bewegen sich ständig und verteilen sich von selbst. Diese Bewegung heißt Diffusion."}, {"typ": "check", "frage": "Checkliste: Experiment und Dokumentation", "punkte": ["Schutzbrille getragen", "Salze an gegenüberliegende Ränder gegeben, nicht gerührt", "Fotos nach 1 und 5 Minuten im Laborjournal", "Beobachtung in einem Satz notiert"]}], "impulse": ["Achtet auf die Linie genau zwischen den beiden Salzhäufchen. Das schwarze Papier hilft beim Sehen.", "Gelöste Ionen bleiben nicht am Rand liegen. Sie verteilen sich langsam im ganzen Wasser (Diffusion).", "Wo die Ionen der beiden Salze aufeinandertreffen, entsteht ein weißer, fester Streifen in der Mitte."], "code": {"art": "freigabe", "text": "Zeigt der Lehrperson eure Petrischale mit dem weißen Streifen und eure Fotos. Sie nennt euch den Code.", "hash": "1863e8c4"}, "loesungen": ["Weißer Streifen (Niederschlag) in der Mitte", "Ionen diffundieren und treffen sich", "Freigabe: Schale + 2 Fotos ansehen"], "lorbeer": [{"frage": "Wie würde sich das Ergebnis ändern, wenn ihr warmes Wasser nehmt?", "antwort": "Die Teilchen bewegen sich schneller, die Ionen treffen sich früher: Der weiße Streifen erscheint schneller."}]}, {"id": "s4", "titel": "Stein aus Wasser", "wer": "Dr. Lea Kalkbrenner", "story": ["„Ihr habt es gesehen: Aus zwei klaren Lösungen entsteht ein weißer Feststoff“, sagt Lea. „Chemiker nennen so etwas einen <b>Niederschlag<\/b>, den Vorgang eine <b>Fällung<\/b>.“", "„Der weiße Stoff ist ein guter Bekannter. Er steckt in Kalkstein, Marmor, Eierschalen und Muscheln. Mit einem Tropfen Essig könnt ihr ihn entlarven.“"], "labor": {"titel": "Bonus-Test: Der Essig-Beweis", "schritte": ["Saugt mit der Pipette etwas Essig auf.", "Tropft 2 bis 3 Tropfen direkt auf den weißen Streifen.", "Beobachtet genau mit dem iPad als Lupe (Zoom)."], "sicherheit": "Schutzbrille bleibt auf.", "foto": "die Bläschen nach dem Essigtropfen (Zoom)."}, "journal": "Aufgabe 4: Reaktionsgleichung der Fällung.", "aufgaben": [{"typ": "luecke", "frage": "Entwickelt die Reaktionsgleichung der Fällung.", "text": "{} (aq) + {} (aq) → {} (s)", "loesungen": ["Ca²⁺", "CO₃²⁻", "CaCO₃"], "ablenker": ["Na⁺", "Cl⁻", "NaCl", "CaCl₂"], "erklaerung": "Calcium-Ionen und Carbonat-Ionen bilden schwerlösliches Calciumcarbonat (Kalk). Es fällt als Feststoff aus."}, {"typ": "mc", "frage": "Welche Ionen bleiben gelöst und machen bei der Fällung nicht mit?", "optionen": ["Na⁺ und Cl⁻", "Ca²⁺ und CO₃²⁻", "Ca²⁺ und Cl⁻", "Keine, alle werden fest."], "richtig": [0], "erklaerung": "Na⁺ und Cl⁻ heißen Zuschauer-Ionen: Sie sind dabei, verändern sich aber nicht."}, {"typ": "kacheln", "frage": "Wo kommt <b>Calciumcarbonat<\/b> vor? Wählt alle passenden aus.", "richtig": ["Kalkstein", "Marmor", "Eierschale", "Muschelschale", "Kesselstein im Wasserkocher", "Tropfsteine"], "falsch": ["Kochsalz", "Zucker", "Quarzsand", "Eis"]}, {"typ": "mc", "frage": "Bonus-Test: Was beobachtet ihr, wenn Essig auf den weißen Streifen tropft?", "optionen": ["Es bilden sich kleine Gasbläschen (Kohlenstoffdioxid).", "Der Streifen wird rot.", "Der Streifen wird noch dicker.", "Es knallt."], "richtig": [0], "erklaerung": "Säuren lösen Kalk unter Bildung von Kohlenstoffdioxid. Darum hilft Essig auch gegen Kalk im Wasserkocher."}], "impulse": ["Welche Ionen aus Station 2 könnten zusammen etwas Festes bilden? Kalk ist ein Calciumsalz.", "Kalk heißt chemisch Calciumcarbonat. Er besteht aus Calcium-Ionen und Carbonat-Ionen.", "Ca²⁺ (aq) + CO₃²⁻ (aq) → CaCO₃ (s). Na⁺ und Cl⁻ bleiben gelöst."], "code": {"art": "belohnung", "wort": "FÄLLUNG", "hash": "230d758d"}, "loesungen": ["Ca²⁺ + CO₃²⁻ → CaCO₃ (s)", "Zuschauer-Ionen Na⁺, Cl⁻", "Essig → CO₂-Bläschen (Kalknachweis)"], "lorbeer": [{"frage": "Ein versteinertes „Tier“ bestünde aus 500 g reinem Calciumcarbonat (M = 100 g/mol). Wie viel Natriumcarbonat (M = 106 g/mol) wird rechnerisch gebraucht?", "antwort": "n(CaCO₃) = 500 g : 100 g/mol = 5 mol. Verhältnis 1 : 1, also 5 mol Na₂CO₃ · 106 g/mol = 530 g."}, {"frage": "Und wie viel Calciumchlorid (M = 111 g/mol)?", "antwort": "Ebenfalls 5 mol: 5 mol · 111 g/mol = 555 g."}]}, {"id": "s5", "titel": "Naturwunder oder Fluch?", "wer": "Dr. Lea Kalkbrenner", "bild": "img/fledermaus.jpg", "bild_alt": "Versteinert wirkende Fledermaus am Seeufer", "story": ["„Großartig, euer Modell zeigt, wie aus gelösten Ionen Stein entsteht“, funkt Lea. „Aber passt das Modell zur Wirklichkeit?“", "Berühmt wurden die „Stein-Tiere“ durch Fotos von Nick Brandt (2013). Er fand die toten Vögel und Fledermäuse am Ufer und stellte sie für seine Bilder auf Äste und Steine. In Wirklichkeit trocknen die Tiere im heißen, salzigen Wasser aus und werden von einer harten Kruste aus Soda und Kalk überzogen, ähnlich wie Mumien."], "journal": "Aufgabe 5: Modell und Wirklichkeit, euer Urteil.", "aufgaben": [{"typ": "mc", "frage": "Was passiert mit den Tieren im Natronsee wirklich?", "optionen": ["Sie trocknen aus und werden von einer Kruste aus Soda und Kalk überzogen, ähnlich wie Mumien.", "Sie verwandeln sich innerhalb von Sekunden vollständig in Stein.", "Ein Vulkanausbruch überzieht sie mit Lava.", "Ein Fluch verwandelt sie."], "richtig": [0]}, {"typ": "kacheln", "frage": "Wo stößt euer Petrischalen-Modell an Grenzen? Wählt alle zutreffenden Aussagen.", "richtig": ["Im Modell geht es in Minuten, in der Natur dauert es Wochen bis Jahre.", "Im Modell fehlt der Tierkörper.", "Im Modell fehlen Hitze und Verdunstung."], "falsch": ["Das Modell beweist, dass die Tiere durch und durch zu Stein werden.", "Im See entsteht überhaupt kein Kalk.", "Das Modell zeigt gar nichts über den See."]}, {"typ": "text", "frage": "<b>Naturwunder oder Fluch?<\/b> Beurteilt in zwei bis drei Sätzen und nutzt dabei die Begriffe <i>Ionen<\/i> und <i>Fällung<\/i>.", "mindestens": 80}], "impulse": ["Denkt an das Wort „Mumie“: Was passiert mit einem Körper in sehr heißer, salziger Umgebung?", "Ein Modell vereinfacht immer. Vergleicht Zeit, Temperatur und was in der Petrischale fehlt.", "Naturwunder: Im salzigen, heißen, alkalischen See trocknen die Tiere aus und werden mit einer Kruste überzogen. Aus gelösten Ionen fallen schwerlösliche Salze aus (Fällung). Ein Fluch ist nicht nötig."], "code": {"art": "belohnung", "wort": "MUMIE", "hash": "7d4b8680"}, "loesungen": ["Austrocknen + Kruste aus Soda/Kalk (Mumifizierung)", "Modellgrenzen: Zeit, Tierkörper, Hitze/Verdunstung", "Urteil mit Ionen + Fällung begründet"], "lorbeer": [{"frage": "Warum verwesen die Tiere im See kaum?", "antwort": "Das stark alkalische, salzige und heiße Wasser tötet die meisten Bakterien ab und entzieht dem Körper Wasser. Ohne Bakterien keine Verwesung."}]}], "finale": {"wer": "Dr. Lea Kalkbrenner", "titel": "Rätsel gelöst!", "loesungswort": "NATURWUNDER", "text": ["Lea ist begeistert: „Kein Fluch, sondern Chemie! Ihr habt gezeigt, dass gelöste Ionen zu festem Stein werden können, und ihr habt erkannt, wo euer Modell an Grenzen stößt. Das ist echtes Forschen.“", "Fällungen begegnen euch überall: Kalk im Wasserkocher, Tropfsteine in Höhlen und Korallenriffe im Meer entstehen auf ähnliche Weise."], "vertiefung": ["Wie entstehen Tropfsteine? Sucht nach „Tropfsteinhöhle Entstehung Kalk“ und vergleicht mit eurer Petrischale.", "Testet weitere Kalkquellen mit Essig: Eierschale, Kreide, Marmor. Welche sprudeln?"]}, "url": "https://nitrogen-ai.github.io/Jugend-Forscht/beutel/versteinert/", "pin_hash": "b4a22bee"};</script>
+<script>
+"use strict";
+const I = INHALT, SCHLUESSEL = "jf-beutel-" + I.slug;
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s).trim().toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS").replace(/[^A-Z0-9]/g, "");
+const fnv = (s) => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
+const mischen = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const zahl = (s) => { const t = String(s).replace(",", ".").replace(/[^0-9.\-]/g, ""); return t === "" ? NaN : parseFloat(t); };
+
+let S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} };
+try { const g = JSON.parse(localStorage.getItem(SCHLUESSEL) || "null"); if (g && typeof g === "object") S = Object.assign(S, g); } catch (e) {}
+const speichern = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(S)); } catch (e) {} };
+const N = I.stationen.length;
+const stationFertig = (i) => !!S.codes[I.stationen[i].id];
+const aufgabeId = (st, k) => st.id + "-" + k;
+
+// ---------- Kopfleiste ----------
+let ansicht = { art: "start", i: 0 };
+function leiste() {
+  const l = document.getElementById("leiste"); l.innerHTML = "";
+  if (!S.team) return;
+  I.stationen.forEach((st, i) => {
+    const b = $(`<button title="${esc(st.titel)}">${i + 1}</button>`);
+    if (stationFertig(i)) b.classList.add("fertig");
+    if (ansicht.art === "station" && ansicht.i === i) b.classList.add("aktiv");
+    b.disabled = i > S.offen;
+    b.onclick = () => zeige({ art: "station", i });
+    l.appendChild(b);
+  });
+  const z = $(`<button title="Ziel">🏆</button>`);
+  z.disabled = S.offen < N; if (ansicht.art === "finale") z.classList.add("aktiv"); if (S.offen >= N) z.classList.add("fertig");
+  z.onclick = () => zeige({ art: "finale" }); l.appendChild(z);
+}
+function zeige(a) { ansicht = a; leiste(); const app = document.getElementById("app"); app.innerHTML = "";
+  if (a.art === "start") start(app); else if (a.art === "station") station(app, a.i); else if (a.art === "finale") finale(app); else if (a.art === "sl") spielleitung(app);
+  window.scrollTo(0, 0); }
+
+// ---------- Musik (optional) ----------
+if (I.musik) {
+  const audio = new Audio(I.musik); audio.loop = true; audio.volume = 0.3; let an = false;
+  const k = $(`<button class="knopf leise" style="margin:0;padding:3px 10px;font-size:.8rem">🔈 Musik</button>`);
+  k.onclick = () => { an = !an; if (an) { audio.play().catch(() => {}); k.textContent = "🔊 Musik an"; } else { audio.pause(); k.textContent = "🔈 Musik"; } };
+  document.getElementById("musik").appendChild(k);
+}
+
+// ---------- Start ----------
+function start(app) {
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.intro.wer || "")}</div>${I.intro.bild ? `<img src="${esc(I.intro.bild)}" alt="${esc(I.intro.bild_alt || "")}" style="margin-bottom:12px">` : ""}${I.intro.text.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  app.appendChild($(`<section class="karte"><h2>🎯 Eure Mission</h2><p>${I.leitfrage}</p>
+    <p class="klein">${N} Stationen · jede Station endet mit einem Code für euer ${esc(I.journal_name)} · Impulse helfen, wenn ihr feststeckt · Lorbeer-Aufgaben für Schnelle</p></section>`));
+  const k = $(`<section class="karte"><h2>👥 Euer Forschungsteam</h2>
+    <label for="team">Vornamen aller Teammitglieder</label><input type="text" id="team" placeholder="z. B. Ada, Ben und Can" autocomplete="off">
+    <button class="knopf" id="los">${S.team ? "Weiter forschen" : "Los geht's"} →</button>
+    ${S.team ? `<button class="knopf leise" id="neu">Neues Team (alles zurücksetzen)</button>` : ""}
+    <p class="klein">Euer Fortschritt bleibt auf diesem iPad gespeichert.</p></section>`);
+  app.appendChild(k);
+  const inp = k.querySelector("#team"); inp.value = S.team;
+  k.querySelector("#los").onclick = () => { const t = inp.value.trim(); if (t.length < 2) { inp.focus(); inp.style.borderColor = "var(--falsch)"; return; }
+    S.team = t; if (!S.start) S.start = Date.now(); speichern(); zeige({ art: "station", i: Math.min(S.offen, N - 1) }); };
+  const n = k.querySelector("#neu"); if (n) n.onclick = () => { if (n.dataset.sicher) { S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; speichern(); zeige({ art: "start" }); } else { n.dataset.sicher = 1; n.textContent = "Wirklich? Nochmal tippen"; } };
+  if (I.material) app.appendChild($(`<section class="karte labor"><h3>🎒 Im Beutel</h3><ul>${I.material.map((m) => `<li>${m}</li>`).join("")}</ul>${I.sicherheit ? `<div class="sicher">🦺 ${I.sicherheit.join(" ")}</div>` : ""}</section>`));
+}
+
+// ---------- Station ----------
+function station(app, i) {
+  const st = I.stationen[i];
+  app.appendChild($(`<section class="karte story"><div class="wer">Station ${i + 1} von ${N}${st.wer ? " · " + esc(st.wer) : ""}</div><h2>${esc(st.titel)}</h2>
+    ${st.bild ? `<img src="${esc(st.bild)}" alt="${esc(st.bild_alt || "")}" style="margin:6px 0 10px">` : ""}${st.story.map((p) => `<p>${p}</p>`).join("")}
+    ${st.journal ? `<p class="klein">📄 Im ${esc(I.journal_name)}: ${esc(st.journal)}</p>` : ""}</section>`));
+  if (st.labor) {
+    const l = st.labor;
+    app.appendChild($(`<section class="karte labor"><h3>🔬 ${esc(l.titel || "Jetzt seid ihr im Labor")}</h3>${l.text ? `<p>${l.text}</p>` : ""}
+      ${l.schritte ? `<ol>${l.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
+      ${l.sicherheit ? `<div class="sicher">🦺 ${l.sicherheit}</div>` : ""}
+      ${l.foto ? `<div class="foto">📷 <div><b>Foto fürs ${esc(I.journal_name)}:</b> ${l.foto}</div></div>` : ""}</section>`));
+  }
+  st.aufgaben.forEach((a, k) => app.appendChild(aufgabe(st, a, k, () => zeige({ art: "station", i }))));
+  // Impulse
+  const nImp = S.impulse[st.id] || 0;
+  const imp = $(`<section class="karte impulse nicht-drucken"><h3>💡 Impulse</h3><p class="klein">Ihr steckt fest? Holt euch einen Impuls: erst einen Denkanstoß, dann ein Werkzeug, zuletzt den Lösungsweg. Kreuzt im ${esc(I.journal_name)} an, wie viele ihr gebraucht habt.</p><div class="liste"></div></section>`);
+  const namen = ["Impuls 1 · Denkanstoß", "Impuls 2 · Werkzeug", "Impuls 3 · Lösungsweg"];
+  st.impulse.slice(0, nImp).forEach((t, j) => imp.querySelector(".liste").appendChild($(`<div class="impuls"><b>${namen[j]}</b><br>${t}</div>`)));
+  if (nImp < st.impulse.length) { const b = $(`<button class="knopf leise">${namen[nImp]} anzeigen</button>`); b.onclick = () => { S.impulse[st.id] = nImp + 1; speichern(); zeige({ art: "station", i }); }; imp.appendChild(b); }
+  app.appendChild(imp);
+  // Code
+  const alle = st.aufgaben.every((a, k) => S.geloest[aufgabeId(st, k)]);
+  if (alle) app.appendChild(codeKarte(st, i));
+  else app.appendChild($(`<section class="karte code" style="opacity:.6"><h3>🔒 Code dieser Station</h3><p class="klein">Löst alle Aufgaben dieser Station, dann erscheint hier euer Code.</p></section>`));
+  if (st.lorbeer && st.lorbeer.length) app.appendChild(lorbeerKarte(st, i));
+}
+
+function codeKarte(st, i) {
+  const c = st.code;
+  if (c.art === "freigabe" && !S.codes[st.id]) {
+    const k = $(`<section class="karte code"><h3>🔐 Freigabe durch die Lehrperson</h3><p>${c.text || "Zeigt der Lehrperson euer Ergebnis. Sie verrät euch den Code."}</p>
+      <input type="text" placeholder="Code der Lehrperson" autocomplete="off" autocapitalize="characters" style="max-width:320px;margin:0 auto;text-align:center"><br><button class="knopf">Code prüfen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { const v = norm(k.querySelector("input").value); const r = k.querySelector(".rueck"); r.hidden = false;
+      if (fnv(v) === c.hash) { S.codes[st.id] = v; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); zeige({ art: "station", i }); }
+      else { r.className = "rueck falsch"; r.textContent = "Dieser Code stimmt nicht. Fragt die Lehrperson noch einmal."; } };
+    return k;
+  }
+  if (!S.codes[st.id]) { S.codes[st.id] = c.wort; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); leiste(); }
+  const k = $(`<section class="karte code"><h3>🔓 Code von Station ${i + 1}</h3><div class="wort">${esc(S.codes[st.id])}</div><p class="klein">Tragt den Code in die Siegelleiste eures ${esc(I.journal_name)}s ein.</p>
+    <button class="knopf">${i + 1 < N ? "Weiter zu Station " + (i + 2) : "Zum Ziel 🏆"} →</button></section>`);
+  k.querySelector("button").onclick = () => zeige(i + 1 < N ? { art: "station", i: i + 1 } : { art: "finale" });
+  return k;
+}
+
+function lorbeerKarte(st, i) {
+  const k = $(`<section class="karte lorbeer"><h3>🌿 Lorbeer-Aufgaben</h3><p class="klein">Freiwillig für Schnelle. Erst selbst im ${esc(I.journal_name)} lösen, dann vergleichen. Gelöst? Tippt auf „Gelöst“.</p></section>`);
+  st.lorbeer.forEach((l, j) => {
+    const key = st.id + "-L" + j, ok = !!S.lorbeer[key];
+    const d = $(`<div><div class="frage">${ok ? "🌿 " : ""}L${j + 1} · ${l.frage}</div><button class="knopf leise">Musterlösung zeigen</button><div class="musterl">${l.antwort}<br><button class="knopf" style="margin-top:6px">${ok ? "✓ Gelöst" : "Gelöst"}</button></div></div>`);
+    d.querySelector(".knopf.leise").onclick = () => d.querySelector(".musterl").classList.toggle("zeigen");
+    d.querySelector(".musterl .knopf").onclick = () => { S.lorbeer[key] = !S.lorbeer[key]; speichern(); zeige({ art: "station", i }); };
+    if (ok) d.querySelector(".musterl").classList.add("zeigen");
+    k.appendChild(d);
+  });
+  return k;
+}
+
+// ---------- Aufgaben ----------
+function aufgabe(st, a, k, neu) {
+  const id = aufgabeId(st, k), fertig = !!S.geloest[id];
+  const box = $(`<section class="karte aufgabe${fertig ? " geloest" : ""}"><span class="nr">Aufgabe ${k + 1}${fertig ? " ✓" : ""}</span><h3>${a.frage}</h3>${a.bild ? `<img src="${esc(a.bild)}" alt="" style="margin:6px 0">` : ""}<div class="feld"></div><div class="rueck" hidden></div></section>`);
+  const feld = box.querySelector(".feld"), r = box.querySelector(".rueck");
+  const melde = (ok, text) => { r.hidden = false; r.className = "rueck " + (ok ? "ok" : "falsch"); r.innerHTML = text + (ok && a.erklaerung ? `<div class="erkl">${a.erklaerung}</div>` : ""); };
+  const geschafft = () => { S.geloest[id] = true; speichern(); setTimeout(neu, a.erklaerung ? 1800 : 600); };
+  const pruef = (txt = "Prüfen") => { const b = $(`<button class="knopf">${txt}</button>`); feld.appendChild(b); return b; };
+  if (fertig) { feld.innerHTML = `<p class="klein">Gelöst ✓${a.typ === "text" && S.texte[id] ? " · Eure Antwort: " + esc(S.texte[id]) : ""}${a.typ === "zahl" && S.messung[id] !== undefined ? " · Euer Wert: " + esc(S.messung[id]) + " " + esc(a.einheit || "") : ""}</p>${a.erklaerung ? `<div class="klein">${a.erklaerung}</div>` : ""}`; return box; }
+
+  if (a.typ === "mc") {
+    const wahl = new Set(); const reihe = a.fest ? a.optionen.map((o, j) => j) : mischen(a.optionen.map((o, j) => j));
+    reihe.forEach((j) => { const b = $(`<button class="opt">${a.optionen[j]}</button>`); b.onclick = () => { if (!a.mehrfach) { wahl.clear(); feld.querySelectorAll(".opt").forEach((x) => x.classList.remove("an")); } if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; feld.appendChild(b); });
+    if (a.mehrfach) feld.insertBefore($(`<p class="klein">Mehrere Antworten können richtig sein.</p>`), feld.firstChild);
+    pruef().onclick = () => { const soll = new Set(a.richtig); const ok = wahl.size === soll.size && [...wahl].every((x) => soll.has(x));
+      if (ok) { melde(true, "Richtig!"); geschafft(); } else { const treffer = [...wahl].filter((x) => soll.has(x)).length; melde(false, a.mehrfach ? `Noch nicht ganz: ${treffer} von ${soll.size} richtigen Antworten gewählt${wahl.size > treffer ? ", dazu falsche" : ""}.` : (a.tipp || "Noch nicht richtig. Lest die Frage noch einmal genau.")); } };
+  } else if (a.typ === "zahl") {
+    const z = $(`<div class="zahl"><input type="text" inputmode="decimal" placeholder="Zahl"><span>${esc(a.einheit || "")}</span></div>`); feld.appendChild(z);
+    let warnung = null;
+    pruef().onclick = () => { const v = zahl(z.querySelector("input").value); if (isNaN(v)) { melde(false, "Bitte eine Zahl eingeben."); return; }
+      if (v >= a.min && v <= a.max) { S.messung[id] = String(v).replace(".", ","); melde(true, a.ok || "Stimmt!"); geschafft(); return; }
+      if (a.messwert) { // echte Messwerte: weiche Warnung, zweites Prüfen mit gleichem Wert lässt durch
+        if (warnung === v) { S.messung[id] = String(v).replace(".", ","); melde(true, "Ausreißer notiert. Überlegt im Journal, woran die Abweichung liegen könnte."); geschafft(); return; }
+        warnung = v; melde(false, a.warnung || "Dieser Wert ist ungewöhnlich. Messt noch einmal nach. Seid ihr sicher, prüft den gleichen Wert erneut."); return; }
+      melde(false, a.tipp || "Noch nicht richtig. Rechnet noch einmal nach."); };
+  } else if (a.typ === "ordnen") {
+    const folge = []; const reihe = mischen(a.schritte.map((s, j) => j)); const liste = $(`<div class="ordnen-liste"></div>`); feld.appendChild($(`<p class="klein">Tippt die Schritte in der richtigen Reihenfolge an. Nochmal tippen nimmt einen Schritt zurück.</p>`)); feld.appendChild(liste);
+    const zeichne = () => { liste.innerHTML = ""; reihe.forEach((j) => { const p = folge.indexOf(j); const b = $(`<button class="${p >= 0 ? "an" : ""}"><span class="pos">${p >= 0 ? p + 1 : ""}</span>${a.schritte[j]}</button>`); b.onclick = () => { const q = folge.indexOf(j); if (q >= 0) folge.splice(q, 1); else folge.push(j); zeichne(); }; liste.appendChild(b); }); };
+    zeichne();
+    pruef().onclick = () => { if (folge.length < a.schritte.length) { melde(false, "Bringt zuerst alle Schritte in eine Reihenfolge."); return; }
+      const richtig = folge.filter((j, p) => j === p).length; if (richtig === a.schritte.length) { melde(true, "Perfekte Reihenfolge!"); geschafft(); } else { melde(false, `${richtig} von ${a.schritte.length} Schritten standen an der richtigen Stelle. Versucht es noch einmal.`); folge.length = 0; zeichne(); } };
+  } else if (a.typ === "luecke") {
+    const wort = mischen(a.loesungen.concat(a.ablenker || [])); let n = 0;
+    const html = a.text.replace(/\{\}/g, () => `<select data-n="${n++}"><option value="">…</option>${wort.map((w) => `<option>${esc(w)}</option>`).join("")}</select>`);
+    feld.appendChild($(`<div class="luecken">${html}</div>`));
+    pruef().onclick = () => { const sel = [...feld.querySelectorAll("select")]; const richtig = sel.filter((s) => s.value === a.loesungen[+s.dataset.n]).length;
+      sel.forEach((s) => s.style.borderColor = s.value === a.loesungen[+s.dataset.n] ? "var(--ok)" : (s.value ? "var(--falsch)" : "var(--linie)"));
+      if (richtig === sel.length) { melde(true, "Alle Lücken richtig!"); geschafft(); } else melde(false, `${richtig} von ${sel.length} Lücken stimmen. Rot umrandete prüfen.`); };
+  } else if (a.typ === "kacheln") {
+    const alle = a.richtig.map((x) => ({ x, ok: true })).concat(a.falsch.map((x) => ({ x, ok: false }))); const wahl = new Set(); const g = $(`<div class="kacheln"></div>`); feld.appendChild(g);
+    mischen(alle.map((o, j) => j)).forEach((j) => { const o = alle[j]; const t = typeof o.x === "string" ? { text: o.x } : o.x;
+      const b = $(`<button class="kachel">${t.bild ? `<img src="${esc(t.bild)}" alt="">` : ""}${t.text}</button>`); b.onclick = () => { if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; g.appendChild(b); });
+    pruef().onclick = () => { const treffer = [...wahl].filter((j) => alle[j].ok).length, falsch = wahl.size - treffer;
+      if (treffer === a.richtig.length && !falsch) { melde(true, "Genau richtig!"); geschafft(); } else melde(false, `${treffer} von ${a.richtig.length} richtigen gewählt${falsch ? `, dazu ${falsch} unpassende` : ""}.`); };
+  } else if (a.typ === "text") {
+    const t = $(`<textarea placeholder="${esc(a.platzhalter || "Eure Antwort")}"></textarea>`); t.value = S.texte[id] || ""; feld.appendChild(t);
+    if (a.hinweis) feld.appendChild($(`<p class="klein">${a.hinweis}</p>`));
+    pruef("Speichern").onclick = () => { const v = t.value.trim(); S.texte[id] = v; speichern(); if (v.length < (a.mindestens || 15)) { melde(false, "Schreibt noch etwas ausführlicher (ein ganzer Satz)."); return; } melde(true, "Gespeichert. Übertragt eure Antwort ins " + esc(I.journal_name) + "."); geschafft(); };
+  } else if (a.typ === "check") {
+    a.punkte.forEach((p) => feld.appendChild($(`<label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" style="width:22px;height:22px;flex:none;margin-top:2px"><span>${p}</span></label>`)));
+    pruef("Alles erledigt").onclick = () => { const n = [...feld.querySelectorAll("input")].filter((c) => c.checked).length; if (n === a.punkte.length) { melde(true, "Super, alles erledigt!"); geschafft(); } else melde(false, `Erst ${n} von ${a.punkte.length} Punkten abgehakt.`); };
+  }
+  return box;
+}
+
+// ---------- Ziel ----------
+function finale(app) {
+  if (S.offen < N) { app.appendChild($(`<section class="karte"><p>Erst alle Stationen lösen.</p></section>`)); return; }
+  const imp = Object.values(S.impulse).reduce((a, b) => a + b, 0), lor = Object.values(S.lorbeer).filter(Boolean).length, lorAlle = I.stationen.reduce((a, s) => a + (s.lorbeer || []).length, 0);
+  const dauer = S.ende && S.start ? Math.round((S.ende - S.start) / 60000) : null;
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.finale.wer || "")}</div><h2>🏆 ${esc(I.finale.titel)}</h2>${I.finale.text.map((p) => `<p>${p}</p>`).join("")}
+    <p>Euer Lösungswort für das ${esc(I.journal_name)}:</p><div class="code" style="border:0"><div class="wort">${esc(I.finale.loesungswort)}</div></div></section>`));
+  app.appendChild($(`<section class="urkunde"><div class="klein" style="color:#6b5b2a">Jugend forscht · Experimentierbeutel</div><h2>Urkunde</h2><p>Das Forschungsteam</p><div class="namen">${esc(S.team)}</div>
+    <p>hat das Experiment <b>${esc(I.titel)}</b> erfolgreich gemeistert.</p>
+    <table><tr><td>Codes</td><td>${I.stationen.map((s) => esc(S.codes[s.id] || "–")).join(" · ")}</td></tr><tr><td>Lösungswort</td><td><b>${esc(I.finale.loesungswort)}</b></td></tr>
+    <tr><td>Impulse genutzt</td><td>${imp}</td></tr><tr><td>Lorbeeren</td><td>${"🌿".repeat(lor) || "–"} (${lor} von ${lorAlle})</td></tr>${dauer !== null ? `<tr><td>Forschungszeit</td><td>${dauer} min</td></tr>` : ""}
+    <tr><td>Datum</td><td>${new Date().toLocaleDateString("de-DE")}</td></tr></table>
+    <p class="klein" style="color:#6b5b2a;margin-top:14px">Macht ein Bildschirmfoto der Urkunde und klebt es ins ${esc(I.journal_name)}.</p></section>`));
+  if (I.finale.vertiefung) app.appendChild($(`<section class="karte"><h3>🔭 Weiterforschen</h3>${I.finale.vertiefung.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  const d = $(`<div class="nicht-drucken"><button class="knopf leise">🖨️ Urkunde drucken</button></div>`); d.querySelector("button").onclick = () => window.print(); app.appendChild(d);
+}
+
+// ---------- Spielleitung (?spielleitung, PIN) ----------
+function spielleitung(app) {
+  if (sessionStorage.getItem(SCHLUESSEL + "-sl") !== "1") {
+    const k = $(`<section class="karte"><h2>🔑 Spielleitung</h2><input type="password" placeholder="PIN" style="max-width:260px"><br><button class="knopf">Öffnen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { if (fnv(norm(k.querySelector("input").value)) === I.pin_hash) { try { sessionStorage.setItem(SCHLUESSEL + "-sl", "1"); } catch (e) {} zeige({ art: "sl" }); } else { const r = k.querySelector(".rueck"); r.hidden = false; r.className = "rueck falsch"; r.textContent = "Falsche PIN."; } };
+    app.appendChild(k); return;
+  }
+  const sl = $(`<section class="karte sl"><h2>🔑 Spielleitung</h2><p class="klein">Team auf diesem iPad: ${esc(S.team || "–")} · Station ${Math.min(S.offen + 1, N)} von ${N}</p>
+    <table><tr><th>Station</th><th>Code</th><th>Lösungen</th></tr>${I.stationen.map((s, i) => `<tr><td>${i + 1} · ${esc(s.titel)}</td><td><b>${s.code.art === "freigabe" ? "Freigabe: " : ""}${esc(s.code.anzeige || s.code.wort || "siehe Spielleitung-PDF")}</b></td><td>${(s.loesungen || []).map(esc).join("<br>")}</td></tr>`).join("")}
+    <tr><td>Ziel</td><td><b>${esc(I.finale.loesungswort)}</b></td><td></td></tr></table></section>`);
+  app.appendChild(sl);
+  const w = $(`<section class="karte nicht-drucken"><h3>Werkzeuge</h3><button class="knopf leise" data-a="frei">Nächste Station freischalten</button><button class="knopf leise" data-a="weg">Fortschritt dieses iPads löschen</button><button class="knopf" data-a="spiel">Zum Spiel</button></section>`);
+  w.querySelector('[data-a="frei"]').onclick = () => { if (S.offen < N) { const st = I.stationen[S.offen]; st.aufgaben.forEach((a, k) => S.geloest[aufgabeId(st, k)] = true); S.codes[st.id] = st.code.wort ? norm(st.code.wort) : "✓ FREIGABE"; S.offen++; if (!S.team) S.team = "Team"; speichern(); zeige({ art: "sl" }); } };
+  w.querySelector('[data-a="weg"]').onclick = (e) => { if (e.target.dataset.sicher) { try { localStorage.removeItem(SCHLUESSEL); } catch (x) {} S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; zeige({ art: "sl" }); } else { e.target.dataset.sicher = 1; e.target.textContent = "Wirklich löschen? Nochmal tippen"; } };
+  w.querySelector('[data-a="spiel"]').onclick = () => { history.replaceState(null, "", location.pathname); zeige(S.team ? { art: "station", i: Math.min(S.offen, N - 1) } : { art: "start" }); };
+  app.appendChild(w);
+}
+
+if (/[?&]spielleitung/.test(location.search)) zeige({ art: "sl" });
+else if (S.team) zeige(S.offen >= N ? { art: "finale" } : { art: "station", i: S.offen }); else zeige({ art: "start" });
+</script>
+</body>
+</html>

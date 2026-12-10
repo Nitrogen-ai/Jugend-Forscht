@@ -1,397 +1,315 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Die Apfelbatterie · Jugend forscht</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #1a1a1a;
-            color: #f0f0f0;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: #2a2a2a;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
-        }
-        
-        h1 {
-            color: #ff8c00;
-            text-align: center;
-            margin-bottom: 30px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .step {
-            background-color: #3a3a3a;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            border: 2px solid #4a4a4a;
-            display: none;
-            animation: fadeIn 0.5s ease-in;
-        }
-        
-        .step.active {
-            display: block;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .step-header {
-            color: #ffa500;
-            font-size: 1.2em;
-            font-weight: bold;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .step-number {
-            background-color: #ff8c00;
-            color: #1a1a1a;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-        
-        .hint-box {
-            background-color: #4a4a4a;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-            border-left: 4px solid #ffa500;
-            display: none;
-        }
-        
-        .hint-box.show {
-            display: block;
-            animation: slideIn 0.3s ease-out;
-        }
-        
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-20px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        
-        button {
-            background-color: #ff8c00;
-            color: #1a1a1a;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 10px 5px;
-            transition: all 0.3s ease;
-        }
-        
-        button:hover {
-            background-color: #ffa500;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(255, 140, 0, 0.3);
-        }
-        
-        button:disabled {
-            background-color: #666;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .navigation {
-            text-align: center;
-            margin-top: 30px;
-        }
-        
-        img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            margin: 20px 0;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-        
-        .materials-list {
-            background-color: #4a4a4a;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-        
-        .materials-list ul {
-            margin: 10px 0;
-            padding-left: 25px;
-        }
-        
-        .materials-list li {
-            margin: 5px 0;
-            color: #ffd700;
-        }
-        
-        .success-message {
-            background-color: #228b22;
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: bold;
-            display: none;
-            margin-top: 20px;
-        }
-        
-        .intro-image {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        
-        .final-image {
-            text-align: center;
-            margin-top: 20px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Apfelbatterie · Jugend forscht</title>
+<!-- Motor der Jugend-forscht-Experimentierbeutel. Erzeugt von _Beutel-Motor/build_spiel.py aus beutel/inhalt.py. Nicht von Hand ändern. -->
+<style>
+:root {
+  --f: #c0392b; --f2: #5a3a1f;
+  --bg: #f3f6f9; --karte: #ffffff; --karte2: #f7f9fb; --text: #18222d; --leise: #5b6b7b; --linie: #d8e1ea;
+  --ok: #1e8e4e; --ok-bg: #e6f6ec; --falsch: #b3262e; --falsch-bg: #fdecec; --gold: #b8860b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+}
+:root[data-theme="dark"] { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-size: 17px; }
+img { max-width: 100%; max-height: 460px; height: auto; border-radius: 10px; display: block; margin-inline: auto; }
+a { color: var(--f); }
+header.kopf { background: linear-gradient(135deg, var(--f), var(--f2)); color: #fff; padding: 18px 16px 14px; }
+header.kopf .innen { max-width: 860px; margin: 0 auto; }
+header.kopf .oben { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; opacity: .92; flex-wrap: wrap; }
+header.kopf .oben a { color: #fff; text-decoration: none; }
+header.kopf h1 { margin: 8px 0 2px; font-size: 1.5rem; line-height: 1.25; }
+header.kopf .unter { opacity: .9; font-size: .95rem; }
+.leiste { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.leiste button { flex: 1 1 0; min-width: 44px; border: 0; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.22); color: #fff; }
+.leiste button.fertig { background: #fff; color: var(--f); }
+.leiste button.aktiv { outline: 3px solid #fff; outline-offset: 1px; }
+.leiste button:disabled { opacity: .45; cursor: not-allowed; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 16px 60px; }
+.karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+.karte h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.karte h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.story { border-left: 5px solid var(--f); }
+.wer { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--f); font-weight: 700; margin-bottom: 4px; }
+.labor { border-left: 5px solid var(--gold); background: var(--karte2); }
+.labor ol { margin: 6px 0 0; padding-left: 1.3em; } .labor li { margin: 4px 0; }
+.foto { display: flex; gap: 10px; align-items: flex-start; background: var(--karte2); border: 1px dashed var(--leise); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+.sicher { background: #fff4d6; color: #5b4300; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sicher { background: #3a3015; color: #f5e3a8; } }
+.aufgabe { border-top: 3px solid var(--f); }
+.aufgabe .nr { display: inline-block; background: var(--f); color: #fff; border-radius: 99px; padding: 1px 10px; font-size: .78rem; font-weight: 700; margin-bottom: 6px; }
+.aufgabe.geloest { border-top-color: var(--ok); }
+.aufgabe.geloest .nr { background: var(--ok); }
+.opt { display: block; width: 100%; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px; margin: 7px 0; font: inherit; cursor: pointer; }
+.opt.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+.kachel { border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 12px; padding: 8px; font: inherit; font-size: .9rem; cursor: pointer; text-align: center; }
+.kachel img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; border-radius: 8px; margin-bottom: 4px; }
+.kachel.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.ordnen-liste { display: flex; flex-direction: column; gap: 7px; margin: 8px 0; }
+.ordnen-liste button { position: relative; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px 10px 46px; font: inherit; cursor: pointer; }
+.ordnen-liste button .pos { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linie); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.ordnen-liste button.an .pos { background: var(--f); border-color: var(--f); color: #fff; }
+.luecken select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 2px solid var(--linie); background: var(--karte); color: var(--text); margin: 2px; max-width: 100%; }
+.luecken { line-height: 2.3; }
+input[type=text], input[type=number], input[type=password], textarea { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--linie); border-radius: 10px; background: var(--karte); color: var(--text); }
+textarea { min-height: 86px; resize: vertical; }
+.zahl { display: flex; gap: 8px; align-items: center; } .zahl input { max-width: 200px; } .zahl span { color: var(--leise); }
+.knopf { display: inline-block; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 700; background: var(--f); color: #fff; cursor: pointer; margin: 8px 6px 0 0; text-decoration: none; }
+.knopf.leise { background: var(--karte2); color: var(--text); border: 1px solid var(--linie); }
+.knopf:disabled { opacity: .5; cursor: not-allowed; }
+.rueck { border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .95rem; }
+.rueck.ok { background: var(--ok-bg); color: var(--ok); } .rueck.falsch { background: var(--falsch-bg); color: var(--falsch); }
+.rueck .erkl { color: var(--text); margin-top: 6px; }
+.impulse { border-left: 5px solid #8e44ad; }
+.impuls { background: var(--karte2); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.impuls b { color: #8e44ad; }
+.code { text-align: center; border: 3px solid var(--f); }
+.code .wort { font-size: 2.1rem; font-weight: 800; letter-spacing: .14em; color: var(--f); margin: 6px 0; word-break: break-word; }
+.lorbeer { border-left: 5px solid #3f7a24; }
+.lorbeer .frage { margin: 10px 0 4px; font-weight: 600; }
+.lorbeer .musterl { display: none; background: var(--ok-bg); border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: .93rem; }
+.lorbeer .musterl.zeigen { display: block; }
+.klein { font-size: .85rem; color: var(--leise); }
+.urkunde { background: #fffdf5; color: #2a2414; border: 6px double var(--gold); border-radius: 16px; padding: 26px 22px; text-align: center; }
+.urkunde h2 { font-size: 1.7rem; margin: 4px 0; color: var(--gold); }
+.urkunde .namen { font-size: 1.3rem; font-weight: 700; margin: 10px 0; }
+.urkunde table { margin: 14px auto 0; border-collapse: collapse; font-size: .95rem; text-align: left; }
+.urkunde td { padding: 3px 10px; border-bottom: 1px solid #e8dfc0; }
+.sl table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.sl td, .sl th { border-bottom: 1px solid var(--linie); padding: 6px; text-align: left; vertical-align: top; }
+@media print { header.kopf, .nicht-drucken, .knopf { display: none !important; } body { background: #fff; } main { padding: 0; } }
+@media (prefers-reduced-motion: no-preference) { .karte { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(6px); } } }
+</style>
 </head>
 <body>
-    <div class="container">
-        <p style="margin:0 0 10px"><a href="../../index.html" style="color:#ffa500;text-decoration:none">← Alle Experimentierbeutel</a> · <a href="../journal.pdf" style="color:#ffa500;text-decoration:none">Laborjournal (PDF)</a></p>
-        <h1>🔦 Das Höhlenabenteuer – Rettet euch mit einer Apfelbatterie! 🍎</h1>
-        
-        <!-- Audio Controls -->
-        <div style="text-align: center; margin-bottom: 20px;">
-            <audio id="backgroundMusic" loop>
-                <source src="hoehlen-ambiente.mp3" type="audio/mpeg">
-                            </audio>
-            <button onclick="toggleMusic()" id="musicBtn" style="background-color: #666;">
-                🔊 Musik: Aus
-            </button>
-        </div>
-        
-        <!-- Schritt 1 -->
-        <div class="step active" id="step1">
-            <div class="step-header">
-                <span class="step-number">1</span>
-                <span>Die Ausgangslage</span>
-            </div>
-            <div class="intro-image">
-                <img src="hoehle.jpg" alt="Drei Kinder in einer dunklen Vulkanhöhle">
-            </div>
-            <p>Ihr seid eine Gruppe junger Abenteurer, die eine geheimnisvolle Vulkanhöhle erforscht. Plötzlich stürzt der Eingang ein! Es ist stockdunkel, und eure Taschenlampe ist ausgefallen...</p>
-            <p><strong>Was ist eure Situation? Beschreibt, was ihr seht und fühlt.</strong></p>
-            <button onclick="showHint(1)">💡 Tipp anzeigen</button>
-            <div class="hint-box" id="hint1">
-                <p><strong>Denkhilfe:</strong> Stellt euch vor: Wie riecht es in einer Vulkanhöhle? Welche Geräusche hört ihr? Was spürt ihr? Die Dunkelheit, die Wärme des vulkanischen Gesteins...</p>
-            </div>
-        </div>
-        
-        <!-- Schritt 2 -->
-        <div class="step" id="step2">
-            <div class="step-header">
-                <span class="step-number">2</span>
-                <span>Bestandsaufnahme</span>
-            </div>
-            <p>Ihr durchsucht eure Rucksäcke. Die gute Nachricht: Ihr habt noch ein kleines LED-Lämpchen gefunden! Die schlechte: Keine Batterien...</p>
-            <div class="materials-list">
-                <strong>Folgende Gegenstände findet ihr noch:</strong>
-                <ul>
-                    <li>4 Äpfel (eure Proviant-Äpfel!)</li>
-                    <li>4 verzinkte Nägel (Zink)</li>
-                    <li>4 Kupferstreifen oder blanke Kupfermünzen</li>
-                    <li>5 Kabel mit Krokodilklemmen</li>
-                    <li>1 rote LED</li>
-                </ul>
-            </div>
-            <p><strong>Überlegt: Wie könntet ihr aus diesen Materialien Strom erzeugen?</strong></p>
-            <button onclick="showHint(2)">💡 Tipp anzeigen</button>
-            <div class="hint-box" id="hint2">
-                <p><strong>Denkhilfe:</strong> Was haben alle diese Gegenstände gemeinsam? Denkt an die zwei verschiedenen Metalle (Zink und Kupfer) und an den sauren Saft im Apfel. Gibt es etwas, das diese Materialien zu einer Stromquelle machen könnte?</p>
-            </div>
-        </div>
-        
-        <!-- Schritt 3 -->
-        <div class="step" id="step3">
-            <div class="step-header">
-                <span class="step-number">3</span>
-                <span>Die rettende Idee</span>
-            </div>
-            <p>Plötzlich erinnert sich einer von euch an den Naturwissenschaften-Unterricht!</p>
-            <p>"Batterien funktionieren mit unterschiedlich edlen Metallen! Wenn wir sie in einem Stromkreis verbinden, wandeln sie chemische in elektrische Energie um!"</p>
-            <p><strong>Erklärt in eigenen Worten: Wie funktioniert eine Batterie?</strong></p>
-            <button onclick="showHint(3)">💡 Tipp anzeigen</button>
-            <div class="hint-box" id="hint3">
-                <p><strong>Denkhilfe:</strong> Eine Batterie braucht zwei verschiedene Metalle und eine Flüssigkeit, die Ionen enthält: Hier ist das der saure Apfelsaft (Apfelsäure). Das unedle Zink gibt Elektronen ab. Sie fließen durch Kabel und LED zum Kupfer. Dort nehmen die Säureteilchen aus dem Apfelsaft die Elektronen auf. Fließende Elektronen = elektrischer Strom!</p>
-            </div>
-        </div>
-        
-        <!-- Schritt 4 -->
-        <div class="step" id="step4">
-            <div class="step-header">
-                <span class="step-number">4</span>
-                <span>Die Herausforderung</span>
-            </div>
-            <p>Ihr untersucht das LED-Lämpchen genauer. Auf der Verpackung steht: „Rote LED · Betriebsspannung etwa 2 Volt“.</p>
-            <p>Ein einzelner Apfel mit Zink und Kupfer liefert nur knapp 1 Volt … Habt ihr ein Multimeter? Dann messt nach!</p>
-            <p><strong>Was müsst ihr tun, um genügend Spannung zu erzeugen?</strong></p>
-            <button onclick="showHint(4)">💡 Tipp anzeigen</button>
-            <div class="hint-box" id="hint4">
-                <p><strong>Denkhilfe:</strong> Wenn ein Apfel knapp 1 Volt liefert und die LED etwa 2 Volt braucht: Wie viele Äpfel benötigt ihr? Und wie müssen sie verbunden werden? Denkt an eine Taschenlampe: Wie liegen dort die Batterien? (In Reihe = hintereinander, dann addieren sich die Spannungen.) Äpfel liefern nur sehr wenig Strom, deshalb nehmt ihr lieber einen Apfel mehr: 4 Äpfel in Reihe.</p>
-            </div>
-        </div>
-        
-        <!-- Schritt 5 -->
-        <div class="step" id="step5">
-            <div class="step-header">
-                <span class="step-number">5</span>
-                <span>Der Aufbau beginnt</span>
-            </div>
-            <p>Zeit, eure Apfelbatterien zu bauen! Ihr habt 4 Äpfel, 4 Zinknägel und 4 Kupferstreifen.</p>
-            <p><strong>Wie baut ihr die einzelnen Batterien auf? Beschreibt Schritt für Schritt!</strong></p>
-            <button onclick="showHint(5)">💡 Tipp anzeigen</button>
-            <div class="hint-box" id="hint5">
-                <p><strong>Denkhilfe:</strong> 
-                1. Rollt den Apfel fest auf dem Tisch hin und her: Dann wird er innen saftiger.<br>
-                2. Steckt einen Zinknagel tief hinein (Minuspol).<br>
-                3. Steckt etwa 2 cm daneben einen Kupferstreifen tief hinein (Pluspol).<br>
-                4. Wichtig: Die Metalle dürfen sich im Apfel nicht berühren!<br>
-                5. Wiederholt das für alle vier Äpfel.</p>
-            </div>
-        </div>
-        
-        <!-- Schritt 6 -->
-        <div class="step" id="step6">
-            <div class="step-header">
-                <span class="step-number">6</span>
-                <span>Die Verbindung</span>
-            </div>
-            <p>Jetzt habt ihr vier Apfelbatterien. Aber sie sind noch nicht verbunden!</p>
-            <p><strong>Wie verbindet ihr die Batterien mit den Krokodilklemmen zu einem Stromkreis?</strong></p>
-            <button onclick="showHint(6)">💡 Tipp anzeigen</button>
-            <div class="hint-box" id="hint6">
-                <p><strong>Denkhilfe:</strong> Für eine Reihenschaltung verbindet ihr:<br>
-                - Kupfer (Plus) des 1. Apfels → Zink (Minus) des 2. Apfels<br>
-                - Kupfer (Plus) des 2. Apfels → Zink (Minus) des 3. Apfels<br>
-                - Kupfer (Plus) des 3. Apfels → Zink (Minus) des 4. Apfels<br>
-                - Zink des 1. Apfels = Minuspol der ganzen Apfelbatterie<br>
-                - Kupfer des 4. Apfels = Pluspol der ganzen Apfelbatterie<br>
-                - An diese beiden Enden kommt das LED-Lämpchen!</p>
-            </div>
-        </div>
-        
-        <!-- Schritt 7 -->
-        <div class="step" id="step7">
-            <div class="step-header">
-                <span class="step-number">7</span>
-                <span>Es werde Licht!</span>
-            </div>
-            <p>Der Moment der Wahrheit! Ihr verbindet das LED-Lämpchen mit eurer selbstgebauten Batterie...</p>
-            <p><strong>Leuchtet eure LED? Fotografiert eure Schaltung für das Laborjournal. Wenn nichts leuchtet: Schaut euch den Tipp an.</strong></p>
-            <button onclick="showHint(7)">💡 Tipp anzeigen</button>
-            <div class="hint-box" id="hint7">
-                <div style="display: flex; align-items: flex-start; gap: 20px;">
-                    <div style="flex: 1;">
-                        <p><strong>Schaltbild-Check:</strong> Überprüft:<br>
-                        - Sind alle vier Äpfel in Reihe geschaltet?<br>
-                        - Ist jedes Kupfer mit dem Zink des nächsten Apfels verbunden?<br>
-                        - Ist die LED richtig gepolt? (Längeres Bein an Kupfer = Plus.) Sonst einfach umdrehen!<br>
-                        - Sind alle Klemmen fest verbunden?<br>
-                        - Die LED glimmt nur schwach: Raum abdunkeln oder die Hand drumherum halten.</p>
-                    </div>
-                    <div style="flex: 1;">
-                        <img src="schaltbild-beispiel.jpg" alt="Beispiel-Schaltung: Obstbatterie in Reihe mit leuchtender LED" style="margin: 0;"><p style="font-size:.85em;color:#bbb;margin:6px 0 0">Beispiel mit Heidelbeeren statt Äpfeln: Das Prinzip ist dasselbe.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="success-message" id="successMessage">
-                🎉 Geschafft! Die LED leuchtet und ihr findet den Weg aus der Höhle! 🎉<br><span style="font-weight:normal">Forscherfrage für Schnelle: Wie verändert sich die Helligkeit mit 3, 4 oder 5 Äpfeln? Und mit einer Zitrone statt eines Apfels? Notiert es im Laborjournal.</span>
-            </div>
-        </div>
-        
-        <div class="navigation">
-            <button onclick="previousStep()" id="prevBtn" disabled>← Zurück</button>
-            <button onclick="nextStep()" id="nextBtn">Weiter →</button>
-            <button onclick="showSuccess()" id="finishBtn" style="display: none;">🔦 LED einschalten!</button>
-        </div>
-    </div>
-    
-    <script>
-        let currentStep = 1;
-        const totalSteps = 7;
-        let musicPlaying = false;
-        
-        function toggleMusic() {
-            const audio = document.getElementById('backgroundMusic');
-            const btn = document.getElementById('musicBtn');
-            
-            if (musicPlaying) {
-                audio.pause();
-                btn.textContent = '🔊 Musik: Aus';
-                btn.style.backgroundColor = '#666';
-                musicPlaying = false;
-            } else {
-                audio.volume = 0.3; // Leise Hintergrundmusik
-                audio.play();
-                btn.textContent = '🔇 Musik: An';
-                btn.style.backgroundColor = '#ff8c00';
-                musicPlaying = true;
-            }
-        }
-        
-        function showStep(step) {
-            // Alle Schritte ausblenden
-            for (let i = 1; i <= totalSteps; i++) {
-                document.getElementById(`step${i}`).classList.remove('active');
-            }
-            // Aktuellen Schritt anzeigen
-            document.getElementById(`step${step}`).classList.add('active');
-            
-            // Navigation aktualisieren
-            document.getElementById('prevBtn').disabled = step === 1;
-            document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-block';
-            document.getElementById('finishBtn').style.display = step === totalSteps ? 'inline-block' : 'none';
-        }
-        
-        function nextStep() {
-            if (currentStep < totalSteps) {
-                currentStep++;
-                showStep(currentStep);
-            }
-        }
-        
-        function previousStep() {
-            if (currentStep > 1) {
-                currentStep--;
-                showStep(currentStep);
-            }
-        }
-        
-        function showHint(step) {
-            const hintBox = document.getElementById(`hint${step}`);
-            hintBox.classList.toggle('show');
-        }
-        
-        function showSuccess() {
-            document.getElementById('successMessage').style.display = 'block';
-            // Kleiner Lichteffekt
-            document.body.style.transition = 'background-color 1s ease';
-            document.body.style.backgroundColor = '#2a2a1a';
-            setTimeout(() => {
-                document.body.style.backgroundColor = '#1a1a1a';
-            }, 1000);
-        }
-    </script>
+<header class="kopf"><div class="innen">
+  <div class="oben"><a href="../../index.html">← Alle Experimentierbeutel</a><span><a href="../journal.pdf">📄 Laborjournal (PDF)</a> <span id="musik"></span></span></div>
+  <h1>🍎 Die Apfelbatterie</h1>
+  <div class="unter">Das Höhlenabenteuer: Strom aus Obst</div>
+  <div class="leiste nicht-drucken" id="leiste"></div>
+</div></header>
+<main id="app"></main>
+<script>const INHALT = {"slug": "apfelbatterie", "titel": "Die Apfelbatterie", "untertitel": "Das Höhlenabenteuer: Strom aus Obst", "icon": "🍎", "farbe": "#c0392b", "farbe2": "#5a3a1f", "journal_name": "Laborjournal", "leitfrage": "Wie viele Äpfel braucht man, um eine LED zum Leuchten zu bringen, und woher kommt der Strom?", "musik": "hoehlen-ambiente.mp3", "material": ["4 Äpfel", "4 verzinkte Nägel", "4 Kupferstreifen oder blanke Kupfermünzen", "5 Krokodilklemmen-Kabel", "1 rote LED", "Multimeter (optional, sehr empfohlen)", "1 Zitrone zum Vergleich (optional)", "iPad für Fotos"], "sicherheit": ["Äpfel nach dem Versuch nicht essen (Zink und Kupfer gelangen in den Saft).", "Nägel vorsichtig hineindrücken, nie in Richtung Hand."], "intro": {"wer": "Höhlenfunk · Notfall", "bild": "img/hoehle.jpg", "bild_alt": "Dunkle Vulkanhöhle", "text": ["Ihr erforscht eine geheimnisvolle Vulkanhöhle. Plötzlich ein Grollen: Der Eingang stürzt ein! Es ist stockdunkel, und eure Taschenlampe ist ausgefallen.", "Im Rucksack findet ihr ein kleines LED-Lämpchen, aber keine Batterien. Was ihr sonst noch habt? Proviant-Äpfel, ein paar Nägel, Kupferstreifen und Kabel.", "Nur wer aus diesen Dingen Strom macht, findet den Weg hinaus. Tipp: Schaltet oben die Höhlenmusik ein. 🔦"]}, "stationen": [{"id": "s1", "titel": "Bestandsaufnahme", "wer": "Euer Team", "story": ["Ihr leert die Rucksäcke im Schein eures Handydisplays aus, bevor auch das ausgeht. Was davon könnte helfen, Strom zu erzeugen?"], "journal": "Aufgabe 1: Bauteile und ihre Aufgabe.", "aufgaben": [{"typ": "kacheln", "frage": "Welche Gegenstände braucht ihr für eine <b>Obstbatterie mit Lämpchen<\/b>?", "richtig": ["Äpfel", "Verzinkte Nägel", "Kupferstreifen", "Kabel mit Krokodilklemmen", "Rote LED"], "falsch": ["Kaugummi", "Plastiklöffel", "Holzstäbchen", "Gummiband"], "erklaerung": "Ihr braucht zwei verschiedene Metalle (Zink und Kupfer), eine Flüssigkeit mit Ionen (Apfelsaft), Kabel und einen Verbraucher (LED)."}, {"typ": "mc", "frage": "Was braucht <b>jede<\/b> Batterie?", "optionen": ["Zwei verschiedene Metalle und eine leitende Flüssigkeit dazwischen", "Zwei gleiche Metalle", "Nur ein Metall und Luft", "Einen Magneten"], "richtig": [0], "erklaerung": "Die leitende Flüssigkeit heißt Elektrolyt. Im Apfel ist das der saure Saft."}], "impulse": ["Kunststoff, Holz und Gummi leiten keinen Strom.", "Eine Batterie braucht zwei verschiedene Metalle. Im Rucksack sind Zink (auf den Nägeln) und Kupfer.", "Äpfel, Nägel, Kupferstreifen, Kabel, LED. Jede Batterie: zwei verschiedene Metalle + Elektrolyt."], "code": {"art": "belohnung", "wort": "ZINK", "hash": "bf848597"}, "loesungen": ["Äpfel, Zinknägel, Kupfer, Kabel, LED", "2 verschiedene Metalle + Elektrolyt"], "lorbeer": [{"frage": "Warum heißen die Nägel „verzinkt“?", "antwort": "Sie sind aus Eisen und mit einer dünnen Schicht Zink überzogen, die vor Rost schützt."}]}, {"id": "s2", "titel": "Die rettende Idee", "wer": "Euer Team", "story": ["Plötzlich erinnert sich jemand an den NaWi-Unterricht: „Batterien funktionieren mit unterschiedlich edlen Metallen!“", "Zink ist ein <b>unedles<\/b> Metall: Es gibt gerne Elektronen ab. Die Elektronen fließen durch das Kabel und die LED zum Kupfer. Dort nehmen Wasserstoff-Ionen aus der Fruchtsäure des Apfels die Elektronen auf. Das Kupfer selbst wird dabei nicht verbraucht, das Zink schon."], "journal": "Aufgabe 2: Wie funktioniert die Apfelbatterie?", "aufgaben": [{"typ": "luecke", "frage": "Ergänzt die Erklärung.", "text": "Das unedle {} gibt Elektronen ab und ist der {}. Die Elektronen fließen durch Kabel und LED zum {}, dem {}. Der saure {} leitet den Strom im Inneren.", "loesungen": ["Zink", "Minuspol", "Kupfer", "Pluspol", "Apfelsaft"], "ablenker": ["Eisen", "Apfelkern", "Gold"], "erklaerung": "Die Apfelbatterie wandelt chemische Energie in elektrische Energie um."}, {"typ": "mc", "frage": "Welcher Stoff wird beim Betrieb der Apfelbatterie langsam <b>verbraucht<\/b>?", "optionen": ["Das Zink", "Das Kupfer", "Die LED", "Die Kabel"], "richtig": [0], "erklaerung": "Zink-Atome geben Elektronen ab und gehen als Zink-Ionen in den Saft. Darum isst man die Äpfel danach nicht."}], "impulse": ["Elektronen sind negativ geladen. Wo sie herkommen, ist der Minuspol.", "Unedle Metalle geben leichter Elektronen ab als edle. Zink ist unedler als Kupfer.", "Zink = Minuspol (gibt Elektronen ab, wird verbraucht), Kupfer = Pluspol, Apfelsaft = Elektrolyt."], "code": {"art": "belohnung", "wort": "ELEKTRON", "hash": "97246e4b"}, "loesungen": ["Zink → Minuspol, Kupfer → Pluspol, Apfelsaft = Elektrolyt", "Zink wird verbraucht"], "lorbeer": [{"frage": "Warum funktioniert es nicht mit zwei Kupferstreifen?", "antwort": "Bei zwei gleichen Metallen ist keines unedler als das andere: Es entsteht keine Spannung."}]}, {"id": "s3", "titel": "Ein Apfel, ein Volt?", "wer": "Euer Team", "story": ["Ihr baut die erste Apfelzelle. Auf dem LED-Lämpchen steht: „Rote LED · Betriebsspannung etwa 2 Volt.“ Reicht ein Apfel?"], "labor": {"titel": "Eine Apfelzelle bauen und messen", "schritte": ["Rollt den Apfel fest auf dem Tisch hin und her. Dann wird er innen saftiger.", "Steckt einen <b>Zinknagel<\/b> etwa 3 cm tief hinein.", "Steckt etwa 2 cm daneben einen <b>Kupferstreifen<\/b> tief hinein. Die Metalle dürfen sich nicht berühren!", "Messt mit dem Multimeter (Einstellung V, Gleichspannung) zwischen Kupfer (rotes Kabel) und Zink (schwarzes Kabel).", "Ohne Multimeter: Haltet die LED direkt an die beiden Metalle (langes Bein an Kupfer)."], "sicherheit": "Nägel vorsichtig eindrücken, nicht in Richtung Hand.", "foto": "eure Apfelzelle mit dem Multimeter und dem Messwert."}, "journal": "Aufgabe 3: Messwert einer Apfelzelle.", "aufgaben": [{"typ": "zahl", "frage": "Welche <b>Spannung<\/b> zeigt das Multimeter für einen Apfel? (Ohne Multimeter: Gebt 0,9 ein.)", "min": 0.6, "max": 1.1, "einheit": "V", "messwert": true, "tipp": "Ein Apfel liefert meist 0,8 bis 1,0 V. Zeigt das Gerät ein Minus? Dann sind die Kabel vertauscht."}, {"typ": "mc", "frage": "Leuchtet die LED mit nur einem Apfel?", "optionen": ["Nein, die Spannung von etwa 0,9 V ist kleiner als die 2 V, die die LED braucht.", "Ja, hell und deutlich.", "Ja, aber nur, wenn man den Apfel schüttelt."], "richtig": [0]}, {"typ": "zahl", "frage": "Wie viele Äpfel braucht ihr <b>mindestens<\/b>, wenn jeder 0,9 V liefert und die LED 2 V braucht?", "min": 3, "max": 3, "einheit": "Äpfel", "tipp": "2 Äpfel: 1,8 V, das reicht knapp nicht. Probiert 3.", "erklaerung": "Rechnerisch 3. Weil Apfelbatterien unter Last an Spannung verlieren, nehmen wir sicherheitshalber 4."}], "impulse": ["Vergleicht euren Messwert mit der Angabe auf der LED.", "Wenn man Batterien hintereinander schaltet, addieren sich ihre Spannungen.", "Ein Apfel ca. 0,9 V < 2 V: kein Leuchten. 3 · 0,9 V = 2,7 V reicht, sicherer sind 4 Äpfel."], "code": {"art": "belohnung", "wort": "VOLT", "hash": "a8102baa"}, "loesungen": ["1 Apfel ≈ 0,8–1,0 V", "LED braucht ca. 2 V → 1 Apfel reicht nicht", "mind. 3, besser 4 Äpfel"], "lorbeer": [{"frage": "Messt eine Zitrone statt eines Apfels. Was stellt ihr fest?", "antwort": "Die Spannung ist ähnlich (ca. 0,9–1 V), denn sie hängt vor allem von den Metallen ab. Der Strom kann bei der saftigeren Zitrone etwas größer sein."}]}, {"id": "s4", "titel": "Es werde Licht!", "wer": "Euer Team", "bild": "img/reihenschaltung.svg", "bild_alt": "Schaltskizze: vier Äpfel in Reihe mit LED", "story": ["Ihr baut vier Apfelzellen und verbindet sie hintereinander, wie die Batterien in einer Taschenlampe. Das heißt <b>Reihenschaltung<\/b>."], "labor": {"titel": "Reihenschaltung aus vier Äpfeln", "schritte": ["Baut vier Apfelzellen wie in Station 3.", "Verbindet <b>Kupfer<\/b> von Apfel 1 mit <b>Zink<\/b> von Apfel 2, Kupfer 2 mit Zink 3, Kupfer 3 mit Zink 4.", "Zink von Apfel 1 ist jetzt der Minuspol, Kupfer von Apfel 4 der Pluspol eurer Apfelbatterie.", "Messt die Gesamtspannung zwischen diesen beiden Enden.", "Schließt die LED an: <b>langes Bein an Kupfer (Plus)<\/b>, kurzes Bein an Zink (Minus).", "Dunkelt den Raum ab oder haltet die Hände um die LED. Sie glimmt meist nur schwach!"], "foto": "eure leuchtende LED und den Aufbau mit allen vier Äpfeln."}, "journal": "Aufgabe 4: Schaltskizze und Messwerte.", "aufgaben": [{"typ": "ordnen", "frage": "In welcher Reihenfolge fließen die Elektronen? Beginnt am Minuspol.", "schritte": ["Zink Apfel 1", "Apfel 1 → Kupfer 1", "Kabel zu Zink Apfel 2", "… durch Apfel 2, 3 und 4 …", "Kupfer Apfel 4", "LED", "zurück zu Zink Apfel 1"]}, {"typ": "zahl", "frage": "Tragt eure gemessene <b>Gesamtspannung<\/b> der vier Äpfel ein.", "min": 2.6, "max": 4.2, "einheit": "V", "messwert": true, "tipp": "4 Äpfel · ca. 0,9 V ≈ 3,6 V. Ist es viel weniger? Prüft, ob überall Kupfer mit Zink verbunden ist."}, {"typ": "check", "frage": "Fehlersuche, falls die LED nicht leuchtet", "punkte": ["Jedes Kupfer mit dem Zink des nächsten Apfels verbunden", "LED richtig herum (langes Bein an Kupfer)", "Metalle berühren sich im Apfel nicht", "Alle Klemmen fest", "Raum abgedunkelt"]}], "impulse": ["Bei einer Reihenschaltung wird immer Plus des einen mit Minus des nächsten verbunden.", "Die LED ist eine Diode: Sie lässt Strom nur in eine Richtung durch. Umdrehen kostet nichts!", "Kupfer 1 → Zink 2, Kupfer 2 → Zink 3, Kupfer 3 → Zink 4. LED: langes Bein an Kupfer 4, kurzes an Zink 1."], "code": {"art": "freigabe", "text": "Zeigt der Lehrperson eure leuchtende LED (Raum abdunkeln). Sie nennt euch den Code.", "hash": "3d6a3225"}, "loesungen": ["Reihenschaltung Cu→Zn, ca. 3–3,6 V", "LED: langes Bein an Cu", "Freigabe: LED glimmt sichtbar"], "lorbeer": [{"frage": "Die LED glimmt nur schwach. Warum, obwohl die Spannung reicht?", "antwort": "Ein Apfel liefert nur sehr wenig Strom (wenige Milliampere oder weniger), weil der Saft den Strom schlecht leitet. Die Spannung reicht, die Stromstärke ist aber klein."}]}, {"id": "s5", "titel": "Der Weg nach draußen", "wer": "Euer Team", "bild": "img/schaltbild-beispiel.jpg", "bild_alt": "Beispiel einer Obstbatterie mit Heidelbeeren", "story": ["Im schwachen roten Licht seht ihr einen Spalt im Fels und dahinter: Tageslicht! Ihr seid gerettet.", "Zu Hause wollt ihr es genauer wissen. Das Foto zeigt: Es klappt sogar mit Heidelbeeren. Das Prinzip ist dasselbe."], "journal": "Aufgabe 5: Forscherfrage.", "aufgaben": [{"typ": "mc", "frage": "Was würde passieren, wenn ihr <b>zwei Äpfel<\/b> nebeneinander (parallel) statt hintereinander schaltet?", "optionen": ["Die Spannung bleibt bei etwa 0,9 V, die LED leuchtet nicht.", "Die Spannung verdoppelt sich.", "Die LED wird doppelt so hell.", "Die Äpfel werden warm."], "richtig": [0]}, {"typ": "mc", "frage": "Warum wird eine Apfelbatterie mit der Zeit schwächer?", "optionen": ["Das Zink wird verbraucht und der Saft verändert sich.", "Das Kupfer schmilzt.", "Die Elektronen gehen aus dem Apfel verloren.", "Die LED verbraucht den Apfel."], "richtig": [0]}, {"typ": "text", "frage": "<b>Forscherfrage:<\/b> Plant einen eigenen Versuch, z. B. 3, 4 oder 5 Äpfel, Zitrone statt Apfel, Abstand der Metalle. Was ändert ihr, was messt ihr, was bleibt gleich?", "mindestens": 60}], "impulse": ["Nur bei der Reihenschaltung addieren sich die Spannungen.", "In einer Batterie läuft eine chemische Reaktion. Was davon kann man im Apfel nachher sehen?", "Parallel: Spannung bleibt ca. 0,9 V. Schwächer, weil Zink verbraucht wird. Forscherfrage: nur eine Sache ändern, Spannung messen, Rest gleich lassen."], "code": {"art": "belohnung", "wort": "LICHT", "hash": "3f17dcb3"}, "loesungen": ["Parallel: Spannung bleibt ≈ 0,9 V", "Zink wird verbraucht", "Versuchsplan: eine Variable ändern"], "lorbeer": [{"frage": "Eine AA-Batterie liefert 1,5 V. Wie viele Äpfel ersetzen eine 9-V-Blockbatterie (in der Spannung)?", "antwort": "9 V : 0,9 V = 10 Äpfel in Reihe. Die Stromstärke wäre aber viel kleiner als bei der echten Batterie."}]}], "finale": {"wer": "Höhlenfunk", "titel": "Gerettet!", "loesungswort": "ENERGIE", "text": ["Ihr seid draußen! Aus Äpfeln, Nägeln und Kupfer habt ihr eine Batterie gebaut, gemessen und verbessert. Dabei habt ihr gezeigt: In Stoffen steckt chemische Energie, die man in elektrische Energie umwandeln kann.", "Echte Batterien funktionieren genauso: zwei unterschiedliche Stoffe, ein Elektrolyt dazwischen, und die Elektronen nehmen den Weg durch das Gerät."], "vertiefung": ["Testet weitere Obst- und Gemüsesorten: Kartoffel, Gurke, Zitrone. Was liefert die meiste Spannung?", "Wie ist eine echte Alkali-Batterie aufgebaut? Sucht nach „Aufbau Alkali-Mangan-Batterie“."]}, "url": "https://nitrogen-ai.github.io/Jugend-Forscht/beutel/apfelbatterie/", "pin_hash": "f5c97264"};</script>
+<script>
+"use strict";
+const I = INHALT, SCHLUESSEL = "jf-beutel-" + I.slug;
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s).trim().toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS").replace(/[^A-Z0-9]/g, "");
+const fnv = (s) => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
+const mischen = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const zahl = (s) => { const t = String(s).replace(",", ".").replace(/[^0-9.\-]/g, ""); return t === "" ? NaN : parseFloat(t); };
+
+let S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} };
+try { const g = JSON.parse(localStorage.getItem(SCHLUESSEL) || "null"); if (g && typeof g === "object") S = Object.assign(S, g); } catch (e) {}
+const speichern = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(S)); } catch (e) {} };
+const N = I.stationen.length;
+const stationFertig = (i) => !!S.codes[I.stationen[i].id];
+const aufgabeId = (st, k) => st.id + "-" + k;
+
+// ---------- Kopfleiste ----------
+let ansicht = { art: "start", i: 0 };
+function leiste() {
+  const l = document.getElementById("leiste"); l.innerHTML = "";
+  if (!S.team) return;
+  I.stationen.forEach((st, i) => {
+    const b = $(`<button title="${esc(st.titel)}">${i + 1}</button>`);
+    if (stationFertig(i)) b.classList.add("fertig");
+    if (ansicht.art === "station" && ansicht.i === i) b.classList.add("aktiv");
+    b.disabled = i > S.offen;
+    b.onclick = () => zeige({ art: "station", i });
+    l.appendChild(b);
+  });
+  const z = $(`<button title="Ziel">🏆</button>`);
+  z.disabled = S.offen < N; if (ansicht.art === "finale") z.classList.add("aktiv"); if (S.offen >= N) z.classList.add("fertig");
+  z.onclick = () => zeige({ art: "finale" }); l.appendChild(z);
+}
+function zeige(a) { ansicht = a; leiste(); const app = document.getElementById("app"); app.innerHTML = "";
+  if (a.art === "start") start(app); else if (a.art === "station") station(app, a.i); else if (a.art === "finale") finale(app); else if (a.art === "sl") spielleitung(app);
+  window.scrollTo(0, 0); }
+
+// ---------- Musik (optional) ----------
+if (I.musik) {
+  const audio = new Audio(I.musik); audio.loop = true; audio.volume = 0.3; let an = false;
+  const k = $(`<button class="knopf leise" style="margin:0;padding:3px 10px;font-size:.8rem">🔈 Musik</button>`);
+  k.onclick = () => { an = !an; if (an) { audio.play().catch(() => {}); k.textContent = "🔊 Musik an"; } else { audio.pause(); k.textContent = "🔈 Musik"; } };
+  document.getElementById("musik").appendChild(k);
+}
+
+// ---------- Start ----------
+function start(app) {
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.intro.wer || "")}</div>${I.intro.bild ? `<img src="${esc(I.intro.bild)}" alt="${esc(I.intro.bild_alt || "")}" style="margin-bottom:12px">` : ""}${I.intro.text.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  app.appendChild($(`<section class="karte"><h2>🎯 Eure Mission</h2><p>${I.leitfrage}</p>
+    <p class="klein">${N} Stationen · jede Station endet mit einem Code für euer ${esc(I.journal_name)} · Impulse helfen, wenn ihr feststeckt · Lorbeer-Aufgaben für Schnelle</p></section>`));
+  const k = $(`<section class="karte"><h2>👥 Euer Forschungsteam</h2>
+    <label for="team">Vornamen aller Teammitglieder</label><input type="text" id="team" placeholder="z. B. Ada, Ben und Can" autocomplete="off">
+    <button class="knopf" id="los">${S.team ? "Weiter forschen" : "Los geht's"} →</button>
+    ${S.team ? `<button class="knopf leise" id="neu">Neues Team (alles zurücksetzen)</button>` : ""}
+    <p class="klein">Euer Fortschritt bleibt auf diesem iPad gespeichert.</p></section>`);
+  app.appendChild(k);
+  const inp = k.querySelector("#team"); inp.value = S.team;
+  k.querySelector("#los").onclick = () => { const t = inp.value.trim(); if (t.length < 2) { inp.focus(); inp.style.borderColor = "var(--falsch)"; return; }
+    S.team = t; if (!S.start) S.start = Date.now(); speichern(); zeige({ art: "station", i: Math.min(S.offen, N - 1) }); };
+  const n = k.querySelector("#neu"); if (n) n.onclick = () => { if (n.dataset.sicher) { S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; speichern(); zeige({ art: "start" }); } else { n.dataset.sicher = 1; n.textContent = "Wirklich? Nochmal tippen"; } };
+  if (I.material) app.appendChild($(`<section class="karte labor"><h3>🎒 Im Beutel</h3><ul>${I.material.map((m) => `<li>${m}</li>`).join("")}</ul>${I.sicherheit ? `<div class="sicher">🦺 ${I.sicherheit.join(" ")}</div>` : ""}</section>`));
+}
+
+// ---------- Station ----------
+function station(app, i) {
+  const st = I.stationen[i];
+  app.appendChild($(`<section class="karte story"><div class="wer">Station ${i + 1} von ${N}${st.wer ? " · " + esc(st.wer) : ""}</div><h2>${esc(st.titel)}</h2>
+    ${st.bild ? `<img src="${esc(st.bild)}" alt="${esc(st.bild_alt || "")}" style="margin:6px 0 10px">` : ""}${st.story.map((p) => `<p>${p}</p>`).join("")}
+    ${st.journal ? `<p class="klein">📄 Im ${esc(I.journal_name)}: ${esc(st.journal)}</p>` : ""}</section>`));
+  if (st.labor) {
+    const l = st.labor;
+    app.appendChild($(`<section class="karte labor"><h3>🔬 ${esc(l.titel || "Jetzt seid ihr im Labor")}</h3>${l.text ? `<p>${l.text}</p>` : ""}
+      ${l.schritte ? `<ol>${l.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
+      ${l.sicherheit ? `<div class="sicher">🦺 ${l.sicherheit}</div>` : ""}
+      ${l.foto ? `<div class="foto">📷 <div><b>Foto fürs ${esc(I.journal_name)}:</b> ${l.foto}</div></div>` : ""}</section>`));
+  }
+  st.aufgaben.forEach((a, k) => app.appendChild(aufgabe(st, a, k, () => zeige({ art: "station", i }))));
+  // Impulse
+  const nImp = S.impulse[st.id] || 0;
+  const imp = $(`<section class="karte impulse nicht-drucken"><h3>💡 Impulse</h3><p class="klein">Ihr steckt fest? Holt euch einen Impuls: erst einen Denkanstoß, dann ein Werkzeug, zuletzt den Lösungsweg. Kreuzt im ${esc(I.journal_name)} an, wie viele ihr gebraucht habt.</p><div class="liste"></div></section>`);
+  const namen = ["Impuls 1 · Denkanstoß", "Impuls 2 · Werkzeug", "Impuls 3 · Lösungsweg"];
+  st.impulse.slice(0, nImp).forEach((t, j) => imp.querySelector(".liste").appendChild($(`<div class="impuls"><b>${namen[j]}</b><br>${t}</div>`)));
+  if (nImp < st.impulse.length) { const b = $(`<button class="knopf leise">${namen[nImp]} anzeigen</button>`); b.onclick = () => { S.impulse[st.id] = nImp + 1; speichern(); zeige({ art: "station", i }); }; imp.appendChild(b); }
+  app.appendChild(imp);
+  // Code
+  const alle = st.aufgaben.every((a, k) => S.geloest[aufgabeId(st, k)]);
+  if (alle) app.appendChild(codeKarte(st, i));
+  else app.appendChild($(`<section class="karte code" style="opacity:.6"><h3>🔒 Code dieser Station</h3><p class="klein">Löst alle Aufgaben dieser Station, dann erscheint hier euer Code.</p></section>`));
+  if (st.lorbeer && st.lorbeer.length) app.appendChild(lorbeerKarte(st, i));
+}
+
+function codeKarte(st, i) {
+  const c = st.code;
+  if (c.art === "freigabe" && !S.codes[st.id]) {
+    const k = $(`<section class="karte code"><h3>🔐 Freigabe durch die Lehrperson</h3><p>${c.text || "Zeigt der Lehrperson euer Ergebnis. Sie verrät euch den Code."}</p>
+      <input type="text" placeholder="Code der Lehrperson" autocomplete="off" autocapitalize="characters" style="max-width:320px;margin:0 auto;text-align:center"><br><button class="knopf">Code prüfen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { const v = norm(k.querySelector("input").value); const r = k.querySelector(".rueck"); r.hidden = false;
+      if (fnv(v) === c.hash) { S.codes[st.id] = v; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); zeige({ art: "station", i }); }
+      else { r.className = "rueck falsch"; r.textContent = "Dieser Code stimmt nicht. Fragt die Lehrperson noch einmal."; } };
+    return k;
+  }
+  if (!S.codes[st.id]) { S.codes[st.id] = c.wort; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); leiste(); }
+  const k = $(`<section class="karte code"><h3>🔓 Code von Station ${i + 1}</h3><div class="wort">${esc(S.codes[st.id])}</div><p class="klein">Tragt den Code in die Siegelleiste eures ${esc(I.journal_name)}s ein.</p>
+    <button class="knopf">${i + 1 < N ? "Weiter zu Station " + (i + 2) : "Zum Ziel 🏆"} →</button></section>`);
+  k.querySelector("button").onclick = () => zeige(i + 1 < N ? { art: "station", i: i + 1 } : { art: "finale" });
+  return k;
+}
+
+function lorbeerKarte(st, i) {
+  const k = $(`<section class="karte lorbeer"><h3>🌿 Lorbeer-Aufgaben</h3><p class="klein">Freiwillig für Schnelle. Erst selbst im ${esc(I.journal_name)} lösen, dann vergleichen. Gelöst? Tippt auf „Gelöst“.</p></section>`);
+  st.lorbeer.forEach((l, j) => {
+    const key = st.id + "-L" + j, ok = !!S.lorbeer[key];
+    const d = $(`<div><div class="frage">${ok ? "🌿 " : ""}L${j + 1} · ${l.frage}</div><button class="knopf leise">Musterlösung zeigen</button><div class="musterl">${l.antwort}<br><button class="knopf" style="margin-top:6px">${ok ? "✓ Gelöst" : "Gelöst"}</button></div></div>`);
+    d.querySelector(".knopf.leise").onclick = () => d.querySelector(".musterl").classList.toggle("zeigen");
+    d.querySelector(".musterl .knopf").onclick = () => { S.lorbeer[key] = !S.lorbeer[key]; speichern(); zeige({ art: "station", i }); };
+    if (ok) d.querySelector(".musterl").classList.add("zeigen");
+    k.appendChild(d);
+  });
+  return k;
+}
+
+// ---------- Aufgaben ----------
+function aufgabe(st, a, k, neu) {
+  const id = aufgabeId(st, k), fertig = !!S.geloest[id];
+  const box = $(`<section class="karte aufgabe${fertig ? " geloest" : ""}"><span class="nr">Aufgabe ${k + 1}${fertig ? " ✓" : ""}</span><h3>${a.frage}</h3>${a.bild ? `<img src="${esc(a.bild)}" alt="" style="margin:6px 0">` : ""}<div class="feld"></div><div class="rueck" hidden></div></section>`);
+  const feld = box.querySelector(".feld"), r = box.querySelector(".rueck");
+  const melde = (ok, text) => { r.hidden = false; r.className = "rueck " + (ok ? "ok" : "falsch"); r.innerHTML = text + (ok && a.erklaerung ? `<div class="erkl">${a.erklaerung}</div>` : ""); };
+  const geschafft = () => { S.geloest[id] = true; speichern(); setTimeout(neu, a.erklaerung ? 1800 : 600); };
+  const pruef = (txt = "Prüfen") => { const b = $(`<button class="knopf">${txt}</button>`); feld.appendChild(b); return b; };
+  if (fertig) { feld.innerHTML = `<p class="klein">Gelöst ✓${a.typ === "text" && S.texte[id] ? " · Eure Antwort: " + esc(S.texte[id]) : ""}${a.typ === "zahl" && S.messung[id] !== undefined ? " · Euer Wert: " + esc(S.messung[id]) + " " + esc(a.einheit || "") : ""}</p>${a.erklaerung ? `<div class="klein">${a.erklaerung}</div>` : ""}`; return box; }
+
+  if (a.typ === "mc") {
+    const wahl = new Set(); const reihe = a.fest ? a.optionen.map((o, j) => j) : mischen(a.optionen.map((o, j) => j));
+    reihe.forEach((j) => { const b = $(`<button class="opt">${a.optionen[j]}</button>`); b.onclick = () => { if (!a.mehrfach) { wahl.clear(); feld.querySelectorAll(".opt").forEach((x) => x.classList.remove("an")); } if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; feld.appendChild(b); });
+    if (a.mehrfach) feld.insertBefore($(`<p class="klein">Mehrere Antworten können richtig sein.</p>`), feld.firstChild);
+    pruef().onclick = () => { const soll = new Set(a.richtig); const ok = wahl.size === soll.size && [...wahl].every((x) => soll.has(x));
+      if (ok) { melde(true, "Richtig!"); geschafft(); } else { const treffer = [...wahl].filter((x) => soll.has(x)).length; melde(false, a.mehrfach ? `Noch nicht ganz: ${treffer} von ${soll.size} richtigen Antworten gewählt${wahl.size > treffer ? ", dazu falsche" : ""}.` : (a.tipp || "Noch nicht richtig. Lest die Frage noch einmal genau.")); } };
+  } else if (a.typ === "zahl") {
+    const z = $(`<div class="zahl"><input type="text" inputmode="decimal" placeholder="Zahl"><span>${esc(a.einheit || "")}</span></div>`); feld.appendChild(z);
+    let warnung = null;
+    pruef().onclick = () => { const v = zahl(z.querySelector("input").value); if (isNaN(v)) { melde(false, "Bitte eine Zahl eingeben."); return; }
+      if (v >= a.min && v <= a.max) { S.messung[id] = String(v).replace(".", ","); melde(true, a.ok || "Stimmt!"); geschafft(); return; }
+      if (a.messwert) { // echte Messwerte: weiche Warnung, zweites Prüfen mit gleichem Wert lässt durch
+        if (warnung === v) { S.messung[id] = String(v).replace(".", ","); melde(true, "Ausreißer notiert. Überlegt im Journal, woran die Abweichung liegen könnte."); geschafft(); return; }
+        warnung = v; melde(false, a.warnung || "Dieser Wert ist ungewöhnlich. Messt noch einmal nach. Seid ihr sicher, prüft den gleichen Wert erneut."); return; }
+      melde(false, a.tipp || "Noch nicht richtig. Rechnet noch einmal nach."); };
+  } else if (a.typ === "ordnen") {
+    const folge = []; const reihe = mischen(a.schritte.map((s, j) => j)); const liste = $(`<div class="ordnen-liste"></div>`); feld.appendChild($(`<p class="klein">Tippt die Schritte in der richtigen Reihenfolge an. Nochmal tippen nimmt einen Schritt zurück.</p>`)); feld.appendChild(liste);
+    const zeichne = () => { liste.innerHTML = ""; reihe.forEach((j) => { const p = folge.indexOf(j); const b = $(`<button class="${p >= 0 ? "an" : ""}"><span class="pos">${p >= 0 ? p + 1 : ""}</span>${a.schritte[j]}</button>`); b.onclick = () => { const q = folge.indexOf(j); if (q >= 0) folge.splice(q, 1); else folge.push(j); zeichne(); }; liste.appendChild(b); }); };
+    zeichne();
+    pruef().onclick = () => { if (folge.length < a.schritte.length) { melde(false, "Bringt zuerst alle Schritte in eine Reihenfolge."); return; }
+      const richtig = folge.filter((j, p) => j === p).length; if (richtig === a.schritte.length) { melde(true, "Perfekte Reihenfolge!"); geschafft(); } else { melde(false, `${richtig} von ${a.schritte.length} Schritten standen an der richtigen Stelle. Versucht es noch einmal.`); folge.length = 0; zeichne(); } };
+  } else if (a.typ === "luecke") {
+    const wort = mischen(a.loesungen.concat(a.ablenker || [])); let n = 0;
+    const html = a.text.replace(/\{\}/g, () => `<select data-n="${n++}"><option value="">…</option>${wort.map((w) => `<option>${esc(w)}</option>`).join("")}</select>`);
+    feld.appendChild($(`<div class="luecken">${html}</div>`));
+    pruef().onclick = () => { const sel = [...feld.querySelectorAll("select")]; const richtig = sel.filter((s) => s.value === a.loesungen[+s.dataset.n]).length;
+      sel.forEach((s) => s.style.borderColor = s.value === a.loesungen[+s.dataset.n] ? "var(--ok)" : (s.value ? "var(--falsch)" : "var(--linie)"));
+      if (richtig === sel.length) { melde(true, "Alle Lücken richtig!"); geschafft(); } else melde(false, `${richtig} von ${sel.length} Lücken stimmen. Rot umrandete prüfen.`); };
+  } else if (a.typ === "kacheln") {
+    const alle = a.richtig.map((x) => ({ x, ok: true })).concat(a.falsch.map((x) => ({ x, ok: false }))); const wahl = new Set(); const g = $(`<div class="kacheln"></div>`); feld.appendChild(g);
+    mischen(alle.map((o, j) => j)).forEach((j) => { const o = alle[j]; const t = typeof o.x === "string" ? { text: o.x } : o.x;
+      const b = $(`<button class="kachel">${t.bild ? `<img src="${esc(t.bild)}" alt="">` : ""}${t.text}</button>`); b.onclick = () => { if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; g.appendChild(b); });
+    pruef().onclick = () => { const treffer = [...wahl].filter((j) => alle[j].ok).length, falsch = wahl.size - treffer;
+      if (treffer === a.richtig.length && !falsch) { melde(true, "Genau richtig!"); geschafft(); } else melde(false, `${treffer} von ${a.richtig.length} richtigen gewählt${falsch ? `, dazu ${falsch} unpassende` : ""}.`); };
+  } else if (a.typ === "text") {
+    const t = $(`<textarea placeholder="${esc(a.platzhalter || "Eure Antwort")}"></textarea>`); t.value = S.texte[id] || ""; feld.appendChild(t);
+    if (a.hinweis) feld.appendChild($(`<p class="klein">${a.hinweis}</p>`));
+    pruef("Speichern").onclick = () => { const v = t.value.trim(); S.texte[id] = v; speichern(); if (v.length < (a.mindestens || 15)) { melde(false, "Schreibt noch etwas ausführlicher (ein ganzer Satz)."); return; } melde(true, "Gespeichert. Übertragt eure Antwort ins " + esc(I.journal_name) + "."); geschafft(); };
+  } else if (a.typ === "check") {
+    a.punkte.forEach((p) => feld.appendChild($(`<label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" style="width:22px;height:22px;flex:none;margin-top:2px"><span>${p}</span></label>`)));
+    pruef("Alles erledigt").onclick = () => { const n = [...feld.querySelectorAll("input")].filter((c) => c.checked).length; if (n === a.punkte.length) { melde(true, "Super, alles erledigt!"); geschafft(); } else melde(false, `Erst ${n} von ${a.punkte.length} Punkten abgehakt.`); };
+  }
+  return box;
+}
+
+// ---------- Ziel ----------
+function finale(app) {
+  if (S.offen < N) { app.appendChild($(`<section class="karte"><p>Erst alle Stationen lösen.</p></section>`)); return; }
+  const imp = Object.values(S.impulse).reduce((a, b) => a + b, 0), lor = Object.values(S.lorbeer).filter(Boolean).length, lorAlle = I.stationen.reduce((a, s) => a + (s.lorbeer || []).length, 0);
+  const dauer = S.ende && S.start ? Math.round((S.ende - S.start) / 60000) : null;
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.finale.wer || "")}</div><h2>🏆 ${esc(I.finale.titel)}</h2>${I.finale.text.map((p) => `<p>${p}</p>`).join("")}
+    <p>Euer Lösungswort für das ${esc(I.journal_name)}:</p><div class="code" style="border:0"><div class="wort">${esc(I.finale.loesungswort)}</div></div></section>`));
+  app.appendChild($(`<section class="urkunde"><div class="klein" style="color:#6b5b2a">Jugend forscht · Experimentierbeutel</div><h2>Urkunde</h2><p>Das Forschungsteam</p><div class="namen">${esc(S.team)}</div>
+    <p>hat das Experiment <b>${esc(I.titel)}</b> erfolgreich gemeistert.</p>
+    <table><tr><td>Codes</td><td>${I.stationen.map((s) => esc(S.codes[s.id] || "–")).join(" · ")}</td></tr><tr><td>Lösungswort</td><td><b>${esc(I.finale.loesungswort)}</b></td></tr>
+    <tr><td>Impulse genutzt</td><td>${imp}</td></tr><tr><td>Lorbeeren</td><td>${"🌿".repeat(lor) || "–"} (${lor} von ${lorAlle})</td></tr>${dauer !== null ? `<tr><td>Forschungszeit</td><td>${dauer} min</td></tr>` : ""}
+    <tr><td>Datum</td><td>${new Date().toLocaleDateString("de-DE")}</td></tr></table>
+    <p class="klein" style="color:#6b5b2a;margin-top:14px">Macht ein Bildschirmfoto der Urkunde und klebt es ins ${esc(I.journal_name)}.</p></section>`));
+  if (I.finale.vertiefung) app.appendChild($(`<section class="karte"><h3>🔭 Weiterforschen</h3>${I.finale.vertiefung.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  const d = $(`<div class="nicht-drucken"><button class="knopf leise">🖨️ Urkunde drucken</button></div>`); d.querySelector("button").onclick = () => window.print(); app.appendChild(d);
+}
+
+// ---------- Spielleitung (?spielleitung, PIN) ----------
+function spielleitung(app) {
+  if (sessionStorage.getItem(SCHLUESSEL + "-sl") !== "1") {
+    const k = $(`<section class="karte"><h2>🔑 Spielleitung</h2><input type="password" placeholder="PIN" style="max-width:260px"><br><button class="knopf">Öffnen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { if (fnv(norm(k.querySelector("input").value)) === I.pin_hash) { try { sessionStorage.setItem(SCHLUESSEL + "-sl", "1"); } catch (e) {} zeige({ art: "sl" }); } else { const r = k.querySelector(".rueck"); r.hidden = false; r.className = "rueck falsch"; r.textContent = "Falsche PIN."; } };
+    app.appendChild(k); return;
+  }
+  const sl = $(`<section class="karte sl"><h2>🔑 Spielleitung</h2><p class="klein">Team auf diesem iPad: ${esc(S.team || "–")} · Station ${Math.min(S.offen + 1, N)} von ${N}</p>
+    <table><tr><th>Station</th><th>Code</th><th>Lösungen</th></tr>${I.stationen.map((s, i) => `<tr><td>${i + 1} · ${esc(s.titel)}</td><td><b>${s.code.art === "freigabe" ? "Freigabe: " : ""}${esc(s.code.anzeige || s.code.wort || "siehe Spielleitung-PDF")}</b></td><td>${(s.loesungen || []).map(esc).join("<br>")}</td></tr>`).join("")}
+    <tr><td>Ziel</td><td><b>${esc(I.finale.loesungswort)}</b></td><td></td></tr></table></section>`);
+  app.appendChild(sl);
+  const w = $(`<section class="karte nicht-drucken"><h3>Werkzeuge</h3><button class="knopf leise" data-a="frei">Nächste Station freischalten</button><button class="knopf leise" data-a="weg">Fortschritt dieses iPads löschen</button><button class="knopf" data-a="spiel">Zum Spiel</button></section>`);
+  w.querySelector('[data-a="frei"]').onclick = () => { if (S.offen < N) { const st = I.stationen[S.offen]; st.aufgaben.forEach((a, k) => S.geloest[aufgabeId(st, k)] = true); S.codes[st.id] = st.code.wort ? norm(st.code.wort) : "✓ FREIGABE"; S.offen++; if (!S.team) S.team = "Team"; speichern(); zeige({ art: "sl" }); } };
+  w.querySelector('[data-a="weg"]').onclick = (e) => { if (e.target.dataset.sicher) { try { localStorage.removeItem(SCHLUESSEL); } catch (x) {} S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; zeige({ art: "sl" }); } else { e.target.dataset.sicher = 1; e.target.textContent = "Wirklich löschen? Nochmal tippen"; } };
+  w.querySelector('[data-a="spiel"]').onclick = () => { history.replaceState(null, "", location.pathname); zeige(S.team ? { art: "station", i: Math.min(S.offen, N - 1) } : { art: "start" }); };
+  app.appendChild(w);
+}
+
+if (/[?&]spielleitung/.test(location.search)) zeige({ art: "sl" });
+else if (S.team) zeige(S.offen >= N ? { art: "finale" } : { art: "station", i: S.offen }); else zeige({ art: "start" });
+</script>
 </body>
 </html>

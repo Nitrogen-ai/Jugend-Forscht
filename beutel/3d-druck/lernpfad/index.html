@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anwendung des 3D-Druckers · Jugend forscht</title>
+<!-- Motor der Jugend-forscht-Experimentierbeutel. Erzeugt von _Beutel-Motor/build_spiel.py aus beutel/inhalt.py. Nicht von Hand ändern. -->
+<style>
+:root {
+  --f: #1c5fa8; --f2: #0f7c86;
+  --bg: #f3f6f9; --karte: #ffffff; --karte2: #f7f9fb; --text: #18222d; --leise: #5b6b7b; --linie: #d8e1ea;
+  --ok: #1e8e4e; --ok-bg: #e6f6ec; --falsch: #b3262e; --falsch-bg: #fdecec; --gold: #b8860b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+}
+:root[data-theme="dark"] { --bg: #12161b; --karte: #1b2129; --karte2: #212933; --text: #e8ecf2; --leise: #9aa8b8; --linie: #2e3946; --ok-bg: #14301f; --falsch-bg: #3a1a1c; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; font-size: 17px; }
+img { max-width: 100%; max-height: 460px; height: auto; border-radius: 10px; display: block; margin-inline: auto; }
+a { color: var(--f); }
+header.kopf { background: linear-gradient(135deg, var(--f), var(--f2)); color: #fff; padding: 18px 16px 14px; }
+header.kopf .innen { max-width: 860px; margin: 0 auto; }
+header.kopf .oben { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; opacity: .92; flex-wrap: wrap; }
+header.kopf .oben a { color: #fff; text-decoration: none; }
+header.kopf h1 { margin: 8px 0 2px; font-size: 1.5rem; line-height: 1.25; }
+header.kopf .unter { opacity: .9; font-size: .95rem; }
+.leiste { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.leiste button { flex: 1 1 0; min-width: 44px; border: 0; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,.22); color: #fff; }
+.leiste button.fertig { background: #fff; color: var(--f); }
+.leiste button.aktiv { outline: 3px solid #fff; outline-offset: 1px; }
+.leiste button:disabled { opacity: .45; cursor: not-allowed; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 16px 60px; }
+.karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+.karte h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.karte h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.story { border-left: 5px solid var(--f); }
+.wer { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--f); font-weight: 700; margin-bottom: 4px; }
+.labor { border-left: 5px solid var(--gold); background: var(--karte2); }
+.labor ol { margin: 6px 0 0; padding-left: 1.3em; } .labor li { margin: 4px 0; }
+.foto { display: flex; gap: 10px; align-items: flex-start; background: var(--karte2); border: 1px dashed var(--leise); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+.sicher { background: #fff4d6; color: #5b4300; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .92rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sicher { background: #3a3015; color: #f5e3a8; } }
+.aufgabe { border-top: 3px solid var(--f); }
+.aufgabe .nr { display: inline-block; background: var(--f); color: #fff; border-radius: 99px; padding: 1px 10px; font-size: .78rem; font-weight: 700; margin-bottom: 6px; }
+.aufgabe.geloest { border-top-color: var(--ok); }
+.aufgabe.geloest .nr { background: var(--ok); }
+.opt { display: block; width: 100%; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px; margin: 7px 0; font: inherit; cursor: pointer; }
+.opt.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+.kachel { border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 12px; padding: 8px; font: inherit; font-size: .9rem; cursor: pointer; text-align: center; }
+.kachel img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; border-radius: 8px; margin-bottom: 4px; }
+.kachel.an { border-color: var(--f); background: color-mix(in srgb, var(--f) 12%, var(--karte)); }
+.ordnen-liste { display: flex; flex-direction: column; gap: 7px; margin: 8px 0; }
+.ordnen-liste button { position: relative; text-align: left; border: 2px solid var(--linie); background: var(--karte); color: var(--text); border-radius: 10px; padding: 10px 12px 10px 46px; font: inherit; cursor: pointer; }
+.ordnen-liste button .pos { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linie); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.ordnen-liste button.an .pos { background: var(--f); border-color: var(--f); color: #fff; }
+.luecken select { font: inherit; padding: 4px 6px; border-radius: 8px; border: 2px solid var(--linie); background: var(--karte); color: var(--text); margin: 2px; max-width: 100%; }
+.luecken { line-height: 2.3; }
+input[type=text], input[type=number], input[type=password], textarea { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--linie); border-radius: 10px; background: var(--karte); color: var(--text); }
+textarea { min-height: 86px; resize: vertical; }
+.zahl { display: flex; gap: 8px; align-items: center; } .zahl input { max-width: 200px; } .zahl span { color: var(--leise); }
+.knopf { display: inline-block; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 700; background: var(--f); color: #fff; cursor: pointer; margin: 8px 6px 0 0; text-decoration: none; }
+.knopf.leise { background: var(--karte2); color: var(--text); border: 1px solid var(--linie); }
+.knopf:disabled { opacity: .5; cursor: not-allowed; }
+.rueck { border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .95rem; }
+.rueck.ok { background: var(--ok-bg); color: var(--ok); } .rueck.falsch { background: var(--falsch-bg); color: var(--falsch); }
+.rueck .erkl { color: var(--text); margin-top: 6px; }
+.impulse { border-left: 5px solid #8e44ad; }
+.impuls { background: var(--karte2); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.impuls b { color: #8e44ad; }
+.code { text-align: center; border: 3px solid var(--f); }
+.code .wort { font-size: 2.1rem; font-weight: 800; letter-spacing: .14em; color: var(--f); margin: 6px 0; word-break: break-word; }
+.lorbeer { border-left: 5px solid #3f7a24; }
+.lorbeer .frage { margin: 10px 0 4px; font-weight: 600; }
+.lorbeer .musterl { display: none; background: var(--ok-bg); border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: .93rem; }
+.lorbeer .musterl.zeigen { display: block; }
+.klein { font-size: .85rem; color: var(--leise); }
+.urkunde { background: #fffdf5; color: #2a2414; border: 6px double var(--gold); border-radius: 16px; padding: 26px 22px; text-align: center; }
+.urkunde h2 { font-size: 1.7rem; margin: 4px 0; color: var(--gold); }
+.urkunde .namen { font-size: 1.3rem; font-weight: 700; margin: 10px 0; }
+.urkunde table { margin: 14px auto 0; border-collapse: collapse; font-size: .95rem; text-align: left; }
+.urkunde td { padding: 3px 10px; border-bottom: 1px solid #e8dfc0; }
+.sl table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.sl td, .sl th { border-bottom: 1px solid var(--linie); padding: 6px; text-align: left; vertical-align: top; }
+@media print { header.kopf, .nicht-drucken, .knopf { display: none !important; } body { background: #fff; } main { padding: 0; } }
+@media (prefers-reduced-motion: no-preference) { .karte { animation: rein .35s ease-out; } @keyframes rein { from { opacity: 0; transform: translateY(6px); } } }
+</style>
+</head>
+<body>
+<header class="kopf"><div class="innen">
+  <div class="oben"><a href="../../index.html">← Alle Experimentierbeutel</a><span><a href="../journal.pdf">📄 Journal (PDF)</a> <span id="musik"></span></span></div>
+  <h1>🖨️ Anwendung des 3D-Druckers</h1>
+  <div class="unter">Vom Entwurf zum Druck</div>
+  <div class="leiste nicht-drucken" id="leiste"></div>
+</div></header>
+<main id="app"></main>
+<script>const INHALT = {"slug": "3d-druck", "titel": "Anwendung des 3D-Druckers", "untertitel": "Vom Entwurf zum Druck", "icon": "🖨️", "farbe": "#1c5fa8", "farbe2": "#0f7c86", "journal_name": "Journal", "leitfrage": "Wie wird aus einer Idee am Bildschirm ein Gegenstand, den man in die Hand nehmen kann?", "material": ["Laptop/PC mit Internet (Tinkercad) und AnkerMake Studio", "USB-Stick", "3D-Drucker (AnkerMake M5) mit PLA-Filament", "Lineal oder Messschieber", "iPad für Fotos"], "sicherheit": ["Düse (ca. 200 °C) und Druckbett (ca. 60 °C) nicht berühren.", "Nicht in den laufenden Drucker greifen. Den Druck erst nach dem Abkühlen abnehmen."], "intro": {"wer": "Maker-Club · Nachricht von Rosa", "bild": "img/drucker.jpg", "bild_alt": "3D-Drucker AnkerMake M5 im Klassenraum", "text": ["„Hey, hier ist Rosa aus dem Maker-Club! Unser 3D-Drucker steht bereit, aber niemand weiß so richtig, wie man ihn benutzt.“", "„Eure Mission: Entwerft einen kleinen Anhänger mit euren Initialen, macht ihn druckfertig und druckt ihn aus. Am Ende haltet ihr euer eigenes Objekt in der Hand.“", "Fünf Stationen trennen euch vom fertigen Druck. Los geht’s!"]}, "stationen": [{"id": "s1", "titel": "Wie druckt ein 3D-Drucker?", "wer": "Rosa", "bild": "img/drucker.jpg", "bild_alt": "3D-Drucker mit Filamentrolle", "story": ["„Unser Drucker ist ein FDM-Drucker“, erklärt Rosa. „Er schiebt einen Kunststofffaden, das <b>Filament<\/b>, in eine heiße Düse. Dort schmilzt der Kunststoff bei etwa 200 °C.“", "„Die Düse fährt hin und her und legt den geschmolzenen Kunststoff Schicht für Schicht übereinander, jede Schicht nur 0,2 mm dick. So wächst das Objekt von unten nach oben.“"], "journal": "Aufgabe 1: Vom Entwurf zum Druck, die Prozesskette.", "aufgaben": [{"typ": "ordnen", "frage": "Bringt die Schritte vom Entwurf bis zum fertigen Objekt in die richtige Reihenfolge.", "schritte": ["Entwurf in Tinkercad", "Export als .STL-Datei", "Slicen in AnkerMake Studio", "Speichern als .gcode", "Mit USB-Stick zum Drucker", "Drucken Schicht für Schicht"]}, {"typ": "zahl", "frage": "Euer Anhänger wird 24 mm hoch, jede Schicht ist 0,2 mm dick. Wie viele <b>Schichten<\/b> druckt der Drucker?", "min": 120, "max": 120, "einheit": "Schichten", "tipp": "Teilt die Höhe durch die Schichtdicke: 24 : 0,2."}, {"typ": "mc", "frage": "Woraus wird das Filament PLA hergestellt?", "optionen": ["Aus Stärke oder Zucker von Pflanzen, z. B. Mais", "Aus Erdöl wie die meisten Kunststoffe", "Aus geschmolzenem Glas", "Aus Metallpulver"], "richtig": [0], "erklaerung": "PLA (Polylactid) wird aus nachwachsenden Rohstoffen gewonnen. Es ist nur unter Industriebedingungen kompostierbar, nicht im Gartenkompost."}], "impulse": ["Bevor man drucken kann, braucht man eine Form. Bevor der Drucker sie versteht, muss sie übersetzt werden.", "STL beschreibt die Form, G-Code sind die Fahrbefehle für den Drucker. Der Slicer übersetzt von STL zu G-Code.", "Tinkercad → .STL → Slicer → .gcode → USB-Stick → Druck. Schichten: 24 : 0,2 = 120."], "code": {"art": "belohnung", "wort": "SCHICHT", "hash": "da0b31cd"}, "loesungen": ["Tinkercad → STL → Slicer → G-Code → USB → Druck", "24 mm : 0,2 mm = 120 Schichten", "PLA aus Pflanzenstärke"], "lorbeer": [{"frage": "Der Drucker schafft etwa 25 Sekunden pro Schicht. Wie lange dauert der Druck ungefähr?", "antwort": "120 · 25 s = 3000 s = 50 min (plus Aufheizen)."}]}, {"id": "s2", "titel": "Die Grundform", "wer": "Rosa", "bild": "img/quader-masse.jpg", "bild_alt": "Tinkercad: Würfel mit Maßangaben 20 mm", "story": ["„Jeder Anhänger beginnt mit einer einfachen Grundform“, sagt Rosa. „Wir nehmen einen Quader: 12 mm breit, 12 mm tief und 24 mm hoch.“"], "labor": {"titel": "Quader in Tinkercad bauen", "schritte": ["Öffnet <b>tinkercad.com/joinclass<\/b>, gebt den Klassencode der Lehrperson ein und wählt <b>Mit Spitzname beitreten<\/b>.", "Klickt auf <b>Erstelle deinen ersten 3D-Entwurf<\/b> und benennt ihn oben links, z. B. „Anhänger AB“.", "Zieht von rechts einen <b>Würfel<\/b> auf die Arbeitsfläche.", "Klickt auf die weißen Eckpunkte und tippt <b>12<\/b> mm für Breite und Tiefe ein (voreingestellt sind 20 mm).", "Stellt die <b>Höhe<\/b> auf <b>24<\/b> mm ein.", "Stellt die Farbe auf <b>Weiß<\/b>, damit ihr euch das gedruckte Objekt besser vorstellen könnt."], "foto": "ein Bildschirmfoto eures Quaders mit den Maßen."}, "journal": "Aufgabe 2: Maße und Volumen.", "aufgaben": [{"typ": "zahl", "frage": "Berechnet das <b>Volumen<\/b> eures Quaders (12 mm × 12 mm × 24 mm).", "min": 3456, "max": 3456, "einheit": "mm³", "tipp": "Volumen = Länge · Breite · Höhe."}, {"typ": "mc", "frage": "Warum stellt ihr in Tinkercad die Farbe auf Weiß?", "optionen": ["Damit das Modell so aussieht wie das weiße Filament später.", "Weil der Drucker sonst die Farbe falsch druckt.", "Weil weiße Modelle schneller gedruckt werden.", "Weil man nur weiße Modelle exportieren kann."], "richtig": [0], "erklaerung": "Die Farbe in Tinkercad hat keinen Einfluss auf den Druck. Die Farbe bestimmt allein das Filament."}, {"typ": "check", "frage": "Checkliste: Grundform", "punkte": ["Entwurf mit euren Initialen benannt", "Breite und Tiefe 12 mm", "Höhe 24 mm", "Bildschirmfoto im Journal"]}], "impulse": ["Ein Quader hat drei Maße. Das Volumen beschreibt, wie viel Platz er einnimmt.", "Multipliziert alle drei Maße miteinander. Die Einheit wird dann mm · mm · mm = mm³.", "12 · 12 · 24 = 144 · 24 = 3456 mm³."], "code": {"art": "belohnung", "wort": "QUADER", "hash": "fbc2db9"}, "loesungen": ["12 × 12 × 24 mm, Farbe Weiß", "V = 3456 mm³ (≈ 3,5 cm³)", "Farbe in Tinkercad nur Vorschau"], "lorbeer": [{"frage": "PLA hat die Dichte 1,24 g/cm³. Wie schwer wäre der Quader, wenn er ganz massiv gedruckt würde?", "antwort": "3456 mm³ = 3,456 cm³ · 1,24 g/cm³ ≈ 4,3 g. In Wirklichkeit ist er innen nur zum Teil gefüllt (Infill) und daher leichter."}]}, {"id": "s3", "titel": "Die Gravur", "wer": "Rosa", "bild": "img/fertig.jpg", "bild_alt": "Fertiger Quader mit eingravierten Buchstaben L und G", "story": ["„Jetzt wird es persönlich“, freut sich Rosa. „Wir graben eure Initialen in die Seiten des Quaders. Der Trick: Der Buchstabe wird in eine <b>Bohrung<\/b> verwandelt. Dann schneidet er sich in den Quader hinein, statt darauf zu liegen.“"], "labor": {"titel": "Initialen eingravieren", "schritte": ["Zieht den <b>Textbaustein<\/b> (Tt) auf die Arbeitsfläche und tippt euren ersten Buchstaben ein.", "Wandelt den Text von <b>Volumenkörper<\/b> in <b>Bohrung<\/b> um (gestreiftes Symbol).", "Stellt die <b>Bohrungstiefe auf 1 mm<\/b> ein (voreingestellt sind 10 mm).", "Dreht den Buchstaben um <b>90°<\/b>, damit er senkrecht steht.", "Zieht ihn am schwarzen Kegel nach oben und schiebt ihn mit den Pfeiltasten an die Seitenfläche des Quaders.", "Wiederholt das für weitere Buchstaben an den anderen Seiten. Prüft das Modell von allen Seiten."], "foto": "euer fertiges Modell von zwei Seiten (Bildschirmfotos)."}, "journal": "Aufgabe 3: Gravur planen.", "aufgaben": [{"typ": "ordnen", "frage": "Bringt die Schritte für eine Gravur in die richtige Reihenfolge.", "schritte": ["Textbaustein auf die Fläche ziehen", "Buchstaben eintippen", "In Bohrung umwandeln", "Bohrungstiefe 1 mm einstellen", "Um 90° drehen", "An die Seitenfläche schieben"]}, {"typ": "mc", "frage": "Was ist der Unterschied zwischen <b>Volumenkörper<\/b> und <b>Bohrung<\/b>?", "bild": "img/bohrung.jpg", "optionen": ["Ein Volumenkörper wird hinzugefügt, eine Bohrung wird aus dem Modell herausgeschnitten.", "Eine Bohrung ist ein Loch, das immer ganz durchgeht.", "Es gibt keinen Unterschied, nur die Farbe ändert sich.", "Volumenkörper sind immer rund."], "richtig": [0]}, {"typ": "mc", "frage": "Warum stellt ihr die Bohrungstiefe auf 1 mm statt 10 mm?", "optionen": ["Der Quader ist nur 12 mm dick: 10 mm tiefe Buchstaben würden ihn fast durchschneiden.", "Weil Tinkercad nur 1 mm erlaubt.", "Weil der Drucker keine tiefen Löcher drucken kann.", "Damit die Buchstaben herausstehen."], "richtig": [0]}], "impulse": ["Denkt an einen Stempel und an eine Gravur: Das eine steht hervor, das andere ist vertieft.", "Erst entsteht der Buchstabe, dann bekommt er seine Eigenschaft (Bohrung) und Größe, dann wird er gedreht und platziert.", "Text ziehen → eintippen → Bohrung → 1 mm → 90° drehen → an die Fläche schieben. Bohrung = wird herausgeschnitten."], "code": {"art": "belohnung", "wort": "BOHRUNG", "hash": "eafdd42c"}, "loesungen": ["Text → eintippen → Bohrung → 1 mm → 90° → platzieren", "Bohrung schneidet heraus", "1 mm: Quader nur 12 mm dick"], "lorbeer": [{"frage": "Zwei Buchstaben liegen sich genau gegenüber, jeder 6,5 mm tief. Was passiert beim Drucken?", "antwort": "6,5 + 6,5 = 13 mm > 12 mm: Die Bohrungen treffen sich, es entsteht ein Loch quer durch den Quader."}]}, {"id": "s4", "titel": "Vom Modell zum G-Code", "wer": "Rosa", "bild": "img/vorschau.jpg", "bild_alt": "AnkerMake Studio: Vorschau nach dem Slicen", "story": ["„Der Drucker versteht keine 3D-Modelle“, erklärt Rosa. „Er versteht nur Fahrbefehle: wohin fahren, wie heiß, wie schnell, wie viel Kunststoff. Diese Befehle heißen <b>G-Code<\/b>.“", "„Ein Programm namens <b>Slicer<\/b> (von englisch to slice, in Scheiben schneiden) zerlegt euer Modell in Schichten und berechnet für jede Schicht die Wege der Düse.“"], "labor": {"titel": "Exportieren und slicen", "schritte": ["Klickt in Tinkercad oben rechts auf <b>Exportieren<\/b>, wählt <b>Alle Objekte im Entwurf<\/b> und dann <b>.STL<\/b>.", "Öffnet <b>AnkerMake Studio<\/b> und zieht die .STL-Datei in das Fenster.", "Wählt die Qualität <b>Normal<\/b> und klickt auf <b>Slice Now<\/b>.", "Prüft die Vorschau: Liegt das Modell flach auf dem Druckbett? Gibt es Fehlermeldungen?", "Klickt auf <b>Export<\/b> und speichert die Datei als <b>.gcode<\/b> auf dem USB-Stick.", "Zeigt der Lehrperson die Vorschau mit Druckzeit und Filamentverbrauch."], "foto": "die Vorschau in AnkerMake Studio mit Druckzeit."}, "journal": "Aufgabe 4: Dateiformate und Druckdaten.", "aufgaben": [{"typ": "kacheln", "frage": "Was steht im <b>G-Code<\/b>? Wählt alle passenden Aussagen.", "richtig": ["Wohin die Düse fährt", "Wie heiß Düse und Druckbett werden", "Wie schnell gedruckt wird", "Wie viel Filament herausgeschoben wird"], "falsch": ["Welche Farbe das Modell in Tinkercad hatte", "Der Name eurer Klasse", "Ein Foto des Modells"]}, {"typ": "mc", "frage": "Was macht der <b>Slicer<\/b>?", "optionen": ["Er zerlegt das Modell in Schichten und berechnet die Wege der Düse.", "Er zeichnet das Modell neu.", "Er schneidet den fertigen Druck vom Druckbett.", "Er färbt das Filament."], "richtig": [0], "bild": "img/slice.jpg"}, {"typ": "zahl", "frage": "Tragt die <b>Druckzeit<\/b> aus der Vorschau in AnkerMake Studio ein (in Minuten).", "min": 15, "max": 90, "einheit": "min", "messwert": true, "tipp": "Die Druckzeit steht nach dem Slicen in der Vorschau rechts. Ein kleiner Anhänger braucht meist 20 bis 60 Minuten."}], "impulse": ["Stellt euch vor, ihr müsstet jemandem mit verbundenen Augen erklären, wie er mit einer Heißklebepistole etwas baut.", "Im G-Code stehen nur Maschinenbefehle: Bewegungen, Temperaturen, Geschwindigkeiten, Materialmenge.", "G-Code: Wege, Temperatur, Geschwindigkeit, Filamentmenge. Slicer: Modell in Schichten zerlegen und Fahrwege berechnen."], "code": {"art": "freigabe", "text": "Zeigt der Lehrperson eure Vorschau in AnkerMake Studio (Modell liegt flach, keine Fehlermeldung) und den .gcode auf dem USB-Stick. Sie nennt euch den Code.", "hash": "c3c67f59"}, "loesungen": ["G-Code = Wege, Temperatur, Tempo, Filament", "Slicer: Schichten + Fahrwege", "Freigabe: Vorschau fehlerfrei, .gcode auf Stick"], "lorbeer": [{"frage": "Wählt in AnkerMake Studio einmal Fast und einmal Precision. Was ändert sich und warum?", "antwort": "Fast: dickere Schichten, kürzere Druckzeit, gröbere Oberfläche. Precision: dünnere Schichten, mehr Schichten, längere Druckzeit, feinere Oberfläche."}]}, {"id": "s5", "titel": "Druck und Kontrolle", "wer": "Rosa", "bild": "img/fertig.jpg", "bild_alt": "Fertiger Anhänger", "story": ["„Jetzt wird es ernst“, sagt Rosa. „Die wichtigste Schicht ist die erste: Wenn sie nicht gut am Druckbett haftet, misslingt alles danach.“"], "labor": {"titel": "Drucken und messen", "schritte": ["Steckt den USB-Stick in den Drucker, wählt eure Datei und startet den Druck.", "Beobachtet die <b>erste Schicht<\/b>: Liegt der Kunststoff gleichmäßig und haftet er?", "Während der Druck läuft: Lorbeer-Aufgaben lösen oder ein Zeitraffer-Video aufnehmen.", "Nach dem Druck <b>abkühlen lassen<\/b>, dann vorsichtig abnehmen.", "Messt Breite und Höhe mit Lineal oder Messschieber und vergleicht mit dem Entwurf."], "sicherheit": "Düse und Druckbett sind heiß. Erst nach dem Abkühlen anfassen.", "foto": "euren fertigen Anhänger neben einem Lineal."}, "journal": "Aufgabe 5: Soll und Ist vergleichen.", "aufgaben": [{"typ": "zahl", "frage": "Messt die <b>Höhe<\/b> eures gedruckten Anhängers.", "min": 23, "max": 25, "einheit": "mm", "messwert": true, "tipp": "Geplant waren 24 mm. Kleine Abweichungen (unter 1 mm) sind normal."}, {"typ": "mc", "frage": "Die erste Schicht löst sich vom Druckbett und der Druck verrutscht. Was hilft am ehesten?", "optionen": ["Druckbett reinigen (Fingerabdrücke!) und richtig ausrichten", "Schneller drucken", "Die Düse kälter stellen", "Das Modell größer machen"], "richtig": [0]}, {"typ": "mc", "frage": "Warum ist der gedruckte Anhänger leichter als ein massiver Quader aus PLA?", "optionen": ["Er ist innen nur teilweise mit einem Gitter gefüllt (Infill).", "Weil PLA beim Drucken leichter wird.", "Weil die Buchstaben so viel Material wegnehmen.", "Weil die Waage ungenau ist."], "richtig": [0]}], "impulse": ["Vergleicht euren Druck mit den Maßen aus Station 2.", "Fett von den Fingern verhindert, dass der warme Kunststoff am Druckbett klebt.", "Höhe ca. 24 mm. Bei Haftproblemen: Druckbett reinigen und ausrichten. Leichter wegen Infill (Gitter im Inneren)."], "code": {"art": "belohnung", "wort": "FILAMENT", "hash": "b52735b3"}, "loesungen": ["Soll 24 mm, Ist ca. 23–25 mm", "Haftung: Bett reinigen/ausrichten", "Infill macht leichter"], "lorbeer": [{"frage": "Euer Anhänger ist 23,6 mm hoch statt 24 mm. Wie groß ist die Abweichung in Prozent?", "antwort": "0,4 mm : 24 mm ≈ 0,017, also etwa 1,7 %."}, {"frage": "Entwerft eine eigene Verbesserung: eine Öse für einen Schlüsselring. Welche Grundform und welcher Typ (Volumenkörper/Bohrung)?", "antwort": "Z. B. ein Ring (Torus) als Volumenkörper oben auf dem Quader, oder ein Zylinder als Bohrung quer durch den oberen Teil."}]}], "finale": {"wer": "Rosa", "titel": "Gedruckt!", "loesungswort": "MAKER", "text": ["Rosa hält euren Anhänger ins Licht: „Ihr habt alles selbst gemacht: entworfen, berechnet, übersetzt, gedruckt und kontrolliert. Willkommen im Maker-Club!“", "Genau so arbeiten auch Ingenieurinnen und Designer: Mit 3D-Druck entstehen heute Prototypen, Ersatzteile, Prothesen und sogar Häuser."], "vertiefung": ["Entwerft ein eigenes Objekt mit Bohrungen, z. B. einen Stiftehalter oder ein Namensschild.", "Recherchiert: Wo wird 3D-Druck in der Medizin eingesetzt?"]}, "url": "https://nitrogen-ai.github.io/Jugend-Forscht/beutel/3d-druck/", "pin_hash": "8188e111"};</script>
+<script>
+"use strict";
+const I = INHALT, SCHLUESSEL = "jf-beutel-" + I.slug;
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => String(s).trim().toUpperCase().replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS").replace(/[^A-Z0-9]/g, "");
+const fnv = (s) => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
+const mischen = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const zahl = (s) => { const t = String(s).replace(",", ".").replace(/[^0-9.\-]/g, ""); return t === "" ? NaN : parseFloat(t); };
+
+let S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} };
+try { const g = JSON.parse(localStorage.getItem(SCHLUESSEL) || "null"); if (g && typeof g === "object") S = Object.assign(S, g); } catch (e) {}
+const speichern = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(S)); } catch (e) {} };
+const N = I.stationen.length;
+const stationFertig = (i) => !!S.codes[I.stationen[i].id];
+const aufgabeId = (st, k) => st.id + "-" + k;
+
+// ---------- Kopfleiste ----------
+let ansicht = { art: "start", i: 0 };
+function leiste() {
+  const l = document.getElementById("leiste"); l.innerHTML = "";
+  if (!S.team) return;
+  I.stationen.forEach((st, i) => {
+    const b = $(`<button title="${esc(st.titel)}">${i + 1}</button>`);
+    if (stationFertig(i)) b.classList.add("fertig");
+    if (ansicht.art === "station" && ansicht.i === i) b.classList.add("aktiv");
+    b.disabled = i > S.offen;
+    b.onclick = () => zeige({ art: "station", i });
+    l.appendChild(b);
+  });
+  const z = $(`<button title="Ziel">🏆</button>`);
+  z.disabled = S.offen < N; if (ansicht.art === "finale") z.classList.add("aktiv"); if (S.offen >= N) z.classList.add("fertig");
+  z.onclick = () => zeige({ art: "finale" }); l.appendChild(z);
+}
+function zeige(a) { ansicht = a; leiste(); const app = document.getElementById("app"); app.innerHTML = "";
+  if (a.art === "start") start(app); else if (a.art === "station") station(app, a.i); else if (a.art === "finale") finale(app); else if (a.art === "sl") spielleitung(app);
+  window.scrollTo(0, 0); }
+
+// ---------- Musik (optional) ----------
+if (I.musik) {
+  const audio = new Audio(I.musik); audio.loop = true; audio.volume = 0.3; let an = false;
+  const k = $(`<button class="knopf leise" style="margin:0;padding:3px 10px;font-size:.8rem">🔈 Musik</button>`);
+  k.onclick = () => { an = !an; if (an) { audio.play().catch(() => {}); k.textContent = "🔊 Musik an"; } else { audio.pause(); k.textContent = "🔈 Musik"; } };
+  document.getElementById("musik").appendChild(k);
+}
+
+// ---------- Start ----------
+function start(app) {
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.intro.wer || "")}</div>${I.intro.bild ? `<img src="${esc(I.intro.bild)}" alt="${esc(I.intro.bild_alt || "")}" style="margin-bottom:12px">` : ""}${I.intro.text.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  app.appendChild($(`<section class="karte"><h2>🎯 Eure Mission</h2><p>${I.leitfrage}</p>
+    <p class="klein">${N} Stationen · jede Station endet mit einem Code für euer ${esc(I.journal_name)} · Impulse helfen, wenn ihr feststeckt · Lorbeer-Aufgaben für Schnelle</p></section>`));
+  const k = $(`<section class="karte"><h2>👥 Euer Forschungsteam</h2>
+    <label for="team">Vornamen aller Teammitglieder</label><input type="text" id="team" placeholder="z. B. Ada, Ben und Can" autocomplete="off">
+    <button class="knopf" id="los">${S.team ? "Weiter forschen" : "Los geht's"} →</button>
+    ${S.team ? `<button class="knopf leise" id="neu">Neues Team (alles zurücksetzen)</button>` : ""}
+    <p class="klein">Euer Fortschritt bleibt auf diesem iPad gespeichert.</p></section>`);
+  app.appendChild(k);
+  const inp = k.querySelector("#team"); inp.value = S.team;
+  k.querySelector("#los").onclick = () => { const t = inp.value.trim(); if (t.length < 2) { inp.focus(); inp.style.borderColor = "var(--falsch)"; return; }
+    S.team = t; if (!S.start) S.start = Date.now(); speichern(); zeige({ art: "station", i: Math.min(S.offen, N - 1) }); };
+  const n = k.querySelector("#neu"); if (n) n.onclick = () => { if (n.dataset.sicher) { S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; speichern(); zeige({ art: "start" }); } else { n.dataset.sicher = 1; n.textContent = "Wirklich? Nochmal tippen"; } };
+  if (I.material) app.appendChild($(`<section class="karte labor"><h3>🎒 Im Beutel</h3><ul>${I.material.map((m) => `<li>${m}</li>`).join("")}</ul>${I.sicherheit ? `<div class="sicher">🦺 ${I.sicherheit.join(" ")}</div>` : ""}</section>`));
+}
+
+// ---------- Station ----------
+function station(app, i) {
+  const st = I.stationen[i];
+  app.appendChild($(`<section class="karte story"><div class="wer">Station ${i + 1} von ${N}${st.wer ? " · " + esc(st.wer) : ""}</div><h2>${esc(st.titel)}</h2>
+    ${st.bild ? `<img src="${esc(st.bild)}" alt="${esc(st.bild_alt || "")}" style="margin:6px 0 10px">` : ""}${st.story.map((p) => `<p>${p}</p>`).join("")}
+    ${st.journal ? `<p class="klein">📄 Im ${esc(I.journal_name)}: ${esc(st.journal)}</p>` : ""}</section>`));
+  if (st.labor) {
+    const l = st.labor;
+    app.appendChild($(`<section class="karte labor"><h3>🔬 ${esc(l.titel || "Jetzt seid ihr im Labor")}</h3>${l.text ? `<p>${l.text}</p>` : ""}
+      ${l.schritte ? `<ol>${l.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
+      ${l.sicherheit ? `<div class="sicher">🦺 ${l.sicherheit}</div>` : ""}
+      ${l.foto ? `<div class="foto">📷 <div><b>Foto fürs ${esc(I.journal_name)}:</b> ${l.foto}</div></div>` : ""}</section>`));
+  }
+  st.aufgaben.forEach((a, k) => app.appendChild(aufgabe(st, a, k, () => zeige({ art: "station", i }))));
+  // Impulse
+  const nImp = S.impulse[st.id] || 0;
+  const imp = $(`<section class="karte impulse nicht-drucken"><h3>💡 Impulse</h3><p class="klein">Ihr steckt fest? Holt euch einen Impuls: erst einen Denkanstoß, dann ein Werkzeug, zuletzt den Lösungsweg. Kreuzt im ${esc(I.journal_name)} an, wie viele ihr gebraucht habt.</p><div class="liste"></div></section>`);
+  const namen = ["Impuls 1 · Denkanstoß", "Impuls 2 · Werkzeug", "Impuls 3 · Lösungsweg"];
+  st.impulse.slice(0, nImp).forEach((t, j) => imp.querySelector(".liste").appendChild($(`<div class="impuls"><b>${namen[j]}</b><br>${t}</div>`)));
+  if (nImp < st.impulse.length) { const b = $(`<button class="knopf leise">${namen[nImp]} anzeigen</button>`); b.onclick = () => { S.impulse[st.id] = nImp + 1; speichern(); zeige({ art: "station", i }); }; imp.appendChild(b); }
+  app.appendChild(imp);
+  // Code
+  const alle = st.aufgaben.every((a, k) => S.geloest[aufgabeId(st, k)]);
+  if (alle) app.appendChild(codeKarte(st, i));
+  else app.appendChild($(`<section class="karte code" style="opacity:.6"><h3>🔒 Code dieser Station</h3><p class="klein">Löst alle Aufgaben dieser Station, dann erscheint hier euer Code.</p></section>`));
+  if (st.lorbeer && st.lorbeer.length) app.appendChild(lorbeerKarte(st, i));
+}
+
+function codeKarte(st, i) {
+  const c = st.code;
+  if (c.art === "freigabe" && !S.codes[st.id]) {
+    const k = $(`<section class="karte code"><h3>🔐 Freigabe durch die Lehrperson</h3><p>${c.text || "Zeigt der Lehrperson euer Ergebnis. Sie verrät euch den Code."}</p>
+      <input type="text" placeholder="Code der Lehrperson" autocomplete="off" autocapitalize="characters" style="max-width:320px;margin:0 auto;text-align:center"><br><button class="knopf">Code prüfen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { const v = norm(k.querySelector("input").value); const r = k.querySelector(".rueck"); r.hidden = false;
+      if (fnv(v) === c.hash) { S.codes[st.id] = v; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); zeige({ art: "station", i }); }
+      else { r.className = "rueck falsch"; r.textContent = "Dieser Code stimmt nicht. Fragt die Lehrperson noch einmal."; } };
+    return k;
+  }
+  if (!S.codes[st.id]) { S.codes[st.id] = c.wort; S.offen = Math.max(S.offen, i + 1); if (S.offen >= N && !S.ende) S.ende = Date.now(); speichern(); leiste(); }
+  const k = $(`<section class="karte code"><h3>🔓 Code von Station ${i + 1}</h3><div class="wort">${esc(S.codes[st.id])}</div><p class="klein">Tragt den Code in die Siegelleiste eures ${esc(I.journal_name)}s ein.</p>
+    <button class="knopf">${i + 1 < N ? "Weiter zu Station " + (i + 2) : "Zum Ziel 🏆"} →</button></section>`);
+  k.querySelector("button").onclick = () => zeige(i + 1 < N ? { art: "station", i: i + 1 } : { art: "finale" });
+  return k;
+}
+
+function lorbeerKarte(st, i) {
+  const k = $(`<section class="karte lorbeer"><h3>🌿 Lorbeer-Aufgaben</h3><p class="klein">Freiwillig für Schnelle. Erst selbst im ${esc(I.journal_name)} lösen, dann vergleichen. Gelöst? Tippt auf „Gelöst“.</p></section>`);
+  st.lorbeer.forEach((l, j) => {
+    const key = st.id + "-L" + j, ok = !!S.lorbeer[key];
+    const d = $(`<div><div class="frage">${ok ? "🌿 " : ""}L${j + 1} · ${l.frage}</div><button class="knopf leise">Musterlösung zeigen</button><div class="musterl">${l.antwort}<br><button class="knopf" style="margin-top:6px">${ok ? "✓ Gelöst" : "Gelöst"}</button></div></div>`);
+    d.querySelector(".knopf.leise").onclick = () => d.querySelector(".musterl").classList.toggle("zeigen");
+    d.querySelector(".musterl .knopf").onclick = () => { S.lorbeer[key] = !S.lorbeer[key]; speichern(); zeige({ art: "station", i }); };
+    if (ok) d.querySelector(".musterl").classList.add("zeigen");
+    k.appendChild(d);
+  });
+  return k;
+}
+
+// ---------- Aufgaben ----------
+function aufgabe(st, a, k, neu) {
+  const id = aufgabeId(st, k), fertig = !!S.geloest[id];
+  const box = $(`<section class="karte aufgabe${fertig ? " geloest" : ""}"><span class="nr">Aufgabe ${k + 1}${fertig ? " ✓" : ""}</span><h3>${a.frage}</h3>${a.bild ? `<img src="${esc(a.bild)}" alt="" style="margin:6px 0">` : ""}<div class="feld"></div><div class="rueck" hidden></div></section>`);
+  const feld = box.querySelector(".feld"), r = box.querySelector(".rueck");
+  const melde = (ok, text) => { r.hidden = false; r.className = "rueck " + (ok ? "ok" : "falsch"); r.innerHTML = text + (ok && a.erklaerung ? `<div class="erkl">${a.erklaerung}</div>` : ""); };
+  const geschafft = () => { S.geloest[id] = true; speichern(); setTimeout(neu, a.erklaerung ? 1800 : 600); };
+  const pruef = (txt = "Prüfen") => { const b = $(`<button class="knopf">${txt}</button>`); feld.appendChild(b); return b; };
+  if (fertig) { feld.innerHTML = `<p class="klein">Gelöst ✓${a.typ === "text" && S.texte[id] ? " · Eure Antwort: " + esc(S.texte[id]) : ""}${a.typ === "zahl" && S.messung[id] !== undefined ? " · Euer Wert: " + esc(S.messung[id]) + " " + esc(a.einheit || "") : ""}</p>${a.erklaerung ? `<div class="klein">${a.erklaerung}</div>` : ""}`; return box; }
+
+  if (a.typ === "mc") {
+    const wahl = new Set(); const reihe = a.fest ? a.optionen.map((o, j) => j) : mischen(a.optionen.map((o, j) => j));
+    reihe.forEach((j) => { const b = $(`<button class="opt">${a.optionen[j]}</button>`); b.onclick = () => { if (!a.mehrfach) { wahl.clear(); feld.querySelectorAll(".opt").forEach((x) => x.classList.remove("an")); } if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; feld.appendChild(b); });
+    if (a.mehrfach) feld.insertBefore($(`<p class="klein">Mehrere Antworten können richtig sein.</p>`), feld.firstChild);
+    pruef().onclick = () => { const soll = new Set(a.richtig); const ok = wahl.size === soll.size && [...wahl].every((x) => soll.has(x));
+      if (ok) { melde(true, "Richtig!"); geschafft(); } else { const treffer = [...wahl].filter((x) => soll.has(x)).length; melde(false, a.mehrfach ? `Noch nicht ganz: ${treffer} von ${soll.size} richtigen Antworten gewählt${wahl.size > treffer ? ", dazu falsche" : ""}.` : (a.tipp || "Noch nicht richtig. Lest die Frage noch einmal genau.")); } };
+  } else if (a.typ === "zahl") {
+    const z = $(`<div class="zahl"><input type="text" inputmode="decimal" placeholder="Zahl"><span>${esc(a.einheit || "")}</span></div>`); feld.appendChild(z);
+    let warnung = null;
+    pruef().onclick = () => { const v = zahl(z.querySelector("input").value); if (isNaN(v)) { melde(false, "Bitte eine Zahl eingeben."); return; }
+      if (v >= a.min && v <= a.max) { S.messung[id] = String(v).replace(".", ","); melde(true, a.ok || "Stimmt!"); geschafft(); return; }
+      if (a.messwert) { // echte Messwerte: weiche Warnung, zweites Prüfen mit gleichem Wert lässt durch
+        if (warnung === v) { S.messung[id] = String(v).replace(".", ","); melde(true, "Ausreißer notiert. Überlegt im Journal, woran die Abweichung liegen könnte."); geschafft(); return; }
+        warnung = v; melde(false, a.warnung || "Dieser Wert ist ungewöhnlich. Messt noch einmal nach. Seid ihr sicher, prüft den gleichen Wert erneut."); return; }
+      melde(false, a.tipp || "Noch nicht richtig. Rechnet noch einmal nach."); };
+  } else if (a.typ === "ordnen") {
+    const folge = []; const reihe = mischen(a.schritte.map((s, j) => j)); const liste = $(`<div class="ordnen-liste"></div>`); feld.appendChild($(`<p class="klein">Tippt die Schritte in der richtigen Reihenfolge an. Nochmal tippen nimmt einen Schritt zurück.</p>`)); feld.appendChild(liste);
+    const zeichne = () => { liste.innerHTML = ""; reihe.forEach((j) => { const p = folge.indexOf(j); const b = $(`<button class="${p >= 0 ? "an" : ""}"><span class="pos">${p >= 0 ? p + 1 : ""}</span>${a.schritte[j]}</button>`); b.onclick = () => { const q = folge.indexOf(j); if (q >= 0) folge.splice(q, 1); else folge.push(j); zeichne(); }; liste.appendChild(b); }); };
+    zeichne();
+    pruef().onclick = () => { if (folge.length < a.schritte.length) { melde(false, "Bringt zuerst alle Schritte in eine Reihenfolge."); return; }
+      const richtig = folge.filter((j, p) => j === p).length; if (richtig === a.schritte.length) { melde(true, "Perfekte Reihenfolge!"); geschafft(); } else { melde(false, `${richtig} von ${a.schritte.length} Schritten standen an der richtigen Stelle. Versucht es noch einmal.`); folge.length = 0; zeichne(); } };
+  } else if (a.typ === "luecke") {
+    const wort = mischen(a.loesungen.concat(a.ablenker || [])); let n = 0;
+    const html = a.text.replace(/\{\}/g, () => `<select data-n="${n++}"><option value="">…</option>${wort.map((w) => `<option>${esc(w)}</option>`).join("")}</select>`);
+    feld.appendChild($(`<div class="luecken">${html}</div>`));
+    pruef().onclick = () => { const sel = [...feld.querySelectorAll("select")]; const richtig = sel.filter((s) => s.value === a.loesungen[+s.dataset.n]).length;
+      sel.forEach((s) => s.style.borderColor = s.value === a.loesungen[+s.dataset.n] ? "var(--ok)" : (s.value ? "var(--falsch)" : "var(--linie)"));
+      if (richtig === sel.length) { melde(true, "Alle Lücken richtig!"); geschafft(); } else melde(false, `${richtig} von ${sel.length} Lücken stimmen. Rot umrandete prüfen.`); };
+  } else if (a.typ === "kacheln") {
+    const alle = a.richtig.map((x) => ({ x, ok: true })).concat(a.falsch.map((x) => ({ x, ok: false }))); const wahl = new Set(); const g = $(`<div class="kacheln"></div>`); feld.appendChild(g);
+    mischen(alle.map((o, j) => j)).forEach((j) => { const o = alle[j]; const t = typeof o.x === "string" ? { text: o.x } : o.x;
+      const b = $(`<button class="kachel">${t.bild ? `<img src="${esc(t.bild)}" alt="">` : ""}${t.text}</button>`); b.onclick = () => { if (wahl.has(j)) { wahl.delete(j); b.classList.remove("an"); } else { wahl.add(j); b.classList.add("an"); } }; g.appendChild(b); });
+    pruef().onclick = () => { const treffer = [...wahl].filter((j) => alle[j].ok).length, falsch = wahl.size - treffer;
+      if (treffer === a.richtig.length && !falsch) { melde(true, "Genau richtig!"); geschafft(); } else melde(false, `${treffer} von ${a.richtig.length} richtigen gewählt${falsch ? `, dazu ${falsch} unpassende` : ""}.`); };
+  } else if (a.typ === "text") {
+    const t = $(`<textarea placeholder="${esc(a.platzhalter || "Eure Antwort")}"></textarea>`); t.value = S.texte[id] || ""; feld.appendChild(t);
+    if (a.hinweis) feld.appendChild($(`<p class="klein">${a.hinweis}</p>`));
+    pruef("Speichern").onclick = () => { const v = t.value.trim(); S.texte[id] = v; speichern(); if (v.length < (a.mindestens || 15)) { melde(false, "Schreibt noch etwas ausführlicher (ein ganzer Satz)."); return; } melde(true, "Gespeichert. Übertragt eure Antwort ins " + esc(I.journal_name) + "."); geschafft(); };
+  } else if (a.typ === "check") {
+    a.punkte.forEach((p) => feld.appendChild($(`<label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" style="width:22px;height:22px;flex:none;margin-top:2px"><span>${p}</span></label>`)));
+    pruef("Alles erledigt").onclick = () => { const n = [...feld.querySelectorAll("input")].filter((c) => c.checked).length; if (n === a.punkte.length) { melde(true, "Super, alles erledigt!"); geschafft(); } else melde(false, `Erst ${n} von ${a.punkte.length} Punkten abgehakt.`); };
+  }
+  return box;
+}
+
+// ---------- Ziel ----------
+function finale(app) {
+  if (S.offen < N) { app.appendChild($(`<section class="karte"><p>Erst alle Stationen lösen.</p></section>`)); return; }
+  const imp = Object.values(S.impulse).reduce((a, b) => a + b, 0), lor = Object.values(S.lorbeer).filter(Boolean).length, lorAlle = I.stationen.reduce((a, s) => a + (s.lorbeer || []).length, 0);
+  const dauer = S.ende && S.start ? Math.round((S.ende - S.start) / 60000) : null;
+  app.appendChild($(`<section class="karte story"><div class="wer">${esc(I.finale.wer || "")}</div><h2>🏆 ${esc(I.finale.titel)}</h2>${I.finale.text.map((p) => `<p>${p}</p>`).join("")}
+    <p>Euer Lösungswort für das ${esc(I.journal_name)}:</p><div class="code" style="border:0"><div class="wort">${esc(I.finale.loesungswort)}</div></div></section>`));
+  app.appendChild($(`<section class="urkunde"><div class="klein" style="color:#6b5b2a">Jugend forscht · Experimentierbeutel</div><h2>Urkunde</h2><p>Das Forschungsteam</p><div class="namen">${esc(S.team)}</div>
+    <p>hat das Experiment <b>${esc(I.titel)}</b> erfolgreich gemeistert.</p>
+    <table><tr><td>Codes</td><td>${I.stationen.map((s) => esc(S.codes[s.id] || "–")).join(" · ")}</td></tr><tr><td>Lösungswort</td><td><b>${esc(I.finale.loesungswort)}</b></td></tr>
+    <tr><td>Impulse genutzt</td><td>${imp}</td></tr><tr><td>Lorbeeren</td><td>${"🌿".repeat(lor) || "–"} (${lor} von ${lorAlle})</td></tr>${dauer !== null ? `<tr><td>Forschungszeit</td><td>${dauer} min</td></tr>` : ""}
+    <tr><td>Datum</td><td>${new Date().toLocaleDateString("de-DE")}</td></tr></table>
+    <p class="klein" style="color:#6b5b2a;margin-top:14px">Macht ein Bildschirmfoto der Urkunde und klebt es ins ${esc(I.journal_name)}.</p></section>`));
+  if (I.finale.vertiefung) app.appendChild($(`<section class="karte"><h3>🔭 Weiterforschen</h3>${I.finale.vertiefung.map((p) => `<p>${p}</p>`).join("")}</section>`));
+  const d = $(`<div class="nicht-drucken"><button class="knopf leise">🖨️ Urkunde drucken</button></div>`); d.querySelector("button").onclick = () => window.print(); app.appendChild(d);
+}
+
+// ---------- Spielleitung (?spielleitung, PIN) ----------
+function spielleitung(app) {
+  if (sessionStorage.getItem(SCHLUESSEL + "-sl") !== "1") {
+    const k = $(`<section class="karte"><h2>🔑 Spielleitung</h2><input type="password" placeholder="PIN" style="max-width:260px"><br><button class="knopf">Öffnen</button><div class="rueck" hidden></div></section>`);
+    k.querySelector("button").onclick = () => { if (fnv(norm(k.querySelector("input").value)) === I.pin_hash) { try { sessionStorage.setItem(SCHLUESSEL + "-sl", "1"); } catch (e) {} zeige({ art: "sl" }); } else { const r = k.querySelector(".rueck"); r.hidden = false; r.className = "rueck falsch"; r.textContent = "Falsche PIN."; } };
+    app.appendChild(k); return;
+  }
+  const sl = $(`<section class="karte sl"><h2>🔑 Spielleitung</h2><p class="klein">Team auf diesem iPad: ${esc(S.team || "–")} · Station ${Math.min(S.offen + 1, N)} von ${N}</p>
+    <table><tr><th>Station</th><th>Code</th><th>Lösungen</th></tr>${I.stationen.map((s, i) => `<tr><td>${i + 1} · ${esc(s.titel)}</td><td><b>${s.code.art === "freigabe" ? "Freigabe: " : ""}${esc(s.code.anzeige || s.code.wort || "siehe Spielleitung-PDF")}</b></td><td>${(s.loesungen || []).map(esc).join("<br>")}</td></tr>`).join("")}
+    <tr><td>Ziel</td><td><b>${esc(I.finale.loesungswort)}</b></td><td></td></tr></table></section>`);
+  app.appendChild(sl);
+  const w = $(`<section class="karte nicht-drucken"><h3>Werkzeuge</h3><button class="knopf leise" data-a="frei">Nächste Station freischalten</button><button class="knopf leise" data-a="weg">Fortschritt dieses iPads löschen</button><button class="knopf" data-a="spiel">Zum Spiel</button></section>`);
+  w.querySelector('[data-a="frei"]').onclick = () => { if (S.offen < N) { const st = I.stationen[S.offen]; st.aufgaben.forEach((a, k) => S.geloest[aufgabeId(st, k)] = true); S.codes[st.id] = st.code.wort ? norm(st.code.wort) : "✓ FREIGABE"; S.offen++; if (!S.team) S.team = "Team"; speichern(); zeige({ art: "sl" }); } };
+  w.querySelector('[data-a="weg"]').onclick = (e) => { if (e.target.dataset.sicher) { try { localStorage.removeItem(SCHLUESSEL); } catch (x) {} S = { team: "", start: 0, ende: 0, offen: 0, geloest: {}, codes: {}, impulse: {}, lorbeer: {}, texte: {}, messung: {} }; zeige({ art: "sl" }); } else { e.target.dataset.sicher = 1; e.target.textContent = "Wirklich löschen? Nochmal tippen"; } };
+  w.querySelector('[data-a="spiel"]').onclick = () => { history.replaceState(null, "", location.pathname); zeige(S.team ? { art: "station", i: Math.min(S.offen, N - 1) } : { art: "start" }); };
+  app.appendChild(w);
+}
+
+if (/[?&]spielleitung/.test(location.search)) zeige({ art: "sl" });
+else if (S.team) zeige(S.offen >= N ? { art: "finale" } : { art: "station", i: S.offen }); else zeige({ art: "start" });
+</script>
+</body>
+</html>
